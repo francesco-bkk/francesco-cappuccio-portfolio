@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Francesco Cappuccio — Architectural Lighting Designer</title>
+<meta name="description" content="Francesco Cappuccio, Italian architect and independent architectural lighting designer working between Italy and Bangkok. Hospitality, façades and bespoke lighting.">
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:"Overused Grotesk";src:url(assets/OverusedGrotesk-VF.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--day:#cdd0cc;--night:#0e1214;--ink-day:#191f22;--ink-night:#dadcd6;--bg:var(--day);--ink:var(--ink-day);--rule:rgba(127,130,128,.5);
+--m:clamp(22px,4.4vw,72px);--g:clamp(16px,1.6vw,24px);--s-xl:clamp(104px,15vw,230px);--s-l:clamp(64px,9vw,150px);--s-m:clamp(30px,4.2vw,68px);--s-s:clamp(14px,1.4vw,22px);
+--ax:clamp(36px,3.2vw,48px);--pad:calc(var(--ax) - var(--g)/2);--lp:clamp(28px,2.4vw,36px);--bar:60px;--t:1;--legend:1}
+[data-tone=night]{--bg:var(--night);--ink:var(--ink-night)}
+[data-tone=paper]{--bg:#fff}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:has(dialog[open]),.menu-open{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:350 clamp(16px,1.22vw,18.5px)/1.55 "Overused Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:.004em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:color .3s linear}
+h1,h2,p,ul,ol,dl,dd,figure{margin:0;padding:0;font-weight:inherit}
+ul,ol{list-style:none}img{display:block;max-width:100%}a{color:inherit}address{font-style:normal}
+::selection{background:#191f22;color:#cdd0cc}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1:focus{outline:0}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* type */
+.label{font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.09em;text-transform:uppercase}
+.title{font-size:clamp(26px,2.3vw,36px);font-weight:300;line-height:1.12;letter-spacing:-.005em}
+.title a{text-decoration:none}
+.h1{font-size:clamp(32px,3.6vw,54px);font-weight:300;line-height:1.08;letter-spacing:-.01em}
+.lead{font-size:clamp(19px,1.6vw,25px);line-height:1.34;font-weight:300}
+.body{max-width:30em}
+.cap{font-size:clamp(13.5px,1vw,15px);line-height:1.45;opacity:.82}
+.lnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.lnk:hover,.title a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.txt .label{margin-top:13px}
+.txt .label+*{margin-top:var(--lp)}
+.txt .scope{margin-top:1.1em;max-width:32em}
+figcaption{margin-top:var(--s-s)}
+
+/* navigation */
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--m);background:var(--bg);color:var(--ink);transition:color .3s linear}
+.bar a,.bar button{font:inherit;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none;background:none;border:0;padding:12px 0;cursor:pointer}
+.bar nav{display:flex;gap:clamp(22px,2.8vw,44px)}
+.bar a:hover,.bar [aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
+.home{transition:opacity .3s}
+[data-view=home]:not(.past) .home{opacity:0;visibility:hidden}
+.menu-btn,.m-only,html:not(.js) .bar nav,html:not(.js) .foot,[data-view=home] .foot,[data-view=contact] .foot{display:none}
+
+/* ground, axis, grid, plates */
+.view{position:relative;overflow:clip;padding-top:var(--bar);min-height:100svh}
+.view:not(#v-home){padding-bottom:var(--s-l)}
+.view::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:currentColor;opacity:.26;pointer-events:none;z-index:0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding-inline:var(--m)}
+.night{background:var(--night);color:var(--ink-night)}
+.js .night{background:none;color:inherit}
+.plate{position:relative;z-index:1;display:block;overflow:hidden;aspect-ratio:var(--ar,3/2);background:rgba(127,130,128,.16)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);filter:var(--grade,none)}
+.plate.crop img{inset:auto;left:0;top:0;width:calc(var(--zoom)*100%);height:auto;max-width:none;object-fit:fill;transform:translate(calc(var(--x)*-1%),calc(var(--y)*-1%))}
+.tx-r,.c-r{grid-column:7/span 5;padding-left:var(--pad)}
+.tx-l{grid-column:2/span 4}
+.c-r{margin-top:var(--s-s)}
+
+/* opening */
+.open{padding-top:10px}
+.id{grid-column:1/span 5;display:flex;flex-direction:column;justify-content:space-between}
+.mark{width:clamp(250px,29vw,440px);line-height:0}
+.mark svg{display:block;width:100%;height:auto;overflow:visible}
+.mark path,.mark circle{fill:none;stroke:currentColor;stroke-width:1.2px;vector-effect:non-scaling-stroke;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10}
+.role .hospitality{margin-top:var(--s-s);font-size:clamp(16px,1.2vw,19px);line-height:1.4;max-width:39ch;text-wrap:balance}
+@media(min-width:801px) and (max-height:520px){
+ .open .id{justify-content:flex-start}
+ .open .role{margin-top:clamp(24px,calc(100svh - 330px),145px)}
+}
+.fields{margin-top:var(--lp)}
+.fields li+li{margin-top:.35em}
+.hero{grid-column:7/-1;margin-left:calc(var(--g)/-2)}
+.hero .plate{aspect-ratio:auto;height:clamp(460px,calc(100svh - var(--bar) - var(--m)),1040px);--pos:50% 16%}
+.hero .plate,.f-day .plate{--grade:saturate(.76) contrast(1.03)}
+
+/* pavilion, dusk, awards, akuna */
+.work{padding-top:var(--s-l)}
+.work .txt,.job .txt{grid-row:1;align-self:start}
+.f-day{grid-column:2/span 4;grid-row:1;margin-top:var(--s-l)}
+.f-day .plate{--ar:2/3}
+.dusk-row{padding-top:var(--s-xl)}
+.f-dusk{grid-column:3/-1;margin-right:calc(var(--m)*-1)}
+.f-dusk .plate{--ar:16/9;--zoom:1.35;--x:0;--y:20.5}
+.f-dusk .plate img{filter:saturate(.8) contrast(1.06) brightness(calc(.52 + .48*var(--t)))}
+.honours{align-items:center;margin-top:var(--s-l)}
+.note{grid-column:2/span 4}
+.note p+p{margin-top:1.1em}
+.seals{grid-column:7/-1;display:flex;align-items:center;justify-content:space-between;margin-left:var(--pad);max-width:670px;background:var(--night);isolation:isolate}
+.seals img{mix-blend-mode:screen;height:auto;min-width:0}
+.seals .red{width:33%;filter:url(#red-reverse)}
+.seals .lit{width:29%;filter:grayscale(1) invert(1) contrast(1.12) brightness(.9)}
+.seals .ada{width:29%;filter:invert(1) brightness(.84)}
+.f-lifts{grid-column:1/span 6;grid-row:2;align-self:end;margin-top:var(--s-l);margin-right:calc(var(--g)/-2)}
+.f-lifts .plate{--grade:saturate(.72) contrast(1.03)}
+.f-cube{grid-column:8/span 4;grid-row:2;align-self:end;margin-top:var(--s-l)}
+.f-cube .plate{--ar:3/4;--grade:saturate(.66) contrast(1.04)}
+.f-room{grid-column:1/span 9;grid-row:3;margin:var(--s-l) 0 0 calc(var(--m)*-1)}
+.f-room .plate{--grade:saturate(.7) contrast(1.04)}
+.c-room{grid-row:4}
+.f-rods{grid-column:1/-1;grid-row:5;margin:var(--s-l) calc(var(--m)*-1) 0}
+.f-rods .plate{--ar:2/1;--pos:50% 0%;--grade:saturate(.58) contrast(1.06) brightness(.97)}
+.c-rods{grid-row:6}
+
+/* scacco matto: one white point, the lamp multiplied onto the ground */
+.scacco,.coda{background:#fff;color:var(--ink-day)}
+.js .scacco,.js .coda{background:none}
+.lamp-scroll{height:165svh;margin-top:22svh}
+.lamp-pause{position:sticky;top:0;height:100svh;align-items:center}
+.single{grid-column:8/12;grid-row:1;width:min(86%,44svh);justify-self:center;aspect-ratio:1;position:relative;isolation:isolate;clip-path:inset(2px);background:#fff}
+.js .single{background:var(--bg)}
+.single a{display:block;height:100%}
+.single img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;mask-image:linear-gradient(#000 92%,transparent)}
+.lamp-copy{grid-column:2/6;grid-row:1;opacity:var(--legend);transform:translateY(calc((1 - var(--legend))*14px))}
+.prize{display:flex;align-items:center;gap:18px;margin-top:var(--lp)}
+.prize img{width:clamp(94px,8.6vw,132px);height:auto;margin-left:-.55vw}
+.still{position:relative;background:#fff}
+.still a,.room a{display:block}
+.still img,.room img{width:100%;height:auto}
+.still img{mask-image:linear-gradient(#000 94%,transparent)}
+.pair-lamps{grid-column:2/6;margin-top:-10svh}
+.trio{grid-column:4/12;margin-top:var(--s-l)}
+.room{grid-column:2/12;margin-top:var(--s-l);position:relative}
+.room .cap{text-align:right}
+
+/* three hotels */
+.job{padding-top:var(--s-l)}
+.scacco+.coda .job:first-child{padding-top:var(--s-xl)}
+.coda .plate{--grade:saturate(.82) contrast(1.03)}
+.job figure{align-self:end}
+.job .f-main{grid-row:1/span 2}
+.job .f-side{grid-row:2;margin-top:var(--s-m)}
+#mo .f-main{grid-column:2/span 5;margin-right:calc(var(--g)/-2)}
+#mo .f-main .plate{--ar:4/5}
+#mo .f-side{grid-column:10/span 2}
+#mo .f-side .plate{--ar:2/3}
+#wai .f-main{grid-column:7/span 5;margin-left:calc(var(--g)/-2)}
+#wai .plate{--ar:3/4}
+#wai .f-side{grid-column:2/span 2}
+#wai .f-side+.f-side{grid-column:4/span 2}
+#wai .job-cap{grid-column:2/span 4;grid-row:3;margin-top:var(--s-s)}
+#harvest .f-main{grid-column:3/span 4;margin-right:calc(var(--g)/-2)}
+#harvest .plate{--ar:5/6}
+#harvest .honour{grid-column:7/span 5;grid-row:2;align-self:end;padding-left:var(--pad)}
+.honour .label+.label{margin-top:.5em;opacity:.7}
+
+/* ending: the day begins again */
+.studio{background:var(--day)}
+.js .studio{background:none}
+#ending{padding-block:var(--s-xl) var(--s-l);align-items:end}
+.f-me{grid-column:3/span 4;margin-right:calc(var(--g)/-2)}
+.f-me .plate{--ar:4/5;--zoom:1.35;--x:13;--y:12;--grade:saturate(.74) contrast(1.03)}
+.me{grid-column:7/-1;padding-left:var(--pad)}
+.me .body{margin-top:1.1em}
+.me address,.ct{margin-top:var(--lp)}
+.mail{display:inline-block;font-size:clamp(15px,2.1vw,30px);font-weight:300;line-height:1.2;padding-block:.3em;overflow-wrap:anywhere}
+address .label{display:inline-block;margin-top:14px;padding-block:10px}
+
+/* inner views */
+.pg{padding-top:var(--s-m)}
+.pg-head{grid-column:1/span 6}
+.pg-head .label{margin-top:13px}
+.pg-lead{grid-column:7/-1;padding-left:var(--pad);align-self:end;max-width:27em}
+.rows>*{display:grid;grid-template-columns:8.5em minmax(0,1fr);column-gap:var(--g);padding-block:14px;border-top:1px solid var(--rule)}
+.rows>*>*{min-width:0;overflow-wrap:break-word}
+.rows .label{padding-top:.3em}
+.idx{grid-column:1/-1;margin-top:var(--s-m);border-bottom:1px solid var(--rule)}
+.idx a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center;padding-block:var(--g);border-top:1px solid var(--rule);text-decoration:none}
+.idx img{grid-column:1/span 2;width:100%;aspect-ratio:3/2;object-fit:cover}
+.idx .title{grid-column:3/span 4}
+.idx .ix-w{grid-column:7/span 4;padding-left:var(--pad)}
+.idx .label{grid-column:11/-1;text-align:right}
+.idx a:hover .title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.pv-back{grid-column:1/-1;margin-bottom:var(--s-m)}
+.shots{row-gap:var(--g);margin-top:var(--s-m)}
+.shot.wide{grid-column:1/-1}
+.shot.tall{grid-column:span 6}
+.shot.wide.noted{grid-column:4/span 6}
+.shot button{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot img{width:100%;height:auto}
+.shot.tall figcaption{padding-left:var(--pad)}
+.pv-text,.pf,.rc{margin-top:var(--s-l)}
+.pv-prose,.pf-scope,.rc-note{grid-column:2/span 4}
+.pv-prose p+p,.pf-prose p+p{margin-top:1.1em}
+.pv-facts,.pf-prose,.pf-cv,.aw,.ct{grid-column:7/-1;padding-left:var(--pad)}
+.pv-nav{margin-top:var(--s-l)}
+.pv-nav a{grid-column:span 6;text-decoration:none}
+.pv-nav a+a{padding-left:var(--pad)}
+.pv-nav .title{display:block;margin-top:13px}
+.pv-nav a:hover .title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.pf{align-items:start}
+.pf-photo{grid-column:3/span 4;margin-right:calc(var(--g)/-2)}
+.pf-photo .plate{--ar:1/1;--zoom:1.4;--x:20;--y:16;--grade:saturate(.7) contrast(1.03)}
+.pf-scope ul,.rc-note .body{margin-top:var(--lp)}
+.pf-scope li{padding-block:10px;border-top:1px solid var(--rule)}
+.aw a{display:inline-block;margin-top:4px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px var(--g);padding:var(--g) var(--m) var(--s-m);border-top:1px solid var(--rule);font-size:15px}
+
+/* viewer */
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0e1214;color:#dadcd6}
+.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.lb-stage{position:relative;overflow:auto;overscroll-behavior:contain}
+.lb-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.zoomed .lb-stage{display:flex}
+.zoomed .lb-stage img{position:static;flex:none;height:auto;max-width:none;margin:auto;cursor:zoom-out}
+.lb-ui{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;padding:6px var(--m)}
+.lb-ui p{flex:1 1 14em;font-size:14px;line-height:1.4}
+.lb-ui button{font:inherit;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:0;padding:14px 4px;cursor:pointer}
+
+@media(min-width:801px) and (max-width:1100px){
+ .tx-r,.c-r{grid-column:7/-1}
+ .tx-l,.note,.pv-prose,.pf-scope,.rc-note{grid-column:1/span 5}
+}
+@media(min-width:801px) and (max-height:520px){.lamp-copy .lead,.prize{margin-top:15px}}
+@media(max-width:800px){
+ :root{--s-xl:clamp(84px,22vw,150px);--s-l:clamp(48px,13vw,90px);--lp:22px;--bar:52px;--pad:0px}
+ .view::before{display:none}
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .menu-btn{display:block;position:relative;z-index:2}
+ .bar nav{display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:6px;padding:var(--m)}
+ .menu-open .bar nav{display:flex}
+ .bar nav a{display:block;font-size:30px;font-weight:300;letter-spacing:0;text-transform:none;padding:8px 0}
+ .id{display:contents}
+ .mark{grid-column:1/-1;order:1;width:min(66vw,320px)}
+ .hero{grid-column:1/-1;order:2;margin:var(--s-m) 0 0}
+ .hero .plate{height:clamp(360px,60svh,720px);--pos:50% 12%}
+ .role{display:contents}
+ .role .hospitality{grid-column:1/-1;order:1}
+ .role .lead{grid-column:1/-1;order:3;margin-top:var(--s-m)}
+ .role .fields{grid-column:1/-1;order:4}
+ .tx-r,.tx-l,.c-r,.note,.seals,.me,.pg-head,.pg-lead,.pv-prose,.pv-facts,.pf-prose,.pf-cv,.pf-scope,.rc-note,.aw,.ct{grid-column:1/-1}
+ .work .txt,.job .txt,.job .f-main,.job .f-side,.c-room,.c-rods,#wai .job-cap,#harvest .honour{grid-row:auto}
+ .pg-lead{margin-top:var(--lp)}
+ .seals,.me,.pv-facts,.pf-prose,.pf-cv,.aw{margin-top:var(--s-m)}
+ .seals{margin-left:0;max-width:495px}
+ .f-day{grid-column:2/-1;grid-row:auto;margin-top:var(--s-m)}
+ .f-dusk{grid-column:1/-1;margin-inline:calc(var(--m)*-1)}
+ .f-dusk .plate{--ar:5/4;--zoom:1.78;--y:19}
+ #akuna .txt{order:1}
+ .f-cube{grid-column:1/span 5;grid-row:auto;order:2;margin-top:var(--s-m)}
+ .f-lifts{grid-column:1/-1;grid-row:auto;order:3;margin-right:calc(var(--m)*-1);margin-top:var(--s-m)}
+ .f-room{grid-column:1/-1;grid-row:auto;order:4;margin:var(--s-m) calc(var(--m)*-1) 0}
+ .c-room{order:5}
+ .f-rods{grid-row:auto;order:6;margin-top:var(--s-l)}
+ .f-rods .plate{--ar:4/3;--pos:62% 0%}
+ .c-rods{order:7}
+ .lamp-scroll{margin-top:32svh;height:158svh}
+ .lamp-pause{grid-template-rows:auto auto;align-content:center;row-gap:5svh}
+ .single{grid-column:1/-1;width:min(64vw,41svh)}
+ .lamp-copy{grid-column:1/-1;grid-row:2;justify-self:center;width:min(64vw,41svh)}
+ .lamp-copy .lead,.prize{margin-top:2.5svh}
+ .prize img{margin-left:-8px}
+ .pair-lamps{grid-column:1/5;margin-top:0}
+ .trio,.room{grid-column:1/-1}
+ .room{margin-inline:calc(var(--m)*-1)}
+ .room .cap{margin-right:var(--m)}
+ .job .f-main{margin:var(--s-m) 0 0}
+ .job .f-side{margin-top:var(--g)}
+ #mo .f-main{grid-column:1/-1}
+ #mo .f-side{grid-column:4/-1}
+ #wai .f-main{grid-column:1/-1;margin-inline:calc(var(--m)*-1)}
+ #wai .f-side{grid-column:1/span 3}
+ #wai .f-side+.f-side{grid-column:4/span 3}
+ #wai .job-cap{grid-column:1/-1}
+ #harvest .f-main{grid-column:2/-1}
+ #harvest .honour{grid-column:2/-1;margin-top:var(--s-s)}
+ .f-me,.pf-photo{grid-column:1/span 4;margin-right:0}
+ .mail{font-size:clamp(15px,4.4vw,28px)}
+ .idx a{grid-template-columns:96px minmax(0,1fr)}
+ .idx img{grid-column:1;grid-row:1/span 2}
+ .idx .title,.idx .ix-w{grid-column:2}
+ .idx .label{display:none}
+ .shot.tall{grid-column:span 3}
+ .shot.wide.noted{grid-column:1/-1}
+ .pv-nav a+a{margin-top:var(--lp)}
+ .rows>*{grid-template-columns:6.5em minmax(0,1fr)}
+}
+@media(min-width:600px) and (max-width:800px){
+ .work .txt,.job .txt{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g)}
+ .work .txt>*,.job .txt>*{grid-column:1}
+ .work .txt>.body,.job .txt>.body{grid-column:2;grid-row:1/span 2;margin-top:0}
+ .work .txt>.scope,.job .txt>.scope{grid-column:2}
+ .pv-nav a{grid-column:span 3}
+ .pv-nav a+a{margin-top:0}
+}
+@media(max-width:599px){
+ .shot.tall{grid-column:1/-1}
+ .lb-ui{gap:0 10px;justify-content:flex-end}
+ .lb-ui p{flex:1 1 calc(100% - 64px);padding-top:10px}
+}
+@media(max-width:800px) and (max-height:520px) and (orientation:landscape){
+ .lamp-pause{grid-template-rows:1fr}
+ .lamp-copy{grid-row:1;grid-column:1/4;width:auto}
+ .single{grid-column:4/7;width:min(38vw,64svh)}
+}
+@media(prefers-reduced-motion:reduce){
+ body,.bar,.home{transition:none}
+ .lamp-scroll{height:auto;margin-top:12svh}
+ .lamp-pause{position:relative;height:auto;padding-block:12svh}
+ .lamp-copy{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="red-reverse" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 -0.94 0 0 0.94  -0.88 0 0 0 0.88  -0.86 0 0 0 0.86  0 0 0 1 0"/></filter></svg>
+
+<header class="bar" id="bar">
+  <a class="home" href="#/">Francesco Cappuccio</a>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a class="m-only" href="#/">Home</a>
+    <a href="#/work">Selected Work</a>
+    <a href="#/profile">Profile</a>
+    <a href="#/recognition">Recognition</a>
+    <a href="#/contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="view" id="v-home">
+  <div class="open grid">
+    <div class="id">
+      <h1 class="mark">
+        <span class="vh">Francesco Cappuccio</span>
+        <svg viewBox="-3 -4 779 254" aria-hidden="true" focusable="false">
+          <g>
+            <path transform="translate(0 0)" d="M0 100V0H44M0 49H37"/>
+            <path transform="translate(67 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0M24 50L50 100"/>
+            <path transform="translate(127 0)" d="M0 100L42 0L84 100M14.3 66H69.7"/>
+            <path transform="translate(230 0)" d="M0 100V0L72 100V0"/>
+            <path transform="translate(331 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+            <path transform="translate(441 0)" d="M44 0H0V100H44M0 49H38"/>
+            <path transform="translate(501 0)" d="M45.75 10A23.5 23.5 0 1 0 26.5 47A26.5 26.5 0 1 1 4.8 88.7"/>
+            <path transform="translate(572 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+            <circle transform="translate(673 0)" cx="50" cy="50" r="51.5"/>
+          </g>
+          <g transform="translate(0 146)">
+            <path transform="translate(0 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+            <path transform="translate(96 0)" d="M0 100L42 0L84 100M14.3 66H69.7"/>
+            <path transform="translate(199 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0"/>
+            <path transform="translate(270 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0"/>
+            <path transform="translate(341 0)" d="M0 0V68A32 32 0 0 0 64 68V0"/>
+            <path transform="translate(433 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+            <path transform="translate(535 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+            <path transform="translate(645 0)" d="M0 0V100"/>
+            <circle transform="translate(673 0)" cx="50" cy="50" r="51.5"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="role">
+        <p class="lead">Italian architect.<br>Independent architectural lighting designer.</p>
+        <p class="hospitality">From the façade to the guest room.</p>
+        <ul class="fields label"><li>Hotels and restaurants</li><li>Façades</li><li>Sculptural glass</li></ul>
+      </div>
+    </div>
+    <figure class="hero"><a class="plate" href="#/work/pavilion-crown"><img fetchpriority="high" src="assets/pavilion-crown-5.webp" alt="Pavilion Crown, Kuala Lumpur, seen frontally by day: a lattice of faceted metal points with a glass diamond at each node."></a></figure>
+  </div>
+
+  <section class="work grid" id="pavilion">
+    <div class="txt tx-r">
+      <h2 class="title"><a href="#/work/pavilion-crown">Pavilion Crown</a></h2>
+      <p class="label">Kuala Lumpur</p>
+      <p class="body">Bugnato is the rusticated stone of the Italian palazzo: a wall cut into points, so that the sun does the drawing. Here the stone becomes metal, and every node carries a diamond of hand-blown glass. By day the façade belongs to the sun; after dark, to the glass.</p>
+      <p class="cap scope">Lighting of the entrance and drop-off, Pavilion Damansara Heights. Co-lead designer with Datuk Tan Peng Han.</p>
+    </div>
+    <figure class="f-day">
+      <a class="plate" href="#/work/pavilion-crown"><img loading="lazy" decoding="async" src="assets/pavilion-crown-4.webp" alt="Detail of the crown above the entrance canopy: faceted metal panels and clear glass diamonds in daylight."></a>
+      <figcaption class="cap">By day the relief is drawn in shadow, and the glass returns the sun as a quiet sparkle.</figcaption>
+    </figure>
+  </section>
+
+  <div class="night">
+    <div class="dusk-row grid">
+      <figure class="f-dusk" id="dusk"><a class="plate crop" href="#/work/pavilion-crown"><img loading="lazy" decoding="async" src="assets/pavilion-crown-1.webp" alt="The same façade at night: each glass diamond lit white against the warm metal."></a></figure>
+      <p class="cap c-r">After dark the glass takes over. Each diamond is one controlled point of light; on the nights the city celebrates, the façade becomes a display.</p>
+    </div>
+
+    <section class="honours grid" aria-label="International design awards">
+      <div class="note">
+        <p class="lead">For over three decades, Italian architect Francesco Cappuccio has designed lighting at every scale, from a building façade to a portable lamp.</p>
+        <p class="lead">His work has received 40 international design awards, including three LIT Lighting Design Awards.</p>
+        <p><a class="lnk label" href="#/recognition">Recognition</a></p>
+      </div>
+      <div class="seals">
+        <img loading="lazy" class="red" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award">
+        <img loading="lazy" class="lit" src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner">
+        <img loading="lazy" class="ada" src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner">
+      </div>
+    </section>
+
+    <section class="work grid" id="akuna">
+      <div class="txt tx-r">
+        <h2 class="title"><a href="#/work/akuna">Akuna</a></h2>
+        <p class="label">Le Méridien Saigon</p>
+        <p class="body">Akuna is an Aboriginal Australian word for flowing water, and the glass follows it. Beside the lifts it is ice: solid blocks on dark metal. Around the chef’s table it becomes Waves, 300 twisted Murano glass tubes and 800 straight ones beneath a U-shaped canopy.</p>
+        <p class="cap scope">Designer of Waves, the bespoke glass chandelier with narrow-beam lighting. Interior design by Noor.</p>
+      </div>
+      <figure class="f-lifts"><a class="plate" href="#/work/akuna"><img loading="lazy" decoding="async" src="assets/akuna-lighting-experience-detail-3.webp" alt="Lift lobby at Akuna: columns of lit glass blocks on dark walls, the restaurant sign glowing beyond."></a></figure>
+      <figure class="f-cube">
+        <a class="plate" href="#/work/akuna"><img loading="lazy" decoding="async" src="assets/akuna-lighting-experience-detail-2.webp" alt="Close view of the On the Rocks sconce: lit glass blocks on a dark mount."></a>
+        <figcaption class="cap">On the Rocks. Glass as ice, about to melt under the light.</figcaption>
+      </figure>
+      <figure class="f-room"><a class="plate" href="#/work/akuna"><img loading="lazy" decoding="async" src="assets/project6.webp" alt="The dining room at Akuna: laid tables in a dark room, the Waves chandelier drifting beneath the ceiling."></a></figure>
+      <p class="cap c-r c-room">Waves in the room. Its spotlights are narrow-beam and integrated in the canopy, so the piece carries its own light.</p>
+      <figure class="f-rods"><a class="plate" href="#/work/akuna"><img loading="lazy" decoding="async" src="assets/akuna-lighting-experience-detail-1.webp" alt="Waves at close range: hundreds of glass tubes suspended horizontally on fine wires below the ceiling."></a></figure>
+      <p class="cap c-r c-rods">The glass of Waves, on fine wires. A narrow beam is also a decision about what stays dark.</p>
+    </section>
+  </div>
+
+  <section class="scacco">
+    <div class="lamp-scroll" id="lamp">
+      <div class="lamp-pause grid">
+        <figure class="single"><a href="#/work/scacco-matto"><img src="assets/christmas.png" width="1764" height="1771" alt="Scacco Matto in gold, with two curved elements above a tapered base."></a></figure>
+        <div class="lamp-copy txt">
+          <h2 class="title"><a href="#/work/scacco-matto">Scacco Matto</a></h2>
+          <p class="label">Portable lamp</p>
+          <p class="lead">Three magnetic elements.<br>Five compositions.</p>
+          <div class="prize"><img loading="lazy" src="assets/archiproducts-awards-winner.jpg" alt="Archiproducts Design Awards winner" width="2400" height="981"><span class="cap">2024</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid">
+      <figure class="still pair-lamps"><a href="#/work/scacco-matto"><img loading="lazy" src="assets/scacco-matto-detail-7.webp" width="1725" height="2300" alt="Two configurations of the portable lamp in red and olive green."></a></figure>
+      <figure class="still trio"><a href="#/work/scacco-matto"><img loading="lazy" src="assets/scacco-matto-detail-3.webp" width="2200" height="1650" alt="Three arrangements of the coloured elements, overlapping in silhouette."></a></figure>
+      <figure class="room"><a href="#/work/scacco-matto"><img loading="lazy" src="assets/scacco-matto-detail-4.webp" width="2200" height="1650" alt="Three illuminated lamps casting pools of light on stepped plinths."></a><figcaption class="cap">Photography by Gaetano Del Mauro</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="coda">
+    <section class="job grid" id="mo">
+      <div class="txt tx-r">
+        <h2 class="title"><a href="#/work/mandarin-oriental-bangkok">Mandarin Oriental, Bangkok</a></h2>
+        <p class="label">Bespoke lighting</p>
+        <p class="body">On the Chao Phraya River. A precise brief within a larger project: the Salice chandelier and wall sconces in Murano glass, drawn for the riverside dining suite.</p>
+      </div>
+      <figure class="f-main"><a class="plate" href="#/work/mandarin-oriental-bangkok"><img loading="lazy" decoding="async" src="assets/mandarin-oriental-riverside-bangkok-gallery-1.webp" alt="A corner of the riverside dining suite at Mandarin Oriental, Bangkok, with a glass wall sconce beside a mirror."></a></figure>
+      <figure class="f-side"><a class="plate" href="#/work/mandarin-oriental-bangkok"><img loading="lazy" decoding="async" src="assets/mandarin-oriental-riverside-bangkok-detail-1.webp" alt="A Murano-glass wall sconce above the banquette."></a></figure>
+    </section>
+
+    <section class="job grid" id="wai">
+      <div class="txt tx-l">
+        <h2 class="title"><a href="#/work/wai">WAI</a></h2>
+        <p class="label">Sofitel Bangkok Sukhumvit</p>
+        <p class="body">Two orchid petals in steel evoke the wai, the gesture of greeting.</p>
+      </div>
+      <figure class="f-main"><a class="plate" href="#/work/wai"><img loading="lazy" decoding="async" src="assets/wai-1.webp" alt="WAI seen whole at Sofitel Bangkok Sukhumvit: two steel petals and suspended glass drops, lit."></a></figure>
+      <figure class="f-side"><a class="plate" href="#/work/wai"><img loading="lazy" decoding="async" src="assets/wai-2.webp" alt="Close view of the suspended glass drops."></a></figure>
+      <figure class="f-side"><a class="plate" href="#/work/wai"><img loading="lazy" decoding="async" src="assets/wai-5.webp" alt="A second view of the glass drops along the height of the piece."></a></figure>
+      <p class="cap job-cap">1,200 handmade drops of recycled glass.</p>
+    </section>
+
+    <section class="job grid" id="harvest">
+      <div class="txt tx-r">
+        <h2 class="title"><a href="#/work/harvest-of-light">Harvest of Light</a></h2>
+        <p class="label">SOMA Riverside Hotel, Phnom Penh</p>
+        <p class="body">A sculptural installation inspired by the fishing net. What it gathers is light.</p>
+      </div>
+      <figure class="f-main"><a class="plate" href="#/work/harvest-of-light"><img loading="lazy" decoding="async" src="assets/harvest-2.webp" alt="Harvest of Light, the installation in place at SOMA Riverside Hotel, Phnom Penh."></a></figure>
+      <div class="honour"><p class="label">LIT Lighting Design Awards 2025</p><p class="label">Custom Lighting</p></div>
+    </section>
+
+    <div class="studio">
+      <section class="grid" id="ending" aria-label="Introduction and contact">
+        <figure class="f-me"><a class="plate crop" href="#/profile"><img loading="lazy" decoding="async" src="assets/francesco-at-work.webp" alt="Francesco Cappuccio at work."></a></figure>
+        <div class="me">
+          <p class="lead">I am an Italian architect and independent lighting designer. I work between Italy and Bangkok.</p>
+          <p class="body">I work directly with architects, interior designers and hotel teams on the lighting of hotels and restaurants worldwide. <a class="lnk" href="#/profile">Read the profile</a></p>
+          <address>
+            <a class="mail lnk" href="mailto:francesco@francescocappuccio.com">francesco@<wbr>francescocappuccio.com</a><br>
+            <a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a>
+          </address>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v-work" hidden>
+  <div class="grid pg">
+    <div class="pg-head"><h1 class="h1" tabindex="-1">Selected work</h1><p class="label">Six projects</p></div>
+    <p class="lead pg-lead">A façade, a glass chandelier for a restaurant, a lamp, and three commissions each drawn for a single place.</p>
+    <ul class="idx" id="idx"></ul>
+  </div>
+</div>
+
+<div class="view" id="v-project" hidden></div>
+
+<div class="view" id="v-profile" hidden>
+  <div class="grid pg">
+    <div class="pg-head"><h1 class="h1" tabindex="-1">Profile</h1><p class="label">Francesco Cappuccio, architect</p></div>
+    <p class="lead pg-lead">I am an Italian architect and an independent architectural lighting designer. I work between Italy and Bangkok.</p>
+  </div>
+  <div class="grid pf">
+    <figure class="pf-photo"><div class="plate crop"><img loading="lazy" decoding="async" src="assets/studio-portrait.webp" alt="Portrait of Francesco Cappuccio."></div></figure>
+    <div class="pf-prose">
+      <p class="body">I trained as an architect, and after more than three decades I still begin with the building: its materials, its proportions, the hour at which guests arrive. Most of my decisions are about what should stay dark. Then come the optic, the glass, and what the guest sees first.</p>
+      <p class="body">The work shown here was made for particular places within larger projects: the entrance and drop-off of Pavilion Damansara Heights, the Waves chandelier at Le Méridien Saigon, a chandelier and sconces for Mandarin Oriental, Bangkok, sculptural pieces for Sofitel and SOMA.</p>
+      <p class="body">Today I offer independent architectural lighting for hotels, working with architects, interior designers and engineers. When a space asks for a piece of its own, I design it: a chandelier, a family of sconces, a light sculpture. You work directly with me.</p>
+      <p class="body">Over several decades I have built relationships with leading manufacturers in Italy and across Europe, and with selected OEM partners in China. If you wish, I source chandeliers and luminaires and provide a quotation suited to the agreed project budget. Whether you choose a manufacturer from my network or bring your own, I personally oversee quality control throughout production.</p>
+      <p class="body">Other work has been made for Banyan Tree Kuala Lumpur, Hilton Da Nang, Mai House Saigon, Sheraton Kuching, Stonehill Golf Club, and the Dragon King and Dragon Feast restaurants in Hong Kong.</p>
+    </div>
+  </div>
+  <div class="grid pf">
+    <div class="pf-scope">
+      <h2 class="label">Scope</h2>
+      <ul><li>Architectural lighting for hotels and restaurants</li><li>Façade and exterior lighting</li><li>Lighting concept</li><li>Luminaire selection, optics and specification</li><li>Technical development, tender and mock-up reviews</li><li>Bespoke luminaires and light sculptures</li><li>Chandelier and luminaire sourcing and quotations</li><li>Personal oversight of production quality control</li></ul>
+    </div>
+    <dl class="rows pf-cv">
+      <div><dt class="label">Present</dt><dd>Independent lighting design practice. Lighting concepts, specifications and bespoke luminaires for hospitality projects.</dd></div>
+      <div><dt class="label">2012–2024</dt><dd>Lightsculptures, co-founder and Creative Director. Directed the Bangkok design team from concept sketches to technical drawings and specifications.</dd></div>
+      <div><dt class="label">2018–2022</dt><dd>Kochuucreate, Creative Director. Twenty collections, including lighting, from concept to material selection.</dd></div>
+      <div><dt class="label">2005–2018</dt><dd>Accademia Italiana, Academic Director. Design programmes in Florence and Bangkok; masterclasses in interior and lighting design.</dd></div>
+      <div><dt class="label">2000–2005</dt><dd>MOTI (Lumere), Creative Director, Salerno. Four lighting families for the contract market.</dd></div>
+      <div><dt class="label">1994–1997</dt><dd>Postgraduate Specialization in Industrial Design, with a focus on lighting, University of Naples Federico II.</dd></div>
+      <div><dt class="label">1994</dt><dd>Master of Architecture, University of Naples Federico II.</dd></div>
+      <div><dt class="label">Languages</dt><dd>Italian, English, Spanish.</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="view" id="v-recognition" hidden>
+  <div class="grid pg">
+    <div class="pg-head"><h1 class="h1" tabindex="-1">Recognition</h1><p class="label">International design awards</p></div>
+    <p class="lead pg-lead">My work has received 40 international design awards, including three LIT Lighting Design Awards.</p>
+  </div>
+  <div class="grid rc">
+    <div class="seals">
+      <img class="red" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award">
+      <img class="lit" src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner">
+      <img class="ada" src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner">
+    </div>
+  </div>
+  <div class="grid rc">
+    <div class="rc-note"><h2 class="label">Selected awards</h2><p class="body">A selection of six. The complete list is available on request.</p></div>
+    <ol class="rows aw">
+      <li><span class="label">2025</span><span>LIT Lighting Design Awards · Designer / Custom Lighting<br><a class="lnk" href="#/work/harvest-of-light">Harvest of Light, SOMA Riverside Hotel</a></span></li>
+      <li><span class="label">2024</span><span>Archiproducts Design Awards · Winner, Lighting<br><a class="lnk" href="#/work/scacco-matto">Scacco Matto, modular portable lamp</a></span></li>
+      <li><span class="label">2023</span><span>LIT Lighting Design Awards · Bar and Restaurant Lighting Design<br><a class="lnk" href="#/work/akuna">Akuna, Le Méridien Saigon</a></span></li>
+      <li><span class="label">2023</span><span>LIT Lighting Design Awards · LED Exterior Lighting Design<br><a class="lnk" href="#/work/pavilion-crown">The Pavilion Crown, Pavilion Damansara Heights</a></span></li>
+      <li><span class="label">2023</span><span>MUSE Design Awards · Gold, Chandeliers<br><a class="lnk" href="#/work/wai">WAI, Sofitel Bangkok Sukhumvit</a></span></li>
+      <li><span class="label">Red Dot</span><span>Red Dot Award<br>Rubbernetto Faucet</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="view" id="v-contact" hidden>
+  <div class="grid pg">
+    <div class="pg-head"><h1 class="h1" tabindex="-1">Contact</h1><p class="label">Italy · Bangkok</p></div>
+    <p class="lead pg-lead">For a hotel, a façade or a single luminaire, write to me directly.</p>
+    <address class="ct">
+      <a class="mail lnk" href="mailto:francesco@francescocappuccio.com">francesco@<wbr>francescocappuccio.com</a><br>
+      <a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a>
+    </address>
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <a class="lnk" href="mailto:francesco@francescocappuccio.com">francesco@francescocappuccio.com</a>
+  <a class="lnk" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Image viewer">
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="lb-ui">
+    <p id="lbCap"></p>
+    <span class="label" id="lbN" aria-live="polite"></span>
+    <button type="button" data-lb="prev" aria-label="Previous image">Prev</button>
+    <button type="button" data-lb="next" aria-label="Next image">Next</button>
+    <button type="button" data-lb="zoom" id="lbZoom" aria-pressed="false">Zoom</button>
+    <button type="button" data-lb="close">Close</button>
+  </div>
+</dialog>
+
+<script>
+(()=>{
+const root=document.documentElement,st=root.style,$=s=>document.querySelector(s),L='LIT Lighting Design Awards ',LS='Lightsculptures / Cappuccio<wbr>DesignStudio';
+const P=[
+{s:'pavilion-crown',t:'The Pavilion Crown',w:'Pavilion Damansara Heights, Kuala Lumpur',k:'Façade lighting',tone:'day',n:2,
+lead:'A curved façade and drop-off for the main entrance of the mall: Italian bugnato, redrawn in metal and glass.',
+tx:["Bugnato is the rusticated stone of the Italian palazzo, a wall cut into points so that the sun does the drawing. On the Crown the points are metal, and every node carries a hand-blown glass ornament in a princess-diamond cut.",
+"By day the façade belongs to the sun. The relief is drawn in shadow, the glass returns the light as a quiet sparkle, and the cladding shades the entrance.",
+"After dark it belongs to the glass. Each ornament is a point of light under DMX control, and on the nights the city celebrates the façade becomes a display of pixels. The glass and the aluminium are recycled.",
+"My part was the lighting of the entrance and the drop-off, from concept through technical development and tender, and the coordination of the lighting across seven secondary façades. With the façade engineer and the consultants I refined the geometry of the module, so that the light is integrated into the cladding."],
+f:[['Location','Pavilion Damansara Heights, Kuala Lumpur, Malaysia'],['Scope','Entrance and drop-off lighting, from concept through technical development and tender; coordination of lighting across seven secondary façades'],['Role','Co-lead designer with Datuk Tan Peng Han'],['Credits',LS],['Client','Pavilion Damansara Heights'],['Completion','October 2023'],['Award',L+'2023 · Winner, LED Exterior Lighting Design']],
+im:[['pavilion-crown-5.webp',1533,2300,'The Crown seen frontally by day: a lattice of faceted metal points with a glass diamond at each node.'],
+['pavilion-crown-4.webp',1533,2300,'The crown above the entrance canopy: faceted metal panels and clear glass diamonds in daylight.'],
+['pavilion-crown-1.webp',2200,1467,'The façade at night: each glass diamond lit white against the warm metal.'],
+['pavilion-crown-7.webp',2200,1467,'The entrance at night, canopy and façade lit above the drop-off.'],
+['pavilion-crown-6.webp',1533,2300,'Glass diamonds at the nodes of the lattice, seen from below.'],
+['pavilion-crown-8.webp',1533,2300,'The curved façade lit at night, seen from the street.'],
+['pavilion-crown-2.webp',2200,1467,'The curve of the cladding, looking along the faceted panels.'],
+['pavilion-crown-3.webp',2200,1467,'The lattice of glass diamonds at close range.']]},
+{s:'akuna',t:'Akuna',w:'Le Méridien Saigon, Ho Chi Minh City',k:'Glass chandelier',tone:'night',th:5,
+lead:'Akuna takes its name from an Aboriginal Australian word for flowing water. The glass follows water through its three states: solid, liquid, gas.',
+tx:["The room is dark, and lit glass is what a guest sees first. The journey begins in the lift lobby with the sconces On the Rocks: solid blocks, like ice that seems to melt under the light. In the private room the ice gathers into a chandelier, with dimmable downlight over the dining table.",
+"At the counter ten oversized illuminated drops stand for the liquid state. Around the chef's table the chandelier Waves is the splash: 300 twisted Murano glass tubes and 800 straight ones, suspended from a U-shaped canopy.",
+"Waves is my design, and it carries its own light. I chose narrow-beam spotlights and integrated them in the canopy the glass hangs from: a narrow beam is also a decision about what stays dark. The glass is recycled, the fittings are aluminium."],
+f:[['Location','Le Méridien Saigon, Ho Chi Minh City, Vietnam'],['Scope','Waves, the bespoke glass chandelier, with narrow-beam spotlights integrated in its canopy'],['Role','Designer of Waves'],['Credits',LS+'. Interior design by Noor'],['Client','Le Méridien Saigon'],['Completion','May 2023'],['Award',L+'2023 · Bar and Restaurant Lighting Design']],
+im:[['project6.webp',2200,1467,'The dining room at Akuna, with the Waves chandelier beneath the ceiling above the tables.'],
+['akuna-lighting-experience-detail-3.webp',2200,1467,'Lift lobby: On the Rocks, columns of lit glass blocks, with the restaurant sign glowing beyond.'],
+['akuna-lighting-experience-detail-2.webp',1250,1667,'On the Rocks at close range: lit glass blocks on a dark mount.'],
+['akuna-lit-award-1.webp',1534,2300,'A glass block sconce on the wall beside a window.'],
+['akuna-lit-award-2.webp',2200,1467,'A chandelier of glass blocks beneath the ceiling cove.'],
+['akuna-lighting-experience-detail-1.webp',2200,1467,'Waves at close range: hundreds of glass tubes suspended horizontally on fine wires.'],
+['akuna-lighting-experience-detail-4.webp',2200,1467,'A figure seated at a table beneath a glass pendant, the Akuna sign on the wall behind.']]},
+{s:'scacco-matto',t:'Scacco Matto',w:'Portable lamp',k:'Product',tone:'paper',th:1,
+lead:'A portable lamp in three magnetic elements. Rearranged, they make five light sculptures.',
+tx:["Scacco Matto looks back to the radical design of the 1960s, when an object was allowed to be a game. Three elements hold together by magnets; taken apart and recomposed, they become five different lamps. It can be a vase, a sculpture, or a way of sending light to one precise place.",
+"The five combinations recall the pieces on a chessboard. Scacco matto is the Italian for checkmate.",
+"I designed it as an invitation to touch the lamp, to explore how form and light change the atmosphere of a room at home."],
+f:[['Type','Modular portable lamp'],['Design','Francesco Cappuccio'],['Photography','Gaetano Del Mauro'],['Date','May 2024'],['Award','Archiproducts Design Awards 2024 · Winner, Lighting']],
+im:[['scacco-matto-detail-4.webp',2200,1650,'Three illuminated lamps casting pools of light on stepped plinths.'],
+['scacco-matto-detail-3.webp',2200,1650,'Three arrangements of the coloured elements, overlapping in silhouette.'],
+['scacco-matto-detail-7.webp',1725,2300,'Two configurations of the lamp in red and olive green.'],
+['scacco-matto-detail-6.webp',1725,2300,'A tall configuration in blue, green and pink.'],
+['scacco-matto-detail-5.webp',2200,1652,'A low configuration in olive green with an orange top.'],
+['project3.webp',2200,2200,'The elements taken apart: cones and caps in olive, copper and red.'],
+['christmas.png',1764,1771,'Scacco Matto in gold, with two curved elements above a tapered base.']]},
+{s:'mandarin-oriental-bangkok',t:'Mandarin Oriental, Bangkok',w:'Riverside dining suite',k:'Bespoke luminaires',tone:'day',n:2,th:1,
+lead:'A chandelier and wall sconces in Murano glass, for a dining suite on the Chao Phraya River.',
+tx:["The hotel has stood on the river for generations. My brief was a precise one within a larger project: the bespoke lighting of the riverside dining suite, drawn to measure for the room.",
+"I designed the Salice chandelier, salice being the Italian word for willow, and the Murano-glass wall sconces that accompany it."],
+f:[['Location','Mandarin Oriental, Bangkok, on the Chao Phraya River'],['Scope','Salice chandelier; Murano-glass wall sconces'],['Role','Designer of the bespoke luminaires'],['Credits','Designed with Lightsculptures']],
+im:[['mandarin-oriental-riverside-bangkok-detail-2.webp',1110,1474,'The riverside dining suite with the chandelier above the tables.'],
+['mandarin-oriental-riverside-bangkok-gallery-1.webp',1080,1350,'A corner of the dining suite: a glass wall sconce beside a mirror.'],
+['project1.webp',1110,1474,'The chandelier within the recess of the ceiling.'],
+['mandarin-oriental-riverside-bangkok-detail-1.webp',1000,1499,'A Murano-glass wall sconce above the banquette.'],
+['mandarin-oriental-4.webp',900,600,'Study drawing of the glass elements, front and side views.','Study drawing, front and side views.']]},
+{s:'wai',t:'WAI',w:'Sofitel Bangkok Sukhumvit',k:'Sculptural chandelier',tone:'night',n:2,
+lead:'Two orchid petals in steel, held a moment before they meet: the wai, the gesture of greeting.',
+tx:["The wai is a slight bow with the palms pressed together. The chandelier holds the instant just before the hands close: two petals of the orchid, in steel, suspended as if time had stopped.",
+"Where the petals meet there is water: 1,200 handcrafted droplets of recycled glass. Their arrangement was set by an algorithm written for the piece, to strengthen the splash that rises from the union of the two petals.",
+"Sofitel is a French house, and the piece speaks of the long friendship between the two countries. It also recalls Songkran, the water festival of the traditional New Year."],
+f:[['Location','Sofitel Bangkok Sukhumvit, Bangkok'],['Type','Sculptural chandelier'],['Materials','Steel petals; recycled-glass droplets'],['Design','Francesco Cappuccio'],['Interior design','P49'],['Award','MUSE Design Awards 2023 · Gold, Chandeliers']],
+im:[['wai-1.webp',1440,1920,'WAI seen whole: two steel petals and suspended glass drops, lit.'],
+['wai-2.webp',1439,1920,'Close view of the suspended glass drops.'],
+['wai-3.webp',1440,1920,'The cascade of drops through the height of the space.'],
+['wai-4.webp',1440,1920,'The drops seen through the glazing.'],
+['wai-5.webp',1440,1920,'The glass drops along the height of the piece.'],
+['wai-6.webp',1440,1920,'WAI glimpsed through the tall windows.']]},
+{s:'harvest-of-light',t:'Harvest of Light',w:'SOMA Riverside Hotel, Phnom Penh',k:'Light sculpture',tone:'day',n:2,
+lead:'A suspended light sculpture for the hotel lobby, drawn from the handwoven fishing net. What it gathers is light.',
+tx:["The piece is a homage to the sea and to the fishing community that lives from it: a fisherman's net in steel, lifted above the guests. It asks them to pause and look up.",
+"I was lead designer, and designed it with Koonanan Panyahom."],
+f:[['Location','SOMA Riverside Hotel, Phnom Penh'],['Type','Suspended light sculpture, hotel lobby'],['Role','Lead designer, with Koonanan Panyahom'],['Credits','Cappuccio Design Studio / Lightsculptures'],['Date','April 2025'],['Award',L+'2025 · Designer / Custom Lighting']],
+im:[['harvest-2.webp',1342,1597,'Harvest of Light in place in the lobby of SOMA Riverside Hotel.'],
+['harvest-3.webp',1023,1589,'Concept rendering of the sculpture in the lobby.','Concept rendering.']]}
+];
+
+const views=[...document.querySelectorAll('.view')],VP=$('#v-project'),bar=$('#bar'),mb=$('#menuBtn'),
+ NAMES={work:'Selected Work',profile:'Profile',recognition:'Recognition',contact:'Contact'},
+ rm=matchMedia('(prefers-reduced-motion: reduce)'),pos={};
+let view='home',proj=null,key='',byLink=false,started=false,queued=false,sig='';
+
+/* the dimmer: stone to slate at dusk, slate to white under the lamp, white back to stone */
+const dusk=$('#dusk'),lamp=$('#lamp'),ending=$('#ending'),D=[205,208,204],N=[14,18,20],W=[255,255,255],
+ sm=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x)),
+ mix=(a,b,t)=>'rgb('+a.map((c,i)=>Math.round(c+(b[i]-c)*t))+')';
+function update(){
+ queued=false;if(view!=='home')return;
+ const vh=innerHeight,t=sm((vh*.95-dusk.getBoundingClientRect().top)/(vh*.65)),
+  y=lamp.getBoundingClientRect().top/vh,
+  raw=innerWidth<=800&&vh>innerWidth?(.22-y)/.6:(.12-y)/.55,
+  paper=rm.matches?+(y<.55):sm(raw),
+  e=ending.getBoundingClientRect().top,
+  stone=rm.matches?+(e<vh*.6):sm((vh*.95-e)/(vh*.65)),
+  bg=stone?mix(W,D,stone):paper?mix(N,W,paper):mix(D,N,t),
+  lg=(rm.matches?paper:sm((raw-.62)/.38)).toFixed(3),k=bg+lg+t.toFixed(3);
+ root.classList.toggle('past',scrollY>vh*.5);
+ if(k===sig)return;sig=k;
+ st.setProperty('--bg',bg);st.setProperty('--t',t.toFixed(3));st.setProperty('--legend',lg);
+ root.dataset.tone=t>.5&&paper<.48?'night':'day';
+}
+const request=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+addEventListener('scroll',request,{passive:true});addEventListener('resize',request);
+rm.addEventListener('change',()=>{sig='';request()});
+
+/* menu */
+function menu(on){root.classList.toggle('menu-open',on);mb.setAttribute('aria-expanded',on);mb.textContent=on?'Close':'Menu'}
+mb.addEventListener('click',()=>menu(!root.classList.contains('menu-open')));
+bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('menu-open')){menu(false);mb.focus()}});
+
+/* index and project views */
+$('#idx').innerHTML=P.map(p=>`<li><a href="#/work/${p.s}"><img src="assets/${p.im[p.th||0][0]}" alt="" loading="lazy" decoding="async"><span class="title">${p.t}</span><span class="ix-w">${p.w}</span><span class="label">${p.k}</span></a></li>`).join('');
+const fig=(m,j)=>`<figure class="shot ${m[1]>m[2]?'wide':'tall'}${m[4]?' noted':''}"><button type="button" data-i="${j}"><img src="assets/${m[0]}" width="${m[1]}" height="${m[2]}" alt="${m[3]}" loading="${j?'lazy':'eager'}" decoding="async"></button>${m[4]?`<figcaption class="cap">${m[4]}</figcaption>`:''}</figure>`;
+function render(p){
+ const i=P.indexOf(p),a=P[(i+5)%6],b=P[(i+1)%6],sh=p.im.map(fig),n=p.n||1;
+ VP.innerHTML=`<div class="grid pg"><p class="pv-back"><a class="lnk label" href="#/work">← Selected work</a></p><div class="pg-head"><h1 class="h1" tabindex="-1">${p.t}</h1><p class="label">${p.w}</p></div><p class="lead pg-lead">${p.lead}</p></div>
+<div class="grid shots">${sh.slice(0,n).join('')}</div>
+<div class="grid pv-text"><div class="pv-prose">${p.tx.map(x=>`<p>${x}</p>`).join('')}</div><dl class="rows pv-facts">${p.f.map(x=>`<div><dt class="label">${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>
+${sh.length>n?`<div class="grid shots">${sh.slice(n).join('')}</div>`:''}
+<nav class="grid pv-nav" aria-label="More projects"><a href="#/work/${a.s}"><span class="label">Previous</span><span class="title">${a.t}</span></a><a href="#/work/${b.s}"><span class="label">Next</span><span class="title">${b.t}</span></a></nav>`;
+}
+
+/* viewer */
+const lb=$('#lb'),lbi=$('#lbImg'),stage=$('#lbStage'),zb=$('#lbZoom');
+let set=[],at=0,opener=null,tx=null;
+const zoomed=()=>lb.classList.contains('zoomed');
+function zoom(on){
+ lb.classList.toggle('zoomed',on);zb.setAttribute('aria-pressed',on);zb.textContent=on?'Fit':'Zoom';
+ if(on){const m=set[at],s=Math.min(stage.clientWidth/m[1],stage.clientHeight/m[2]);lbi.style.width=Math.round(m[1]*s*2.5)+'px';stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,(stage.scrollHeight-stage.clientHeight)/2)}
+ else lbi.style.width='';
+}
+function show(i){at=(i+set.length)%set.length;const m=set[at];zoom(false);lbi.src='assets/'+m[0];lbi.alt=m[3];$('#lbCap').textContent=m[3];$('#lbN').textContent=(at+1)+' / '+set.length}
+VP.addEventListener('click',e=>{const b=e.target.closest('.shot button');if(!b||!proj)return;opener=b;set=proj.im;lb.showModal();show(+b.dataset.i)});
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){const k=b.dataset.lb;k==='close'?lb.close():k==='zoom'?zoom(!zoomed()):show(at+(k==='next'?1:-1))}else if(e.target===lbi)zoom(!zoomed())});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1);else if(e.key==='+'||e.key==='=')zoom(true);else if(e.key==='-')zoom(false)});
+lb.addEventListener('close',()=>{zoom(false);if(opener&&opener.isConnected)opener.focus()});
+stage.addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null||zoomed())return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)show(at+(d<0?1:-1))});
+
+/* views */
+function route(){
+ const h=location.hash.replace(/^#\/?/,'').split('/');
+ let v=h[0]||'home',p=null;
+ if(v==='work'&&h[1]){p=P.find(x=>x.s===h[1]);v=p?'project':'work'}
+ if(v!=='home'&&v!=='project'&&!NAMES[v])v='home';
+ if(key)pos[key]=scrollY;
+ menu(false);if(lb.open)lb.close();
+ view=v;proj=p;key=p?p.s:v;
+ if(p)render(p);
+ views.forEach(el=>{el.hidden=el.id!=='v-'+v});
+ root.dataset.view=v;
+ if(v!=='home'){st.removeProperty('--bg');root.dataset.tone=p?p.tone:v==='recognition'?'night':'day'}
+ document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#/'+(p?'work':v==='home'?'':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.title=(p?p.t+' — ':NAMES[v]?NAMES[v]+' — ':'')+'Francesco Cappuccio'+(v==='home'?' — Architectural Lighting Designer':'');
+ const y=v==='home'||!byLink?pos[key]||0:0;byLink=false;
+ scrollTo(0,y);sig='';update();
+ if(started&&v!=='home'){const f=$('#v-'+v+' h1');if(f)f.focus({preventScroll:true})}
+ started=true;
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#/"]');if(!a)return;
+ const to=a.getAttribute('href');byLink=true;menu(false);
+ if(to===location.hash||(to==='#/'&&view==='home')){e.preventDefault();byLink=false;scrollTo({top:0,behavior:rm.matches?'auto':'smooth'})}
+});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>

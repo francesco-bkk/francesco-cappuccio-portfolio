@@ -1,13 +1,193 @@
 {
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node build-hospitality.mjs",
+  "outputDirectory": "dist/live",
+  "trailingSlash": true,
   "redirects": [
+    {
+      "source": "/work/vertier-collection",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/vertier-collection/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/deco",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/deco/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/bloom",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/bloom/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/falcons",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/falcons/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/cinque-terre",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/cinque-terre/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/home-collection-2026",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/home-collection-2026/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/the-bird-and-the-silk-thread",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/the-bird-and-the-silk-thread/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/framed",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/framed/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/original-sin",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/original-sin/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/hill-bench-storage",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/hill-bench-storage/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/gio",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/gio/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/quadra",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/quadra/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/amsterdam",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/amsterdam/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/metro",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/metro/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/nexum",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/nexum/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/hinge",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/hinge/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/aries-sofa",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/aries-sofa/",
+      "destination": "/",
+      "permanent": false
+    },
     {
       "source": "/home/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/home",
-      "destination": "/",
+      "source": "/profile/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/awards/",
+      "destination": "/recognition/",
       "permanent": true
     },
     {
@@ -16,18 +196,8 @@
       "permanent": true
     },
     {
-      "source": "/accessibility-statement",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
       "source": "/privacy-policy/",
       "destination": "/privacy/",
-      "permanent": true
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/privacy",
       "permanent": true
     },
     {
@@ -36,18 +206,33 @@
       "permanent": true
     },
     {
-      "source": "/terms-and-conditions",
-      "destination": "/terms",
+      "source": "/portfolio/",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/work/pavilion-crown/",
+      "destination": "/work/damansara/",
+      "permanent": true
+    },
+    {
+      "source": "/work/akuna/",
+      "destination": "/work/akuna-lighting-experience/",
+      "permanent": true
+    },
+    {
+      "source": "/work/mandarin-oriental-bangkok/",
+      "destination": "/work/mandarin-oriental-riverside-bangkok/",
+      "permanent": true
+    },
+    {
+      "source": "/work/harvest-of-light/",
+      "destination": "/work/harvest/",
       "permanent": true
     },
     {
       "source": "/portfolio-collections/:collection/:slug/",
       "destination": "/work/:slug/",
-      "permanent": true
-    },
-    {
-      "source": "/portfolio-collections/:collection/:slug",
-      "destination": "/work/:slug",
       "permanent": true
     }
   ]
