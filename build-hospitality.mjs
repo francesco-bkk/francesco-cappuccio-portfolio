@@ -93,7 +93,17 @@ function runtime(view,p) {
 async function emit(path,source) {
   if (source.includes('#/')) throw new Error('Unresolved hash navigation on ' + path);
   await mkdir(join(out,path), {recursive:true});
-  await writeFile(join(out,path,'index.html'),source);
+  // Measure only the public site. Skip local previews and alternate deployment URLs.
+  const analytics = `<script>
+if(location.origin === '${base}') {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const analytics = document.createElement('script');
+  analytics.src = '/_vercel/insights/script.js';
+  analytics.defer = true;
+  document.head.appendChild(analytics);
+}
+</script>`;
+  await writeFile(join(out,path,'index.html'),source.replace('<style>',analytics+'\n<style>'));
 }
 for (const [view,label,description,photo,p] of pages) {
   const active = '#/' + (p?'work':view==='home'?'':view);
