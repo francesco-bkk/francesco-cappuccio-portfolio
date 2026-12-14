@@ -86,7 +86,8 @@ function runtime(view,p) {
   ];
   if(view==='home') bits.push("let queued=false,sig='';",part(js,'/* the dimmer:','/* menu */'),
     "update();addEventListener('pageshow',request);");
-  if(p) bits.push('const proj='+JSON.stringify({im:p.im})+';',part(js,'/* viewer */','/* views */'));
+  if(p) bits.push('const proj='+JSON.stringify({im:p.im})+';',part(js,'/* viewer */','/* contact form */'));
+  if(view==='contact') bits.push(part(js,'/* contact form */','/* views */'));
   return '<script>\n'+bits.join('\n')+'\n})();\n</script>\n</body>\n</html>\n';
 }
 
@@ -120,7 +121,7 @@ for (const [view,label,description,photo,p] of pages) {
     .replace(/href="(#\/[^"]*)"/g,(_,hash)=>{
       if(!paths.has(hash)) throw new Error('Unknown path '+hash);
       return 'href="'+paths.get(hash)+'"';
-    }).replace(/(["'(])assets\//g,'$1/assets/');
+    }).replace(/(["'(]|, )assets\//g,'$1/assets/');
   if (!doc.includes('<h1') || (p && !doc.includes('class="shot '))) throw new Error('Missing content for ' + path);
   await emit(path,doc);
 }
