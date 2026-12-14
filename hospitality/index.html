@@ -88,6 +88,13 @@ figcaption{margin-top:var(--s-s)}
 .work .txt,.job .txt{grid-row:1;align-self:start}
 .f-day{grid-column:2/span 4;grid-row:1;margin-top:var(--s-l)}
 .f-day .plate{--ar:2/3}
+/* R02: the day portrait and its caption fit a wide, shallow screen; the Pavilion text follows the reader down to the foot of the photograph and stops before dusk */
+@media(min-width:801px){
+ .f-day{width:min(100%,max(300px,calc((100svh - var(--bar) - 6.5em)*2/3)))}
+}
+@media(min-width:801px) and (min-height:640px){
+ #pavilion .txt{position:sticky;top:calc(var(--bar) + var(--s-m))}
+}
 .dusk-row{padding-top:var(--s-xl)}
 .f-dusk{grid-column:3/-1;margin-right:calc(var(--m)*-1)}
 .f-dusk .plate{--ar:16/9;--zoom:1.35;--x:0;--y:20.5}
@@ -181,6 +188,12 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .shot img{width:100%;height:auto}
 [data-tone=paper] .shot img{mix-blend-mode:multiply}
 .shot.tall figcaption{padding-left:var(--pad)}
+/* R02: portrait pairs fit the viewport and close on the central axis; .l and .r are set in render() from each portrait's place in its row */
+@media(min-width:801px){
+ .shot.tall{width:min(100%,max(300px,calc((100svh - var(--bar) - 6.5em)*var(--r,.667))))}
+ .shot.tall.l{justify-self:end}
+ .shot.tall.r{justify-self:start}
+}
 .pv-text,.pf,.rc{margin-top:var(--s-l)}
 .pv-prose,.pf-scope,.rc-note{grid-column:2/span 4}
 .pv-prose p+p,.pf-prose p+p{margin-top:1.1em}
@@ -310,6 +323,8 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 }
 @media(max-width:599px){
  .shot.tall{grid-column:1/-1}
+ .f-day,.f-cube{grid-column:1/-1}
+ .f-lifts{margin-right:0}
  .lb-ui{gap:0 10px;justify-content:flex-end}
  .lb-ui p{flex:1 1 calc(100% - 64px);padding-top:10px}
 }
@@ -707,9 +722,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.cont
 /* index and project views */
 const ss=(f,w)=>f.endsWith('.webp')?` srcset="${[800,1400].filter(v=>w>=v*1.2).map(v=>`assets/${f.slice(0,-5)}-${v}.webp ${v}w`).concat(`assets/${f} ${w}w`).join(', ')}"`:'';
 $('#idx').innerHTML=P.map(p=>`<li><a href="#/work/${p.s}"><img src="assets/${p.im[p.th||0][0]}"${ss(p.im[p.th||0][0],p.im[p.th||0][1])} sizes="(max-width:800px) 96px, 17vw" alt="" loading="lazy" decoding="async"><span class="title">${p.t}</span><span class="ix-w">${p.w}</span><span class="label">${p.k}</span></a></li>`).join('');
-const fig=(m,j)=>`<figure class="shot ${m[1]>m[2]?'wide':'tall'}${m[4]?' noted':''}"><button type="button" data-i="${j}"><img src="assets/${m[0]}"${ss(m[0],m[1])} sizes="${m[1]>m[2]?'100vw':'(max-width:599px) 100vw, 50vw'}" width="${m[1]}" height="${m[2]}" alt="${m[3]}" loading="${j?'lazy':'eager'}" decoding="async"></button>${m[4]?`<figcaption class="cap">${m[4]}</figcaption>`:''}</figure>`;
+const fig=(m,j)=>`<figure class="shot ${m[1]>m[2]?'wide':'tall'}${m[4]?' noted':''}"${m[1]>m[2]?'':` style="--r:${(m[1]/m[2]).toFixed(4)}"`}><button type="button" data-i="${j}"><img src="assets/${m[0]}"${ss(m[0],m[1])} sizes="${m[1]>m[2]?'100vw':'(max-width:599px) 100vw, 50vw'}" width="${m[1]}" height="${m[2]}" alt="${m[3]}" loading="${j?'lazy':'eager'}" decoding="async"></button>${m[4]?`<figcaption class="cap">${m[4]}</figcaption>`:''}</figure>`;
 function render(p){
- const i=P.indexOf(p),a=P[(i+5)%6],b=P[(i+1)%6],sh=p.im.map(fig),n=p.n||1;
+ const i=P.indexOf(p),a=P[(i+5)%6],b=P[(i+1)%6],n=p.n||1;
+ // Assign Claude's left/right flags during generation, also in the DOM-free static build.
+ let k=0;
+ const sh=p.im.map((m,j)=>{
+  if(j===n||m[1]>m[2])k=0;
+  const markup=fig(m,j);
+  return m[1]>m[2]?markup:markup.replace('class="shot tall','class="shot tall '+(k++%2?'r':'l'));
+ });
  VP.innerHTML=`<div class="grid pg"><p class="pv-back"><a class="lnk label" href="#/work">← Selected work</a></p><div class="pg-head"><h1 class="h1" tabindex="-1">${p.t}</h1><p class="label">${p.w}</p></div><p class="lead pg-lead">${p.lead}</p></div>
 <div class="grid shots">${sh.slice(0,n).join('')}</div>
 <div class="grid pv-text"><div class="pv-prose">${p.tx.map(x=>`<p>${x}</p>`).join('')}</div><dl class="rows pv-facts">${p.f.map(x=>`<div><dt class="label">${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>

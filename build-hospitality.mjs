@@ -132,7 +132,7 @@ for (const path of ['/privacy/','/terms/']) {
   urls.push(path);
 }
 const terms = await readFile('hospitality/terms/index.html','utf8');
-await writeFile(join(out,'404.html'),terms.slice(0,terms.indexOf('<main>')).replace('<title>Terms','<meta name="robots" content="noindex">\n<title>Page not found')+
+await writeFile(join(out,'404.html'),terms.slice(0,terms.indexOf('<main>')).replace('<title>Terms','<meta name="robots" content="noindex">\n<title>Page not found').replace(/<meta name="description"[^>]*>\s*/,'')+
   '<main><h1>Page not found</h1><p>This page is no longer available.</p><p><a href="/work/">Selected work</a></p></main></html>\n');
 await writeFile(join(out,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n');
 await writeFile(join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
