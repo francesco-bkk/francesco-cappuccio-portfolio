@@ -88,9 +88,13 @@ figcaption{margin-top:var(--s-s)}
 .work .txt,.job .txt{grid-row:1;align-self:start}
 .f-day{grid-column:2/span 4;grid-row:1;margin-top:var(--s-l)}
 .f-day .plate{--ar:2/3}
-/* R02: the day portrait and its caption fit a wide, shallow screen; the Pavilion text follows the reader down to the foot of the photograph and stops before dusk */
+/* Align daylight with the first line below the title and location. */
 @media(min-width:801px){
- .f-day{width:min(100%,max(300px,calc((100svh - var(--bar) - 6.5em)*2/3)))}
+ #pavilion{--heading:clamp(26px,2.3vw,36px)}
+ #pavilion .title{font-size:var(--heading)}
+ .f-day{grid-column:2/span 5;margin-right:var(--pad);margin-top:calc(var(--heading)*1.12 + 13px + 19.5px + var(--lp) + .34em)}
+ .f-day .plate{--ar:4/5;width:100%;max-height:max(min(33vw,540px),calc(100svh - var(--bar) - 6.5em));--pos:50% 53%}
+ .f-day .cap{text-wrap:pretty}
 }
 @media(min-width:801px) and (min-height:640px){
  #pavilion .txt{position:sticky;top:calc(var(--bar) + var(--s-m))}
@@ -103,10 +107,14 @@ figcaption{margin-top:var(--s-s)}
 .note{grid-column:2/span 4}
 .note p+p{margin-top:1.1em}
 .seals{grid-column:7/-1;display:flex;align-items:center;justify-content:space-between;margin-left:var(--pad);max-width:670px;background:var(--night);isolation:isolate}
-.seals img{mix-blend-mode:screen;height:auto;min-width:0}
-.seals .red{width:33%;filter:url(#red-reverse)}
-.seals .lit{width:29%;filter:grayscale(1) invert(1) contrast(1.12) brightness(.9)}
-.seals .ada{width:29%;filter:invert(1) brightness(.84)}
+.seals a{display:block;min-width:0}
+.seals img{width:100%;mix-blend-mode:screen;height:auto;min-width:0}
+.seals .red{width:33%}
+.seals .red img{filter:url(#red-reverse)}
+.seals .lit{width:29%}
+.seals .lit img{filter:grayscale(1) invert(1) contrast(1.12) brightness(.9)}
+.seals .ada{width:29%}
+.seals .ada img{filter:invert(1) brightness(.84)}
 .f-lifts{grid-column:1/span 6;grid-row:2;align-self:end;margin-top:var(--s-l);margin-right:calc(var(--g)/-2)}
 .f-lifts .plate{--grade:saturate(.72) contrast(1.03)}
 .f-cube{grid-column:8/span 4;grid-row:2;align-self:end;margin-top:var(--s-l)}
@@ -117,6 +125,16 @@ figcaption{margin-top:var(--s-s)}
 .f-rods{grid-column:1/-1;grid-row:5;margin:var(--s-l) calc(var(--m)*-1) 0}
 .f-rods .plate{--ar:2/1;--pos:50% 0%;--grade:saturate(.58) contrast(1.06) brightness(.97)}
 .c-rods{grid-row:6}
+@supports (grid-template-rows:subgrid){
+ @media(min-width:801px){
+  .f-cube{grid-row:2/span 2;display:grid;grid-template-rows:subgrid;align-self:stretch}
+  .f-cube .plate{align-self:end;width:100%}
+  .f-room{grid-row:4}
+  .c-room{grid-row:5}
+  .f-rods{grid-row:6}
+  .c-rods{grid-row:7}
+ }
+}
 
 /* scacco matto: one white point, the lamp multiplied onto the ground.
    The photographs carry wide white margins, so sizes and offsets below are set from the
@@ -132,19 +150,20 @@ figcaption{margin-top:var(--s-s)}
 .single img{transform:scale(.83)}
 .single img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;mask-image:linear-gradient(#000 92%,transparent)}
 .lamp-copy{grid-column:2/7;grid-row:1;justify-self:end;padding-right:var(--pad);opacity:var(--legend);transform:translateY(calc((1 - var(--legend))*14px))}
-.prize{display:flex;align-items:baseline;gap:16px;margin-top:calc(var(--lp)*1.2)}
+.prize{width:fit-content;text-decoration:none;display:flex;align-items:baseline;gap:16px;margin-top:calc(var(--lp)*1.2)}
+.seals a:hover img,.prize:hover img{opacity:.77}
 .prize img{width:clamp(150px,12.6vw,204px);height:auto}
 .still{position:relative;isolation:isolate;background:var(--paper)}
 .js .still{background:var(--bg)}
 .still a,.room a{display:block}
 .still img,.room img{width:100%;height:auto}
 .still img{mix-blend-mode:multiply;mask-image:linear-gradient(#000 94%,transparent)}
-.parts{grid-column:1/6;grid-row:1;align-self:start;margin-top:max(-33svh,calc(158px - 50svh));left:10%}
+.parts{grid-column:1/6;grid-row:1;align-self:start;margin-top:max(-20svh,calc(158px - 50svh));left:10%}
 .parts a{aspect-ratio:1.45;overflow:hidden}
 .parts img{height:100%;object-fit:cover;object-position:center 55%;transform:scale(1.10)}
 /* parts and trio share row 1, which begins where the pause ends. The trio may rise 17vw,
    but never above the foot of the gold lamp's box: 50svh - min(66svh,54vw)/2 above that line. */
-.trio{grid-column:6/13;grid-row:1;align-self:start;margin-top:max(-17vw,min(-17svh,calc(27vw - 50svh)))}
+.trio{grid-column:6/13;grid-row:1;align-self:start;margin-top:max(-14vw,min(-13svh,calc(27vw - 46svh)))}
 .room{grid-column:2/12;grid-row:2;margin-top:var(--s-l);position:relative}
 .room .cap{text-align:right}
 
@@ -153,9 +172,19 @@ figcaption{margin-top:var(--s-s)}
 .js .studio{background:none}
 .more{padding-top:var(--s-xl)}
 .more-all{grid-column:7/-1;padding-left:var(--pad);margin-top:var(--lp)}
-#ending{padding-block:var(--s-l);align-items:end}
-.f-me{grid-column:3/span 4;margin-right:calc(var(--g)/-2)}
-.f-me .plate{--ar:4/5;--zoom:1.35;--x:13;--y:12;--grade:saturate(.74) contrast(1.03)}
+#ending{padding-block:var(--s-m) var(--s-l);align-items:center}
+.f-me{grid-column:1/span 6;margin-right:calc(var(--g)/-2)}
+.f-me .plate{--ar:4/5;--zoom:1.51;--x:16.5;--y:17;--grade:saturate(.74) contrast(1.03)}
+@media(min-width:801px){
+ #ending{padding-bottom:var(--s-m)}
+ .f-me .plate{--ar:10/11;--zoom:1.4;--x:14;--y:18.5}
+}
+@media(min-width:801px) and (min-aspect-ratio:3/2){
+ .f-me .plate{--ar:1;--zoom:1.31;--x:11.75;--y:19}
+}
+@media(min-width:801px) and (min-aspect-ratio:2/1){
+ .f-me .plate{--ar:7/6;--zoom:1.16;--x:7;--y:19.5}
+}
 .me{grid-column:7/-1;padding-left:var(--pad)}
 .me .body{margin-top:1.1em}
 .me address,.ct{margin-top:var(--lp)}
@@ -191,7 +220,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .shot.tall figcaption{padding-left:var(--pad)}
 /* R02: portrait pairs fit the viewport and close on the central axis; .l and .r are set in render() from each portrait's place in its row */
 @media(min-width:801px){
- .shot.tall{width:min(100%,max(300px,calc((100svh - var(--bar) - 6.5em)*var(--r,.667))))}
+ .shot.tall{width:min(100%,max(min(300px,calc((100svh - var(--bar) - 24px)*var(--r,.667))),calc((100svh - var(--bar) - 6.5em)*var(--r,.667))))}
  .shot.tall.l{justify-self:end}
  .shot.tall.r{justify-self:start}
 }
@@ -212,9 +241,11 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .rc-note{grid-row:1/span 2;align-self:start}
 .rc .seals{grid-row:1}
 .rc .aw{grid-row:2;margin-top:var(--s-m)}
-.aw a{display:inline-block;margin-top:4px}
+.aw>li>span>a{display:inline-block;margin-top:4px}
 /* contact form: one field per hairline, labels in small capitals */
-.cf{margin-top:var(--s-l);align-items:start}
+#v-contact .pg-lead{text-wrap:balance}
+.ct{margin-top:0}
+.cf{margin-top:var(--s-m);align-items:start}
 .cf-note{grid-column:2/span 4}
 .cf-note .body{margin-top:var(--lp)}
 .form{grid-column:7/-1;padding-left:var(--pad);max-width:44em}
@@ -297,13 +328,14 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
  .lamp-copy{grid-column:1/-1;grid-row:2;justify-self:center;padding-right:0;width:max(calc(var(--lamp-h)*.62),min(64vw,250px))}
  .lamp-copy .lead{margin-top:2.5svh}
  .prize{margin-top:3.6svh}
- .parts{grid-column:1/6;margin-top:-4svh;left:10%}
+ .parts{grid-column:1/6;margin-top:0;left:10%}
  .trio,.room{grid-column:1/-1}
  .parts,.trio,.room{grid-row:auto}
  .trio{margin-top:var(--s-m)}
  .room{margin-inline:calc(var(--m)*-1)}
  .room .cap{margin-right:var(--m)}
- .f-me,.pf-photo{grid-column:1/span 4;margin-right:0}
+ .f-me{grid-column:1/-1;max-width:510px;margin-right:0}
+ .pf-photo{grid-column:1/span 4;margin-right:0}
  .mail{font-size:clamp(15px,4.4vw,28px)}
  .idx a{grid-template-columns:96px minmax(0,1fr)}
  .idx img{grid-column:1;grid-row:1/span 2}
@@ -404,10 +436,10 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
       <h2 class="title"><a href="#/work/pavilion-crown">Pavilion Crown</a></h2>
       <p class="label">Kuala Lumpur</p>
       <p class="body">Bugnato is the rusticated stone of the Italian palazzo: a wall cut into points, so that the sun does the drawing. Here the stone becomes metal, and every node carries a diamond of hand-blown glass. By day the façade belongs to the sun; after dark, to the glass.</p>
-      <p class="cap scope">Lighting of the entrance and drop-off, Pavilion Damansara Heights. Co-lead designer with Datuk Tan Peng Han.</p>
+      <p class="cap scope">Lighting of the entrance and drop-off, <a class="lnk" href="https://pavilion-dh.com/" target="_blank" rel="noopener noreferrer">Pavilion Damansara Heights</a>. Co-lead designer with Datuk Tan Peng Han.</p>
     </div>
     <figure class="f-day">
-      <a class="plate" href="#/work/pavilion-crown"><img loading="lazy" decoding="async" src="assets/pavilion-crown-4.webp" srcset="assets/pavilion-crown-4-800.webp 800w, assets/pavilion-crown-4.webp 1533w" sizes="(max-width:800px) 85vw, 34vw" alt="Detail of the crown above the entrance canopy: faceted metal panels and clear glass diamonds in daylight."></a>
+      <a class="plate" href="#/work/pavilion-crown"><img loading="lazy" decoding="async" src="assets/pavilion-crown-4.webp" srcset="assets/pavilion-crown-4-800.webp 800w, assets/pavilion-crown-4.webp 1533w" sizes="(max-width:800px) 100vw, min(42vw, 700px)" alt="Detail of the crown above the entrance canopy: faceted metal panels and clear glass diamonds in daylight."></a>
       <figcaption class="cap">By day the relief is drawn in shadow, and the glass returns the sun as a quiet sparkle.</figcaption>
     </figure>
   </section>
@@ -425,16 +457,16 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
         <p><a class="lnk label" href="#/recognition">Recognition</a></p>
       </div>
       <div class="seals">
-        <img loading="lazy" class="red" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award">
-        <img loading="lazy" class="lit" src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner">
-        <img loading="lazy" class="ada" src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner">
+        <a class="red" href="https://www.lightsculptures.co.th/awards#:~:text=RED%20DOT%20DESIGN%20AWARD%202007" target="_blank" rel="noopener noreferrer" aria-label="Rubber-Netto in the Lightsculptures awards archive" title="Rubber-Netto in the Lightsculptures awards archive"><img loading="lazy" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award"></a>
+        <a class="lit" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light on the LIT Lighting Design Awards website" title="Harvest of Light on the LIT Lighting Design Awards website"><img loading="lazy" src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner"></a>
+        <a class="ada" href="https://awards.archiproducts.com/wp-content/uploads/2024/10/Lighting_Lumere.png" target="_blank" rel="noopener noreferrer" aria-label="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)" title="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)"><img loading="lazy" src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner"></a>
       </div>
     </section>
 
     <section class="work grid" id="akuna">
       <div class="txt tx-r">
         <h2 class="title"><a href="#/work/akuna">Akuna</a></h2>
-        <p class="label">Le Méridien Saigon</p>
+        <p class="label"><a class="lnk" href="https://www.marriott.com/en-us/hotels/sgnmd-le-meridien-saigon/dining/" target="_blank" rel="noopener noreferrer">Le Méridien Saigon</a></p>
         <p class="body">Akuna is an Aboriginal Australian word for flowing water, and the glass follows it. Beside the lifts it is ice: solid blocks on dark metal. Around the chef’s table it becomes Waves, 300 twisted Murano glass tubes and 800 straight ones beneath a U-shaped canopy.</p>
         <p class="cap scope">Designer of Waves, the bespoke glass chandelier with narrow-beam lighting. Interior design by Noor.</p>
       </div>
@@ -458,7 +490,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
           <h2 class="title"><a href="#/work/scacco-matto">Scacco Matto</a></h2>
           <p class="label">Portable lamp</p>
           <p class="lead">Three magnetic elements.<br>Five compositions.</p>
-          <div class="prize"><img loading="lazy" src="assets/archiproducts-awards-winner-ink.webp" alt="Archiproducts Design Awards winner" width="900" height="413"><span class="cap">2024</span></div>
+          <a class="prize" href="https://awards.archiproducts.com/wp-content/uploads/2024/10/Lighting_Lumere.png" target="_blank" rel="noopener noreferrer" aria-label="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)" title="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)"><img loading="lazy" src="assets/archiproducts-awards-winner-ink.webp" alt="Archiproducts Design Awards winner" width="900" height="413"><span class="cap lnk">2024</span></a>
         </div>
       </div>
     </div>
@@ -482,12 +514,12 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
     </section>
 
     <section class="grid" id="ending" aria-label="Introduction and contact">
-      <figure class="f-me"><a class="plate crop" href="#/profile"><img loading="lazy" decoding="async" src="assets/francesco-at-work.webp" srcset="assets/francesco-at-work-800.webp 800w, assets/francesco-at-work.webp 1533w" sizes="(max-width:800px) 90vw, 45vw" alt="Francesco Cappuccio at work."></a></figure>
+      <figure class="f-me"><a class="plate crop" href="#/profile"><img loading="lazy" decoding="async" src="assets/francesco-at-work.webp" srcset="assets/francesco-at-work-800.webp 800w, assets/francesco-at-work.webp 1533w" sizes="(max-width:800px) min(151vw, 771px), min(64vw, 1176px)" alt="Francesco Cappuccio examining a luminaire in the studio."></a></figure>
       <div class="me">
         <p class="lead">I am an Italian architect and independent lighting designer. I work between Italy and Bangkok.</p>
         <p class="body">I work directly with architects, interior designers and hotel teams on the lighting of hotels and restaurants worldwide. <a class="lnk" href="#/profile">Read the profile</a></p>
         <address>
-          <a class="mail lnk" href="mailto:francesco@francescocappuccio.com">francesco@<wbr>francescocappuccio.com</a><br>
+          <a class="mail lnk" href="#/contact">Discuss a project</a><br>
           <a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" rel="noopener noreferrer">Instagram</a>
         </address>
       </div>
@@ -545,18 +577,18 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
   </div>
   <div class="grid rc">
     <div class="seals">
-      <img class="red" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award">
-      <img class="lit" src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner">
-      <img class="ada" src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner">
+      <a class="red" href="https://www.lightsculptures.co.th/awards#:~:text=RED%20DOT%20DESIGN%20AWARD%202007" target="_blank" rel="noopener noreferrer" aria-label="Rubber-Netto in the Lightsculptures awards archive" title="Rubber-Netto in the Lightsculptures awards archive"><img src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award"></a>
+      <a class="lit" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light on the LIT Lighting Design Awards website" title="Harvest of Light on the LIT Lighting Design Awards website"><img src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner"></a>
+      <a class="ada" href="https://awards.archiproducts.com/wp-content/uploads/2024/10/Lighting_Lumere.png" target="_blank" rel="noopener noreferrer" aria-label="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)" title="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)"><img src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner"></a>
     </div>
     <div class="rc-note"><h2 class="label">Selected awards</h2><p class="body">A selection of six. The complete list is available on request.</p></div>
     <ol class="rows aw">
-      <li><span class="label">2025</span><span><span class="ro">LIT Lighting Design Awards · Designer / Custom Lighting</span><a class="lnk" href="#/work/harvest-of-light">Harvest of Light, SOMA Riverside Hotel</a></span></li>
-      <li><span class="label">2024</span><span><span class="ro">Archiproducts Design Awards · Winner, Lighting</span><a class="lnk" href="#/work/scacco-matto">Scacco Matto, modular portable lamp</a></span></li>
-      <li><span class="label">2023</span><span><span class="ro">LIT Lighting Design Awards · Bar and Restaurant Lighting Design</span><a class="lnk" href="#/work/akuna">Akuna, Le Méridien Saigon</a></span></li>
-      <li><span class="label">2023</span><span><span class="ro">LIT Lighting Design Awards · LED Exterior Lighting Design</span><a class="lnk" href="#/work/pavilion-crown">The Pavilion Crown, Pavilion Damansara Heights</a></span></li>
-      <li><span class="label">2023</span><span><span class="ro">MUSE Design Awards · Gold, Chandeliers</span><a class="lnk" href="#/work/wai">WAI, Sofitel Bangkok Sukhumvit</a></span></li>
-      <li><span class="label">Red Dot</span><span><span class="ro">Red Dot Award</span><span class="ds">Rubbernetto Faucet</span></span></li>
+      <li><span class="label">2025</span><span><span class="ro"><a class="lnk" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light at LIT" title="Harvest of Light at LIT">LIT Lighting Design Awards</a> · Designer / Custom Lighting</span><a class="lnk" href="#/work/harvest-of-light">Harvest of Light, SOMA Riverside Hotel</a></span></li>
+      <li><span class="label">2024</span><span><span class="ro"><a class="lnk" href="https://awards.archiproducts.com/winners-2024/#lighting" target="_blank" rel="noopener noreferrer" aria-label="Lighting winners at the Archiproducts Design Awards 2024" title="Lighting winners at the Archiproducts Design Awards 2024">Archiproducts Design Awards</a> · Winner, Lighting</span><a class="lnk" href="#/work/scacco-matto">Scacco Matto, modular portable lamp</a></span></li>
+      <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://litawards.com/winners/winner.php?id=3608&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Akuna at LIT" title="Akuna at LIT">LIT Lighting Design Awards</a> · Bar and Restaurant Lighting Design</span><a class="lnk" href="#/work/akuna">Akuna, Le Méridien Saigon</a></span></li>
+      <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://litawards.com/winners/winner.php?id=3565&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="The Pavilion Crown at LIT" title="The Pavilion Crown at LIT">LIT Lighting Design Awards</a> · LED Exterior Lighting Design</span><a class="lnk" href="#/work/pavilion-crown">The Pavilion Crown, Pavilion Damansara Heights</a></span></li>
+      <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://design.museaward.com/winners-info.php?id=17484" target="_blank" rel="noopener noreferrer" aria-label="WAI at the MUSE Design Awards" title="WAI at the MUSE Design Awards">MUSE Design Awards</a> · Gold, Chandeliers</span><a class="lnk" href="#/work/wai">WAI, Sofitel Bangkok Sukhumvit</a></span></li>
+      <li><span class="label">Red Dot</span><span><span class="ro"><a class="lnk" href="https://www.lightsculptures.co.th/awards#:~:text=RED%20DOT%20DESIGN%20AWARD%202007" target="_blank" rel="noopener noreferrer" aria-label="Rubber-Netto in the Lightsculptures awards archive" title="Rubber-Netto in the Lightsculptures awards archive">Red Dot Award</a></span><span class="ds">Rubbernetto Faucet</span></span></li>
     </ol>
   </div>
 </div>
@@ -564,14 +596,13 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 <div class="view" id="v-contact" hidden>
   <div class="grid pg">
     <div class="pg-head"><h1 class="h1" tabindex="-1">Contact</h1><p class="label">Italy · Bangkok</p></div>
-    <p class="lead pg-lead">For a hotel, a façade or a single luminaire, write to me directly.</p>
+    <p class="lead pg-lead">For a hotel, a façade or a single luminaire, tell me about your project.</p>
     <address class="ct">
-      <a class="mail lnk" href="mailto:francesco@francescocappuccio.com">francesco@<wbr>francescocappuccio.com</a><br>
       <a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" rel="noopener noreferrer">Instagram</a>
     </address>
   </div>
   <div class="grid cf">
-    <div class="cf-note"><h2 class="label">Enquiry</h2><p class="body">Or use the form: it reaches the same address. A few words on the place, the stage of the project and what you have in mind are enough to begin.</p></div>
+    <div class="cf-note"><h2 class="label">Enquiry</h2><p class="body">A few words about the location, the stage of the project and what you have in mind are enough.</p></div>
     <form class="form" id="cf" action="/api/contact" method="post">
       <div class="two">
         <label class="fld"><span class="label">Name</span><input name="name" autocomplete="name" required maxlength="120"></label>
@@ -594,7 +625,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 </main>
 
 <footer class="foot">
-  <a class="lnk" href="mailto:francesco@francescocappuccio.com">francesco@francescocappuccio.com</a>
+  <a class="lnk" href="#/contact">Contact</a>
   <a class="lnk" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a>
 </footer>
 
@@ -620,7 +651,7 @@ tx:["Bugnato is the rusticated stone of the Italian palazzo, a wall cut into poi
 "By day the façade belongs to the sun. The relief is drawn in shadow, the glass returns the light as a quiet sparkle, and the cladding shades the entrance.",
 "After dark it belongs to the glass. Each ornament is a point of light under DMX control, and on the nights the city celebrates the façade becomes a display of pixels. The glass and the aluminium are recycled.",
 "My part was the lighting of the entrance and the drop-off, from concept through technical development and tender, and the coordination of the lighting across seven secondary façades. With the façade engineer and the consultants I refined the geometry of the module, so that the light is integrated into the cladding."],
-f:[['Location','Pavilion Damansara Heights, Kuala Lumpur, Malaysia'],['Scope','Entrance and drop-off lighting, from concept through technical development and tender; coordination of lighting across seven secondary façades'],['Role','Co-lead designer with Datuk Tan Peng Han'],['Credits',LS],['Client','Pavilion Damansara Heights'],['Completion','October 2023'],['Award',L+'2023 · Winner, LED Exterior Lighting Design']],
+f:[['Location','<a class="lnk" href="https://pavilion-dh.com/" target="_blank" rel="noopener noreferrer">Pavilion Damansara Heights</a>, Kuala Lumpur, Malaysia'],['Scope','Entrance and drop-off lighting, from concept through technical development and tender; coordination of lighting across seven secondary façades'],['Role','Co-lead designer with Datuk Tan Peng Han'],['Credits',LS],['Client','Pavilion Damansara Heights'],['Completion','October 2023'],['Award','<a class="lnk" href="https://litawards.com/winners/winner.php?id=3565&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="The Pavilion Crown at LIT" title="The Pavilion Crown at LIT">LIT Lighting Design Awards 2023</a> · Winner, LED Exterior Lighting Design']],
 im:[['pavilion-crown-5.webp',1533,2300,'The Crown seen frontally by day: a lattice of faceted metal points with a glass diamond at each node.'],
 ['pavilion-crown-4.webp',1533,2300,'The crown above the entrance canopy: faceted metal panels and clear glass diamonds in daylight.'],
 ['pavilion-crown-1.webp',2200,1467,'The façade at night: each glass diamond lit white against the warm metal.'],
@@ -634,7 +665,7 @@ lead:'Akuna takes its name from an Aboriginal Australian word for flowing water.
 tx:["The room is dark, and lit glass is what a guest sees first. The journey begins in the lift lobby with the sconces On the Rocks: solid blocks, like ice that seems to melt under the light. In the private room the ice gathers into a chandelier, with dimmable downlight over the dining table.",
 "At the counter ten oversized illuminated drops stand for the liquid state. Around the chef's table the chandelier Waves is the splash: 300 twisted Murano glass tubes and 800 straight ones, suspended from a U-shaped canopy.",
 "Waves is my design, and it carries its own light. I chose narrow-beam spotlights and integrated them in the canopy the glass hangs from: a narrow beam is also a decision about what stays dark. The glass is recycled, the fittings are aluminium."],
-f:[['Location','Le Méridien Saigon, Ho Chi Minh City, Vietnam'],['Scope','Waves, the bespoke glass chandelier, with narrow-beam spotlights integrated in its canopy'],['Role','Designer of Waves'],['Credits',LS+'. Interior design by Noor'],['Client','Le Méridien Saigon'],['Completion','May 2023'],['Award',L+'2023 · Bar and Restaurant Lighting Design']],
+f:[['Location','<a class="lnk" href="https://www.marriott.com/en-us/hotels/sgnmd-le-meridien-saigon/dining/" target="_blank" rel="noopener noreferrer">Le Méridien Saigon</a>, Ho Chi Minh City, Vietnam'],['Scope','Waves, the bespoke glass chandelier, with narrow-beam spotlights integrated in its canopy'],['Role','Designer of Waves'],['Credits',LS+'. Interior design by Noor'],['Client','Le Méridien Saigon'],['Completion','May 2023'],['Award','<a class="lnk" href="https://litawards.com/winners/winner.php?id=3608&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Akuna at LIT" title="Akuna at LIT">LIT Lighting Design Awards 2023</a> · Bar and Restaurant Lighting Design']],
 im:[['project6.webp',2200,1467,'The dining room at Akuna, with the Waves chandelier beneath the ceiling above the tables.'],
 ['akuna-lighting-experience-detail-3.webp',2200,1467,'Lift lobby: On the Rocks, columns of lit glass blocks, with the restaurant sign glowing beyond.'],
 ['akuna-lighting-experience-detail-2.webp',1250,1667,'On the Rocks at close range: lit glass blocks on a dark mount.'],
@@ -647,7 +678,7 @@ lead:'A portable lamp in three magnetic elements. Rearranged, they make five lig
 tx:["Scacco Matto looks back to the radical design of the 1960s, when an object was allowed to be a game. Three elements hold together by magnets; taken apart and recomposed, they become five different lamps. It can be a vase, a sculpture, or a way of sending light to one precise place.",
 "The five combinations recall the pieces on a chessboard. Scacco matto is the Italian for checkmate.",
 "I designed it as an invitation to touch the lamp, to explore how form and light change the atmosphere of a room at home."],
-f:[['Type','Modular portable lamp'],['Design','Francesco Cappuccio'],['Photography','Gaetano Del Mauro'],['Date','May 2024'],['Award','Archiproducts Design Awards 2024 · Winner, Lighting']],
+f:[['Type','Modular portable lamp'],['Design','Francesco Cappuccio'],['Photography','Gaetano Del Mauro'],['Date','May 2024'],['Award','<a class="lnk" href="https://awards.archiproducts.com/winners-2024/#lighting" target="_blank" rel="noopener noreferrer" aria-label="Lighting winners at the Archiproducts Design Awards 2024" title="Lighting winners at the Archiproducts Design Awards 2024">Archiproducts Design Awards 2024</a> · <a class="lnk" href="https://awards.archiproducts.com/wp-content/uploads/2024/10/Lighting_Lumere.png" target="_blank" rel="noopener noreferrer" aria-label="Scacco Matto by Francesco Cappuccio - official winner image" title="Scacco Matto by Francesco Cappuccio - official winner image">Winner, Lighting</a>']],
 im:[['scacco-matto-detail-4.webp',2200,1650,'Three illuminated lamps casting pools of light on stepped plinths.'],
 ['scacco-matto-detail-3.webp',2200,1650,'Three arrangements of the coloured elements, overlapping in silhouette.'],
 ['scacco-matto-detail-7.webp',1725,2300,'Two configurations of the lamp in red and olive green.'],
@@ -659,7 +690,7 @@ im:[['scacco-matto-detail-4.webp',2200,1650,'Three illuminated lamps casting poo
 lead:'A chandelier and wall sconces in Murano glass, for a dining suite on the Chao Phraya River.',
 tx:["The hotel has stood on the river for generations. My brief was a precise one within a larger project: the bespoke lighting of the riverside dining suite, drawn to measure for the room.",
 "I designed the Salice chandelier, salice being the Italian word for willow, and the Murano-glass wall sconces that accompany it."],
-f:[['Location','Mandarin Oriental, Bangkok, on the Chao Phraya River'],['Scope','Salice chandelier; Murano-glass wall sconces'],['Role','Designer of the bespoke luminaires'],['Credits','Designed with Lightsculptures']],
+f:[['Location','<a class="lnk" href="https://www.mandarinoriental.com/en/bangkok/chao-phraya-river" target="_blank" rel="noopener noreferrer">Mandarin Oriental, Bangkok</a>, on the Chao Phraya River'],['Scope','Salice chandelier; Murano-glass wall sconces'],['Role','Designer of the bespoke luminaires'],['Credits','Designed with Lightsculptures']],
 im:[['mandarin-oriental-riverside-bangkok-detail-2.webp',1110,1474,'The riverside dining suite with the chandelier above the tables.'],
 ['mandarin-oriental-riverside-bangkok-gallery-1.webp',1080,1350,'A corner of the dining suite: a glass wall sconce beside a mirror.'],
 ['project1.webp',1110,1474,'The chandelier within the recess of the ceiling.'],
@@ -670,7 +701,7 @@ lead:'Two orchid petals in steel, held a moment before they meet: the wai, the g
 tx:["The wai is a slight bow with the palms pressed together. The chandelier holds the instant just before the hands close: two petals of the orchid, in steel, suspended as if time had stopped.",
 "Where the petals meet there is water: 1,200 handcrafted droplets of recycled glass. Their arrangement was set by an algorithm written for the piece, to strengthen the splash that rises from the union of the two petals.",
 "Sofitel is a French house, and the piece speaks of the long friendship between the two countries. It also recalls Songkran, the water festival of the traditional New Year."],
-f:[['Location','Sofitel Bangkok Sukhumvit, Bangkok'],['Type','Sculptural chandelier'],['Materials','Steel petals; recycled-glass droplets'],['Design','Francesco Cappuccio'],['Interior design','P49'],['Award','MUSE Design Awards 2023 · Gold, Chandeliers']],
+f:[['Location','<a class="lnk" href="https://www.sofitel-bangkok-sukhumvit.com/" target="_blank" rel="noopener noreferrer">Sofitel Bangkok Sukhumvit</a>, Bangkok'],['Type','Sculptural chandelier'],['Materials','Steel petals; recycled-glass droplets'],['Design','Francesco Cappuccio'],['Interior design','P49'],['Award','<a class="lnk" href="https://design.museaward.com/winners-info.php?id=17484" target="_blank" rel="noopener noreferrer" aria-label="WAI at the MUSE Design Awards" title="WAI at the MUSE Design Awards">MUSE Design Awards 2023</a> · Gold, Chandeliers']],
 im:[['wai-1.webp',1440,1920,'WAI seen whole: two steel petals and suspended glass drops, lit.'],
 ['wai-2.webp',1439,1920,'Close view of the suspended glass drops.'],
 ['wai-3.webp',1440,1920,'The cascade of drops through the height of the space.'],
@@ -681,7 +712,7 @@ im:[['wai-1.webp',1440,1920,'WAI seen whole: two steel petals and suspended glas
 lead:'A suspended light sculpture for the hotel lobby, drawn from the handwoven fishing net. What it gathers is light.',
 tx:["The piece is a homage to the sea and to the fishing community that lives from it: a fisherman's net in steel, lifted above the guests. It asks them to pause and look up.",
 "I was lead designer, and designed it with Koonanan Panyahom."],
-f:[['Location','SOMA Riverside Hotel, Phnom Penh'],['Type','Suspended light sculpture, hotel lobby'],['Role','Lead designer, with Koonanan Panyahom'],['Credits','Cappuccio Design Studio / Lightsculptures'],['Date','April 2025'],['Award',L+'2025 · Designer / Custom Lighting']],
+f:[['Location','<a class="lnk" href="https://www.somagroup.com.kh/what-we-do#:~:text=Welcome%20to%20Soma%20Hotel%20Riverside" target="_blank" rel="noopener noreferrer" aria-label="SOMA Hotel Riverside on the official Soma Group website" title="SOMA Hotel Riverside on the official Soma Group website">SOMA Riverside Hotel</a>, Phnom Penh'],['Type','Suspended light sculpture, hotel lobby'],['Role','Lead designer, with Koonanan Panyahom'],['Credits','Cappuccio Design Studio / Lightsculptures'],['Date','April 2025'],['Award','<a class="lnk" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light at LIT" title="Harvest of Light at LIT">LIT Lighting Design Awards 2025</a> · Designer / Custom Lighting']],
 im:[['harvest-2.webp',1342,1597,'Harvest of Light in place in the lobby of SOMA Riverside Hotel.'],
 ['harvest-3.webp',1023,1589,'Concept rendering of the sculpture in the lobby.','Concept rendering.']]}
 ];
@@ -768,7 +799,7 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.setCustomValidi
 btn.disabled=true;st.textContent='Sending…';
 try{const r=await fetch(cf.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(cf)))});
 if(r.status!==204)throw new Error(r.status);cf.reset();st.textContent='Thank you. Your message has been sent.'}
-catch(err){st.textContent='The message could not be sent. Please write to francesco@francescocappuccio.com.'}
+catch(err){st.textContent='The message could not be sent. Please try again or contact me on LinkedIn or Instagram.'}
 btn.disabled=false})}
 /* views */
 function route(){

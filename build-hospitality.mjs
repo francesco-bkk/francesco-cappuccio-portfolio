@@ -1,6 +1,6 @@
 // Render the reviewed portable portfolio as individually addressable HTML pages.
-// Only the six selected projects, the portfolio assets and the shared CV are public.
-import { access, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+// Only the six selected projects, the portfolio assets and supporting pages are public.
+import { access, cp, rm, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 
@@ -8,12 +8,13 @@ const out = 'dist/live';
 const base = 'https://www.francescocappuccio.com';
 const name = 'Francesco Cappuccio';
 const html = (await readFile('hospitality/index.html', 'utf8')).replaceAll('\r\n', '\n');
-const assets = new Set([...html.matchAll(/([\w.-]+\.(?:jpg|png|webp|woff2))/g)].map(m => m[1]));
+const localMedia = html.replace(/href="https?:\/\/[^"]*"/gi, '');
+const assets = new Set([...localMedia.matchAll(/([\w.-]+\.(?:jpg|png|webp|woff2))/g)].map(m => m[1]));
 await Promise.all([...assets].map(file => access(join('hospitality/assets', file))));
 await mkdir(out, { recursive: true });
 await cp('hospitality/assets', join(out, 'assets'), {recursive:true});
 const cv = 'francesco-cappuccio-lighting-design-cv.pdf';
-await cp(join('public', cv), join(out, cv));
+await rm(join(out, cv), {force:true}); // Older builds included a CV with a personal address.
 
 function part(src, from, to) {
   const start = src.indexOf(from), end = src.indexOf(to, start + from.length);
@@ -42,15 +43,23 @@ const projectInfo = {
 for (const p of projects) paths.set('#/work/' + p.s, '/work/' + projectInfo[p.s][0] + '/');
 if (projects.length !== 6 || new Set(paths.values()).size !== 11) throw new Error('Check the six project URLs');
 const cover = 'pavilion-crown-1.webp';
+const projectTitles = {
+  'pavilion-crown':'Pavilion Crown | Façade Lighting in Kuala Lumpur',
+  'akuna':'Akuna Restaurant Lighting at Le Méridien Saigon',
+  'scacco-matto':'Scacco Matto | Modular Portable Lamp',
+  'mandarin-oriental-bangkok':'Mandarin Oriental, Bangkok | Murano Glass Lighting',
+  'wai':'WAI Chandelier at Sofitel Bangkok Sukhumvit',
+  'harvest-of-light':'Harvest of Light | Hotel Lobby Lighting in Phnom Penh'
+};
 const pages = [
   ['home', 'Architectural Lighting Designer', html.match(/name="description" content="([^"]+)"/)[1], cover],
   ['work', 'Selected Lighting Projects', 'Explore six lighting projects by Francesco Cappuccio, from a façade in Kuala Lumpur and hotel interiors in Bangkok to the Scacco Matto portable lamp.', cover],
-  ['profile', 'Profile', 'Italian architect and independent lighting designer Francesco Cappuccio works between Italy and Bangkok. Experience, qualifications, sourcing and quality control.', 'francesco-at-work.webp'],
-  ['recognition', 'Recognition', 'Selected international awards for Francesco Cappuccio, including Red Dot, LIT Lighting Design Awards and the Archiproducts Design Awards.', cover],
+  ['profile', 'Italian Architect and Lighting Designer', 'Italian architect and independent lighting designer Francesco Cappuccio works between Italy and Bangkok. Experience, qualifications, sourcing and quality control.', 'francesco-at-work.webp'],
+  ['recognition', 'Lighting and Product Design Awards', 'Selected international awards for Francesco Cappuccio, including Red Dot, LIT Lighting Design Awards and the Archiproducts Design Awards.', cover],
   ['contact', 'Contact', 'Contact Francesco Cappuccio about architectural lighting design, hotel and restaurant projects, bespoke fixtures and consulting worldwide.', 'francesco-at-work.webp'],
   ...projects.map(p => {
     const [,description,photo] = projectInfo[p.s];
-    return ['project',p.t,description,p.im[photo ?? p.th ?? 0][0],p];
+    return ['project',projectTitles[p.s] ?? p.t,description,p.im[photo ?? p.th ?? 0][0],p];
   })
 ];
 const header = html.slice(0,html.indexOf('<main>')+6);
@@ -62,7 +71,7 @@ function metadata(view, title, description, photo, url, project) {
   if (!assets.has(photo)) throw new Error('Unknown cover ' + photo);
   const image = base + '/assets/' + photo;
   const person = {'@type':'Person','@id':base+'/#francesco',name,url:base+'/about/',
-    jobTitle:'Architectural Lighting Designer',sameAs:[linkedin]};
+    jobTitle:'Architectural Lighting Designer',image:base+'/assets/francesco-at-work.webp',sameAs:[linkedin,'https://www.instagram.com/francescocappucciodesign/']};
   const page = {'@context':'https://schema.org','@type':({work:'CollectionPage',profile:'ProfilePage',contact:'ContactPage'})[view] || 'WebPage',
     url,name:title,description,image,inLanguage:'en',isPartOf:{'@type':'WebSite',url:base+'/',name}};
   if (project) page.mainEntity = {'@type':'CreativeWork',name:project.t,url,description,image,contributor:person};
@@ -106,6 +115,7 @@ if(location.origin === '${base}') {
 </script>`;
   await writeFile(join(out,path,'index.html'),source.replace('<style>',analytics+'\n<style>'));
 }
+const images = new Map();
 for (const [view,label,description,photo,p] of pages) {
   const active = '#/' + (p?'work':view==='home'?'':view);
   const path = paths.get(p?'#/work/'+p.s:active);
@@ -123,6 +133,10 @@ for (const [view,label,description,photo,p] of pages) {
       return 'href="'+paths.get(hash)+'"';
     }).replace(/(["'(]|, )assets\//g,'$1/assets/');
   if (!doc.includes('<h1') || (p && !doc.includes('class="shot '))) throw new Error('Missing content for ' + path);
+  if (view==='home' || p || view==='profile') {
+    const photos = new Set([...doc.matchAll(/<img [^>]*?\bsrc="(\/assets\/[^"]+\.webp)"/g)].map(m=>m[1]));
+    images.set(path,[...photos].map(src=>'<image:image><image:loc>'+base+src+'</image:loc></image:image>').join(''));
+  }
   await emit(path,doc);
 }
 const urls = [...paths.values()];
@@ -135,6 +149,6 @@ const terms = await readFile('hospitality/terms/index.html','utf8');
 await writeFile(join(out,'404.html'),terms.slice(0,terms.indexOf('<main>')).replace('<title>Terms','<meta name="robots" content="noindex">\n<title>Page not found').replace(/<meta name="description"[^>]*>\s*/,'')+
   '<main><h1>Page not found</h1><p>This page is no longer available.</p><p><a href="/work/">Selected work</a></p></main></html>\n');
 await writeFile(join(out,'robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n');
-await writeFile(join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-  urls.map(u=>'  <url><loc>'+base+u+'</loc></url>').join('\n')+'\n</urlset>\n');
+await writeFile(join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  urls.map(u=>'  <url><loc>'+base+u+'</loc>'+(images.get(u)||'')+'</url>').join('\n')+'\n</urlset>\n');
 console.log('Built '+urls.length+' URLs and '+assets.size+' referenced assets.');
