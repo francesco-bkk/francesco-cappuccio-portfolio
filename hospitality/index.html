@@ -271,6 +271,14 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
  .form .send{width:100%}
 }
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px var(--g);padding:var(--g) var(--edge) var(--s-m);border-top:1px solid var(--rule);font-size:15px}
+.foot-r{display:flex;gap:var(--g)}
+
+/* R05 motion: photographs come up like a dimmer; pages change in a short dissolve */
+.js .plate img,.js .shot img,.js .idx img{opacity:0;transition:opacity .7s cubic-bezier(.3,0,.2,1)}
+.js .plate img.lit,.js .shot img.lit,.js .idx img.lit{opacity:1}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
+
 
 /* viewer */
 .lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0e1214;color:#dadcd6}
@@ -369,6 +377,8 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 }
 @media(prefers-reduced-motion:reduce){
  body,.bar,.home{transition:none}
+ .js .plate img,.js .shot img,.js .idx img{opacity:1;transition:none}
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
  .lamp-scroll{height:auto;margin-top:12svh}
  .lamp-pause{position:relative;height:auto;padding-block:12svh}
  .lamp-copy{transform:none}
@@ -433,7 +443,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 
   <section class="work grid" id="pavilion">
     <div class="txt tx-r">
-      <h2 class="title"><a href="#/work/pavilion-crown">Pavilion Crown</a></h2>
+      <h2 class="title"><a href="#/work/pavilion-crown">The Pavilion Crown</a></h2>
       <p class="label">Kuala Lumpur</p>
       <p class="body">Bugnato is the rusticated stone of the Italian palazzo: a wall cut into points, so that the sun does the drawing. Here the stone becomes metal, and every node carries a diamond of hand-blown glass. By day the façade belongs to the sun; after dark, to the glass.</p>
       <p class="cap scope">Lighting of the entrance and drop-off, <a class="lnk" href="https://pavilion-dh.com/" target="_blank" rel="noopener noreferrer">Pavilion Damansara Heights</a>. Co-lead designer with Datuk Tan Peng Han.</p>
@@ -457,7 +467,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
         <p><a class="lnk label" href="#/recognition">Recognition</a></p>
       </div>
       <div class="seals">
-        <a class="red" href="https://www.lightsculptures.co.th/awards#:~:text=RED%20DOT%20DESIGN%20AWARD%202007" target="_blank" rel="noopener noreferrer" aria-label="Rubber-Netto in the Lightsculptures awards archive" title="Rubber-Netto in the Lightsculptures awards archive"><img loading="lazy" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award"></a>
+        <a class="red" href="https://www.youtube.com/watch?v=jUZ7ezmadok" target="_blank" rel="noopener noreferrer" aria-label="Red Dot Award ceremony on YouTube" title="Red Dot Award ceremony on YouTube"><img loading="lazy" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award"></a>
         <a class="lit" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light on the LIT Lighting Design Awards website" title="Harvest of Light on the LIT Lighting Design Awards website"><img loading="lazy" src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner"></a>
         <a class="ada" href="https://awards.archiproducts.com/wp-content/uploads/2024/10/Lighting_Lumere.png" target="_blank" rel="noopener noreferrer" aria-label="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)" title="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)"><img loading="lazy" src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner"></a>
       </div>
@@ -577,7 +587,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
   </div>
   <div class="grid rc">
     <div class="seals">
-      <a class="red" href="https://www.lightsculptures.co.th/awards#:~:text=RED%20DOT%20DESIGN%20AWARD%202007" target="_blank" rel="noopener noreferrer" aria-label="Rubber-Netto in the Lightsculptures awards archive" title="Rubber-Netto in the Lightsculptures awards archive"><img src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award"></a>
+      <a class="red" href="https://www.youtube.com/watch?v=jUZ7ezmadok" target="_blank" rel="noopener noreferrer" aria-label="Red Dot Award ceremony on YouTube" title="Red Dot Award ceremony on YouTube"><img src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award"></a>
       <a class="lit" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light on the LIT Lighting Design Awards website" title="Harvest of Light on the LIT Lighting Design Awards website"><img src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner"></a>
       <a class="ada" href="https://awards.archiproducts.com/wp-content/uploads/2024/10/Lighting_Lumere.png" target="_blank" rel="noopener noreferrer" aria-label="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)" title="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)"><img src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner"></a>
     </div>
@@ -588,7 +598,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
       <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://litawards.com/winners/winner.php?id=3608&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Akuna at LIT" title="Akuna at LIT">LIT Lighting Design Awards</a> · Bar and Restaurant Lighting Design</span><a class="lnk" href="#/work/akuna">Akuna, Le Méridien Saigon</a></span></li>
       <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://litawards.com/winners/winner.php?id=3565&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="The Pavilion Crown at LIT" title="The Pavilion Crown at LIT">LIT Lighting Design Awards</a> · LED Exterior Lighting Design</span><a class="lnk" href="#/work/pavilion-crown">The Pavilion Crown, Pavilion Damansara Heights</a></span></li>
       <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://design.museaward.com/winners-info.php?id=17484" target="_blank" rel="noopener noreferrer" aria-label="WAI at the MUSE Design Awards" title="WAI at the MUSE Design Awards">MUSE Design Awards</a> · Gold, Chandeliers</span><a class="lnk" href="#/work/wai">WAI, Sofitel Bangkok Sukhumvit</a></span></li>
-      <li><span class="label">Red Dot</span><span><span class="ro"><a class="lnk" href="https://www.lightsculptures.co.th/awards#:~:text=RED%20DOT%20DESIGN%20AWARD%202007" target="_blank" rel="noopener noreferrer" aria-label="Rubber-Netto in the Lightsculptures awards archive" title="Rubber-Netto in the Lightsculptures awards archive">Red Dot Award</a></span><span class="ds">Rubbernetto Faucet</span></span></li>
+      <li><span class="label">Red Dot</span><span><span class="ro"><a class="lnk" href="https://www.youtube.com/watch?v=jUZ7ezmadok" target="_blank" rel="noopener noreferrer" aria-label="Red Dot Award ceremony on YouTube" title="Red Dot Award ceremony on YouTube">Red Dot Award</a></span><span class="ds">Rubbernetto Faucet</span></span></li>
     </ol>
   </div>
 </div>
@@ -625,8 +635,8 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 </main>
 
 <footer class="foot">
-  <a class="lnk" href="#/contact">Contact</a>
-  <a class="lnk" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a>
+  <a class="lnk label" href="#/contact">Contact</a>
+  <span class="foot-r"><a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" rel="noopener noreferrer">Instagram</a></span>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Image viewer">
@@ -751,6 +761,12 @@ mb.addEventListener('click',()=>menu(!root.classList.contains('menu-open')));
 bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('menu-open')){menu(false);mb.focus()}});
 
+/* photographs come up when they enter the view, once loaded */
+const io='IntersectionObserver' in window&&!rm.matches?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=e.target;io.unobserve(i);
+ const on=()=>i.classList.add('lit');i.complete&&i.naturalWidth?on():(i.addEventListener('load',on),i.addEventListener('error',on))}),{rootMargin:'0px 0px -6% 0px'}):null,
+ light=()=>document.querySelectorAll('.plate img:not(.lit),.shot img:not(.lit),.idx img:not(.lit)').forEach(i=>io?io.observe(i):i.classList.add('lit'));
+light();
+
 /* index and project views */
 const ss=(f,w)=>f.endsWith('.webp')?` srcset="${[800,1400].filter(v=>w>=v*1.2).map(v=>`assets/${f.slice(0,-5)}-${v}.webp ${v}w`).concat(`assets/${f} ${w}w`).join(', ')}"`:'';
 $('#idx').innerHTML=P.map(p=>`<li><a href="#/work/${p.s}"><img src="assets/${p.im[p.th||0][0]}"${ss(p.im[p.th||0][0],p.im[p.th||0][1])} sizes="(max-width:800px) 96px, 17vw" alt="" loading="lazy" decoding="async"><span class="title">${p.t}</span><span class="ix-w">${p.w}</span><span class="label">${p.k}</span></a></li>`).join('');
@@ -817,7 +833,7 @@ function route(){
  document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#/'+(p?'work':v==='home'?'':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.title=(p?p.t+' — ':NAMES[v]?NAMES[v]+' — ':'')+'Francesco Cappuccio'+(v==='home'?' — Architectural Lighting Designer':'');
  const y=v==='home'||!byLink?pos[key]||0:0;byLink=false;
- scrollTo(0,y);sig='';update();
+ scrollTo(0,y);sig='';update();light();
  if(started&&v!=='home'){const f=$('#v-'+v+' h1');if(f)f.focus({preventScroll:true})}
  started=true;
 }
