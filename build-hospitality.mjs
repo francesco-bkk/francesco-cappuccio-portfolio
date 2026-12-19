@@ -35,7 +35,7 @@ const paths = new Map([['#/', '/'], ['#/work', '/work/'], ['#/profile', '/about/
 const projectInfo = {
   'pavilion-crown': ['damansara', 'Façade lighting for the entrance and drop-off at Pavilion Damansara Heights, Kuala Lumpur. Hand-blown glass diamonds light the façade after dark.', 2],
   'akuna': ['akuna-lighting-experience', 'For Akuna at Le Méridien Saigon, Francesco Cappuccio integrated narrow-beam spotlights into the canopy of Waves, a chandelier of 1,100 Murano glass tubes.', 5],
-  'scacco-matto': ['scacco-matto', 'Scacco Matto is a portable lamp by Francesco Cappuccio. Three magnetic elements form five light sculptures. Archiproducts Design Awards 2024.'],
+  'scacco-matto': ['scacco-matto', 'Scacco Matto, Italian for checkmate, is a portable lamp by Francesco Cappuccio: three magnetic elements make five lamps. Archiproducts Design Awards 2024 winner.'],
   'mandarin-oriental-bangkok': ['mandarin-oriental-riverside-bangkok', 'Francesco Cappuccio designed the Salice chandelier and Murano glass wall sconces for a riverside dining suite at Mandarin Oriental, Bangkok.'],
   'wai': ['wai', 'WAI at Sofitel Bangkok Sukhumvit. Two steel orchid petals and 1,200 suspended glass droplets form a chandelier inspired by the Thai greeting.'],
   'harvest-of-light': ['harvest', 'A fishing net in steel inspired Harvest of Light, a suspended light sculpture for the lobby of SOMA Riverside Hotel in Phnom Penh. LIT Lighting Design Awards 2025.']
@@ -44,17 +44,17 @@ for (const p of projects) paths.set('#/work/' + p.s, '/work/' + projectInfo[p.s]
 if (projects.length !== 6 || new Set(paths.values()).size !== 11) throw new Error('Check the six project URLs');
 const cover = 'pavilion-crown-1.webp';
 const projectTitles = {
-  'pavilion-crown':'Pavilion Crown | Façade Lighting in Kuala Lumpur',
+  'pavilion-crown':'The Pavilion Crown | Façade Lighting in Kuala Lumpur',
   'akuna':'Akuna Restaurant Lighting at Le Méridien Saigon',
   'scacco-matto':'Scacco Matto | Modular Portable Lamp',
-  'mandarin-oriental-bangkok':'Mandarin Oriental, Bangkok | Murano Glass Lighting',
+  'mandarin-oriental-bangkok':'Mandarin Oriental, Bangkok | Murano Glass Chandelier',
   'wai':'WAI Chandelier at Sofitel Bangkok Sukhumvit',
   'harvest-of-light':'Harvest of Light | Hotel Lobby Lighting in Phnom Penh'
 };
 const pages = [
   ['home', 'Architectural Lighting Designer', html.match(/name="description" content="([^"]+)"/)[1], cover],
-  ['work', 'Selected Lighting Projects', 'Explore six lighting projects by Francesco Cappuccio, from a façade in Kuala Lumpur and hotel interiors in Bangkok to the Scacco Matto portable lamp.', cover],
-  ['profile', 'Italian Architect and Lighting Designer', 'Italian architect and independent lighting designer Francesco Cappuccio works between Italy and Bangkok. Experience, qualifications, sourcing and quality control.', 'francesco-at-work.webp'],
+  ['work', 'Selected Work: Façade, Hotel and Restaurant Lighting', 'Six projects: façade lighting in Kuala Lumpur, chandeliers and light sculptures for hotels in Bangkok and Phnom Penh, a restaurant in Saigon, a portable lamp.', cover],
+  ['profile', 'Italian Architect and Lighting Designer', 'Italian architect and independent lighting designer between Italy and Bangkok: hotel lighting, bespoke chandeliers, sourcing and quality control.', 'francesco-at-work.webp'],
   ['recognition', 'Lighting and Product Design Awards', 'Selected international awards for Francesco Cappuccio, including Red Dot, LIT Lighting Design Awards and the Archiproducts Design Awards.', cover],
   ['contact', 'Contact', 'Contact Francesco Cappuccio about architectural lighting design, hotel and restaurant projects, bespoke fixtures and consulting worldwide.', 'francesco-at-work.webp'],
   ...projects.map(p => {
@@ -67,15 +67,27 @@ const blocks = new Map([...part(html,'<main>','</main>').matchAll(/<div class="v
 const footer = html.slice(html.indexOf('</main>'),html.lastIndexOf('<script>'));
 const escape = text => text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const linkedin = 'https://www.linkedin.com/in/francesco-cappuccio-532a6644/';
+// One graph per page: the same WebSite and Person, by stable @id, on every page.
+const website = {'@type':'WebSite','@id':base+'/#website',url:base+'/',name,inLanguage:'en'};
+const personRef = {'@id':base+'/#francesco'};
+const workId = p => base+paths.get('#/work/'+p.s)+'#work';
 function metadata(view, title, description, photo, url, project) {
   if (!assets.has(photo)) throw new Error('Unknown cover ' + photo);
   const image = base + '/assets/' + photo;
-  const person = {'@type':'Person','@id':base+'/#francesco',name,url:base+'/about/',
+  const person = {'@type':'Person','@id':personRef['@id'],name,url:base+'/about/',
     jobTitle:'Architectural Lighting Designer',image:base+'/assets/francesco-at-work.webp',sameAs:[linkedin,'https://www.instagram.com/francescocappucciodesign/']};
-  const page = {'@context':'https://schema.org','@type':({work:'CollectionPage',profile:'ProfilePage',contact:'ContactPage'})[view] || 'WebPage',
-    url,name:title,description,image,inLanguage:'en',isPartOf:{'@type':'WebSite',url:base+'/',name}};
-  if (project) page.mainEntity = {'@type':'CreativeWork',name:project.t,url,description,image,contributor:person};
-  else page.mainEntity = person;
+  const page = {'@type':({work:'CollectionPage',profile:'ProfilePage',contact:'ContactPage'})[view] || 'WebPage','@id':url+'#webpage',
+    url,name:title,description,image,inLanguage:'en',isPartOf:{'@id':website['@id']}};
+  const graph = [page, website, person];
+  if (project) {
+    page.mainEntity = {'@id':workId(project)};
+    graph.push({'@type':'CreativeWork','@id':workId(project),name:project.t,url,description,image,contributor:personRef});
+  } else if (view==='work') {
+    // Selected Work is a collection of the six projects, not a page about the person.
+    page.mainEntity = {'@type':'ItemList',numberOfItems:projects.length,itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,
+      item:{'@type':'CreativeWork','@id':workId(p),name:p.t,url:base+paths.get('#/work/'+p.s)}}))};
+    page.about = personRef;
+  } else page.mainEntity = personRef;
   const meta = {'og:title':title,'og:description':description,'og:url':url,'og:image':image,
     'og:site_name':name,'og:type':'website','twitter:card':'summary_large_image','twitter:title':title,
     'twitter:description':description,'twitter:image':image};
@@ -84,7 +96,7 @@ function metadata(view, title, description, photo, url, project) {
     '<meta name="description" content="'+escape(description)+'">',
     '<link rel="canonical" href="'+url+'">',
     ...Object.entries(meta).map(([k,v])=>'<meta '+(k.startsWith('og:')?'property':'name')+'="'+k+'" content="'+escape(v)+'">'),
-    '<script type="application/ld+json">'+JSON.stringify(page).replaceAll('<','\\u003c')+'</script>'
+    '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script>'
   ].join('\n');
 }
 function runtime(view,p) {
