@@ -36,16 +36,6 @@
       "permanent": false
     },
     {
-      "source": "/work/falcons",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/work/falcons/",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/work/cinque-terre",
       "destination": "/",
       "permanent": false

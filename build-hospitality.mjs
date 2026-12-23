@@ -1,5 +1,5 @@
 // Render the reviewed portable portfolio as individually addressable HTML pages.
-// Only the six selected projects, the portfolio assets and supporting pages are public.
+// Only the seven selected projects, the portfolio assets and supporting pages are public.
 import { access, cp, rm, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
@@ -9,7 +9,7 @@ const base = 'https://www.francescocappuccio.com';
 const name = 'Francesco Cappuccio';
 const html = (await readFile('hospitality/index.html', 'utf8')).replaceAll('\r\n', '\n');
 const localMedia = html.replace(/href="https?:\/\/[^"]*"/gi, '');
-const assets = new Set([...localMedia.matchAll(/([\w.-]+\.(?:jpg|png|webp|woff2))/g)].map(m => m[1]));
+const assets = new Set([...localMedia.matchAll(/([\w.-]+\.(?:jpg|png|webp|woff2|mp4))/g)].map(m => m[1]));
 await Promise.all([...assets].map(file => access(join('hospitality/assets', file))));
 await mkdir(out, { recursive: true });
 await cp('hospitality/assets', join(out, 'assets'), {recursive:true});
@@ -23,11 +23,11 @@ function part(src, from, to) {
 }
 // Use the same local project data and renderer as the original. No external input.
 const js = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
-const {index, projects} = runInNewContext([
+const {index, stage, projects} = runInNewContext([
   'const ' + part(js, "L='LIT Lighting", 'const views='),
-  'const VP={}, idx={}, $=()=>idx;',
-  part(js, '/* index and project views */', '/* viewer */'),
-  '({index:idx.innerHTML, projects:P.map(p=>{render(p);return {...p,markup:VP.innerHTML}})})'
+  'const VP={}, els={}, $=s=>els[s]??(els[s]={});',
+  part(js, '/* index and project views */', '/* selected work'),
+  "({index:els['#idx'].innerHTML, stage:els['#stage'].innerHTML, projects:P.map(p=>{render(p);return {...p,markup:VP.innerHTML}})})"
 ].join('\n'), Object.create(null), {timeout:1000, contextCodeGeneration:{strings:false,wasm:false}});
 
 const paths = new Map([['#/', '/'], ['#/work', '/work/'], ['#/profile', '/about/'],
@@ -38,10 +38,11 @@ const projectInfo = {
   'scacco-matto': ['scacco-matto', 'Scacco Matto, Italian for checkmate, is a portable lamp by Francesco Cappuccio: three magnetic elements make five lamps. Archiproducts Design Awards 2024 winner.'],
   'mandarin-oriental-bangkok': ['mandarin-oriental-riverside-bangkok', 'Francesco Cappuccio designed the Salice chandelier and Murano glass wall sconces for a riverside dining suite at Mandarin Oriental, Bangkok.'],
   'wai': ['wai', 'WAI at Sofitel Bangkok Sukhumvit. Two steel orchid petals and 1,200 suspended glass droplets form a chandelier inspired by the Thai greeting.'],
-  'harvest-of-light': ['harvest', 'A fishing net in steel inspired Harvest of Light, a suspended light sculpture for the lobby of SOMA Riverside Hotel in Phnom Penh. LIT Lighting Design Awards 2025.']
+  'harvest-of-light': ['harvest', 'A fishing net in steel inspired Harvest of Light, a suspended light sculpture for the lobby of SOMA Riverside Hotel in Phnom Penh. LIT Lighting Design Awards 2025.'],
+  'falcons': ['falcons', 'Falcons, a light sculpture study by Francesco Cappuccio: illuminated falcons in laser-cut aluminium, cast brass and crystal for museum galleries and hotel lobbies.', 'kasir-lit.webp']
 };
 for (const p of projects) paths.set('#/work/' + p.s, '/work/' + projectInfo[p.s][0] + '/');
-if (projects.length !== 6 || new Set(paths.values()).size !== 11) throw new Error('Check the six project URLs');
+if (projects.length !== 7 || new Set(paths.values()).size !== 12) throw new Error('Check the seven project URLs');
 const cover = 'pavilion-crown-1.webp';
 const projectTitles = {
   'pavilion-crown':'The Pavilion Crown | Façade Lighting in Kuala Lumpur',
@@ -49,17 +50,18 @@ const projectTitles = {
   'scacco-matto':'Scacco Matto | Modular Portable Lamp',
   'mandarin-oriental-bangkok':'Mandarin Oriental, Bangkok | Murano Glass Chandelier',
   'wai':'WAI Chandelier at Sofitel Bangkok Sukhumvit',
-  'harvest-of-light':'Harvest of Light | Hotel Lobby Lighting in Phnom Penh'
+  'harvest-of-light':'Harvest of Light | Hotel Lobby Lighting in Phnom Penh',
+  'falcons':'Falcons | Illuminated Falcon Light Sculptures'
 };
 const pages = [
   ['home', 'Architectural Lighting Designer', html.match(/name="description" content="([^"]+)"/)[1], cover],
-  ['work', 'Selected Work: Façade, Hotel and Restaurant Lighting', 'Six projects: façade lighting in Kuala Lumpur, chandeliers and light sculptures for hotels in Bangkok and Phnom Penh, a restaurant in Saigon, a portable lamp.', cover],
+  ['work', 'Selected Work: Façade, Hotel and Restaurant Lighting', 'Seven projects: façade lighting in Kuala Lumpur, hotel chandeliers and light sculptures in Bangkok and Phnom Penh, a restaurant in Saigon, a lamp, falcons.', cover],
   ['profile', 'Italian Architect and Lighting Designer', 'Italian architect and independent lighting designer between Italy and Bangkok: hotel lighting, bespoke chandeliers, sourcing and quality control.', 'francesco-at-work.webp'],
   ['recognition', 'Lighting and Product Design Awards', 'Selected international awards for Francesco Cappuccio, including Red Dot, LIT Lighting Design Awards and the Archiproducts Design Awards.', cover],
   ['contact', 'Contact', 'Contact Francesco Cappuccio about architectural lighting design, hotel and restaurant projects, bespoke fixtures and consulting worldwide.', 'francesco-at-work.webp'],
   ...projects.map(p => {
     const [,description,photo] = projectInfo[p.s];
-    return ['project',projectTitles[p.s] ?? p.t,description,p.im[photo ?? p.th ?? 0][0],p];
+    return ['project',projectTitles[p.s] ?? p.t,description,typeof photo==='string' ? photo : p.im[photo ?? p.th ?? 0][0],p];
   })
 ];
 const header = html.slice(0,html.indexOf('<main>')+6);
@@ -83,7 +85,7 @@ function metadata(view, title, description, photo, url, project) {
     page.mainEntity = {'@id':workId(project)};
     graph.push({'@type':'CreativeWork','@id':workId(project),name:project.t,url,description,image,contributor:personRef});
   } else if (view==='work') {
-    // Selected Work is a collection of the six projects, not a page about the person.
+    // Selected Work is a collection of the seven projects, not a page about the person.
     page.mainEntity = {'@type':'ItemList',numberOfItems:projects.length,itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,
       item:{'@type':'CreativeWork','@id':workId(p),name:p.t,url:base+paths.get('#/work/'+p.s)}}))};
     page.about = personRef;
@@ -101,15 +103,19 @@ function metadata(view, title, description, photo, url, project) {
 }
 function runtime(view,p) {
   const bits = [
-    "(()=>{const root=document.documentElement,st=root.style,$=s=>document.querySelector(s),VP=$('#v-project'),bar=$('#bar'),mb=$('#menuBtn'),rm=matchMedia('(prefers-reduced-motion: reduce)'),view=root.dataset.view;",
+    "(()=>{const root=document.documentElement,st=root.style,$=s=>document.querySelector(s),VP=$('#v-project'),bar=$('#bar'),mb=$('#menuBtn'),rm=matchMedia('(prefers-reduced-motion: reduce)'),view=root.dataset.view,flows=[];let passing=false;",
     part(js, '/* menu */','/* index and project views */'),
-    "bar.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});"
+    "bar.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});",
+    part(js, '/* selected work','/* viewer */')
   ];
   if(view==='home') bits.push("let queued=false,sig='';",part(js,'/* the dimmer:','/* menu */'),
     "update();addEventListener('pageshow',request);");
-  if(p) bits.push('const proj='+JSON.stringify({im:p.im})+';',part(js,'/* viewer */','/* contact form */'));
-  if(view==='contact') bits.push(part(js,'/* contact form */','/* views */'));
-  return '<script>\n'+bits.join('\n')+'\n})();\n</script>\n</body>\n</html>\n';
+  if(p) bits.push('const proj='+JSON.stringify({im:p.im})+';',part(js,'/* viewer */','/* films'));
+  if((p && (p.reel || p.film)) || view==='recognition') bits.push(part(js,'/* films','/* contact form */'));
+  if(view==='contact') bits.push(part(js,'/* contact form */','/* passages'));
+  bits.push(part(js,'/* passages','/* views */'));
+  // #ready closes the page: the first frame waits for it (link rel=expect in the head), so a passage finds its photograph.
+  return '<script>\n'+bits.join('\n')+'\n})();\n</script>\n<i id="ready" hidden></i>\n</body>\n</html>\n';
 }
 
 async function emit(path,source) {
@@ -137,14 +143,14 @@ for (const [view,label,description,photo,p] of pages) {
     .replace(/<title>.*?<\/title>\n<meta name="description"[^>]*>/,()=>metadata(view,title,description,photo,base+path,p))
     .replace(/<nav id="nav"[\s\S]*?<\/nav>/,nav=>nav.replace('href="'+active+'"','href="'+active+'" aria-current="page"'));
   let content = blocks.get(view);
-  if (view==='work') content = content.replace('id="idx"></ul>',()=> 'id="idx">'+index+'</ul>');
+  if (view==='work') content = content.replace('id="idx"></ul>',()=> 'id="idx">'+index+'</ul>').replace('id="stage"></div>',()=> 'id="stage">'+stage+'</div>');
   if (p) content = content.replace('id="v-project"></div>',()=> 'id="v-project">'+p.markup+'</div>');
   const doc = [head,content,footer,runtime(view,p)].join('\n')
     .replace(/href="(#\/[^"]*)"/g,(_,hash)=>{
       if(!paths.has(hash)) throw new Error('Unknown path '+hash);
       return 'href="'+paths.get(hash)+'"';
     }).replace(/(["'(]|, )assets\//g,'$1/assets/');
-  if (!doc.includes('<h1') || (p && !doc.includes('class="shot '))) throw new Error('Missing content for ' + path);
+  if (!doc.includes('<h1') || (p && !doc.includes('class="shot ')) || (view==='work' && !doc.includes('id="stage"><img'))) throw new Error('Missing content for ' + path);
   if (view==='home' || p || view==='profile') {
     const photos = new Set([...doc.matchAll(/<img [^>]*?\bsrc="(\/assets\/[^"]+\.webp)"/g)].map(m=>m[1]));
     images.set(path,[...photos].map(src=>'<image:image><image:loc>'+base+src+'</image:loc></image:image>').join(''));

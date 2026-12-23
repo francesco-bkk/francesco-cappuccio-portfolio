@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/fc-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/fc-mark-180.png">
 <script>document.documentElement.className='js'</script>
+<link rel="expect" href="#ready" blocking="render">
 <style>
 @font-face{font-family:"Overused Grotesk";src:url(assets/OverusedGrotesk-VF.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{--day:#cdd0cc;--night:#0e1214;--ink-day:#191f22;--ink-night:#dadcd6;--bg:var(--day);--ink:var(--ink-day);--rule:rgba(127,130,128,.5);
@@ -220,7 +221,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .shot.tall figcaption{padding-left:var(--pad)}
 /* R02: portrait pairs fit the viewport and close on the central axis; .l and .r are set in render() from each portrait's place in its row */
 @media(min-width:801px){
- .shot.tall{width:min(100%,max(min(300px,calc((100svh - var(--bar) - 24px)*var(--r,.667))),calc((100svh - var(--bar) - 6.5em)*var(--r,.667))))}
+ .shot.tall{width:min(calc(100%*var(--k,1)),max(min(calc(300px*var(--k,1)),calc((100svh - var(--bar) - 24px)*var(--r,.667))),calc((100svh - var(--bar) - 6.5em)*var(--r,.667))))}
  .shot.tall.l{justify-self:end}
  .shot.tall.r{justify-self:start}
 }
@@ -375,20 +376,195 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
  .single{grid-column:4/7}
  .parts{margin-top:0}
 }
+/* R07. Selected work. Touch and small screens: the photographs in sequence.
+   With a mouse: an index of names beside one frame, the same for every photograph. */
+#idx{border-bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-l) var(--g);align-items:start}
+#idx a{display:block;padding:0;border-top:0}
+#idx img{width:100%;height:auto;object-fit:cover}
+#idx .title,#idx .ix-w,#idx .label{display:block;padding:0;text-align:left}
+#idx .title{margin-top:var(--s-s)}
+#idx .ix-w{margin-top:5px}
+#idx .label{margin-top:9px}
+.stagebox{display:none}
+@media(max-width:599px){
+ #idx{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:600px){
+ #idx img{aspect-ratio:4/5}
+}
+@media(min-width:801px) and (hover:hover) and (pointer:fine){
+ /* The frame. Top: the cap height of the heading (.209 em of Overused Grotesk at line-height 1.08). Left: the axis.
+    Foot: the last line of the index. A short index is stretched to the frame; a slightly longer one pulls the frame down to it.
+    4:5, squarer only when the window is low and wide. */
+ #v-work{--cap:calc(var(--h1)*.169);--full:calc(100svh - var(--bar) - var(--s-m) - var(--cap))}
+ #v-work .pg{grid-template-rows:auto auto 1fr}
+ #v-work .pg-head{grid-row:1}
+ #v-work .pg-lead{grid-column:1/span 6;grid-row:2;align-self:start;padding-left:0;padding-right:var(--pad);max-width:none;margin-top:clamp(16px,1.5vw,24px);text-wrap:pretty}
+ #idx{grid-column:1/span 6;grid-row:3;align-self:stretch;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:clamp(16px,1.6vw,26px) calc(var(--g)/-2) 0 0;border-bottom:1px solid var(--rule)}
+ #idx li{flex:1 1 auto;display:flex}
+ #idx a{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--g);align-items:baseline;align-content:start;padding:clamp(5px,.5vw,8px) var(--pad) clamp(5px,.5vw,8px) 0;border-top:1px solid var(--rule);opacity:.68;transition:opacity .35s linear,box-shadow .35s linear}
+ #idx li.on a{opacity:1;position:relative;z-index:1;box-shadow:0 1px 0 currentColor}
+ #idx img{display:none}
+ #idx .title{grid-column:1;margin:0}
+ #idx .label{grid-column:2;grid-row:1;margin:0;text-align:right}
+ #idx .ix-w{grid-column:1/-1;margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.38}
+ #idx a:hover .title{text-decoration:none}
+ .stagebox{display:grid;grid-column:7/-1;grid-row:1/span 3;align-self:stretch;margin:var(--cap) 0 0 calc(var(--g)/-2);container-type:inline-size;--pref:clamp(380px,min(125cqw,calc(var(--full) - 24px)),1040px)}
+ .stagebox>span{grid-area:1/1;height:var(--pref)}
+ .stage{grid-area:1/1;position:sticky;top:calc(var(--bar) + var(--s-m) + var(--cap));z-index:1;align-self:start;overflow:hidden;width:min(100cqw,var(--pref));height:min(125cqw,max(var(--pref),min(100%,var(--full))));cursor:pointer;background:rgba(127,130,128,.16)}
+ .stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .6s cubic-bezier(.3,0,.2,1)}
+ .stage img.on{opacity:1}
+}
+@media(min-width:801px) and (max-width:1250px) and (hover:hover) and (pointer:fine){
+ #idx .title{grid-column:1/-1}
+ #idx .ix-w{grid-column:1}
+ #idx .label{grid-row:2}
+}
+@media(min-width:801px) and (max-width:1000px) and (hover:hover) and (pointer:fine){
+ #idx .ix-w{grid-column:1/-1}
+ #idx .label{grid-column:1/-1;grid-row:3;text-align:left;margin-top:4px}
+}
+
+/* R07. Films: silent, once, when they come into view; they stop on their last frame and play again only on request. */
+.reel{position:relative;overflow:hidden;aspect-ratio:var(--fr)}
+.reel video,.reel img{display:block;width:100%;height:100%;object-fit:cover}
+.reel video{cursor:pointer;background:transparent}
+.fcap{display:flex;justify-content:space-between;align-items:center;margin:0;font-variant-numeric:tabular-nums}
+.shot.tall .fcap{padding-left:0}
+.fcap button{font:inherit;color:inherit;background:none;border:0;padding:0;min-width:64px;min-height:44px;text-align:left;cursor:pointer}
+.fcap button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.shot.sketch img{mix-blend-mode:multiply}
+.making{margin-block:var(--s-l);align-items:center;scroll-margin-top:var(--bar)}
+.making-copy{grid-column:2/span 4;max-width:27em;padding-bottom:42px}
+.making-copy .title{font-size:clamp(32px,3.3vw,52px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.making-copy .lead{margin:var(--lp) 0 1em;text-wrap:balance}
+.making-copy .body{max-width:24em;text-wrap:pretty}
+.film{grid-column:7/-1;margin:0 0 0 var(--pad);width:min(calc(100% - var(--pad)),360px,72svh * .5625)}
+@media(min-width:801px) and (max-width:1100px){.making-copy{grid-column:1/span 5}}
+@media(min-width:680px) and (max-width:800px){
+ .making-copy{grid-column:1/span 3;padding-right:12px}
+ .film{grid-column:4/span 3}
+}
+@media(max-width:679px){
+ .making-copy{grid-column:1/-1;padding:0;max-width:100%}
+ .making-copy .lead{margin:18px 0 12px;text-wrap:pretty}
+ .making-copy .body{max-width:33em}
+ .film{grid-column:1/-1;margin:24px 0 0;width:min(100%,360px,max(246px,calc((100svh - 345px)*.5625)));justify-self:center}
+}
+
+/* R07. Touch: the small links take a 44 px hit area without moving (padding on an inline box does not change the layout). */
+.foot{padding-block:max(0px,calc(var(--g) - 12px)) calc(var(--s-m) - 12px)}
+.foot a{padding-block:12px}
+.pv-back a,.more-all a{padding-block:15px}
+.title a{padding-block:7px}
+.me .mail{padding-block:max(.3em,12px);margin-block:min(0px,calc(.3em - 12px))}
+.menu-btn{min-width:44px;text-align:right}
+/* R07. The page keeps its width when the viewer opens (no jump where the scrollbar was). */
+html{scrollbar-gutter:stable}
+/* R07. Keyboard: straight to the page. Seen only when it has the focus. */
+.skip{position:fixed;left:calc(var(--edge) - 14px);top:calc((var(--bar) - 44px)/2);z-index:30;transform:translateY(-200%);height:44px;font:inherit;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--bg);border:0;padding:0 14px;cursor:pointer}
+.skip:focus-visible{transform:none;outline-offset:-2px}
+.skip:focus-visible~.bar .home{visibility:hidden}
+/* R07. A film and the picture beside it: the two captions stand on one line. */
+.fcap{margin-top:calc(var(--s-s) - 13px)}
+
+/* R07. Passages: between the index, the home page and a project the photograph itself travels. */
+::view-transition-group(passage){animation-duration:.85s;animation-timing-function:cubic-bezier(.42,0,.22,1)}
+::view-transition-old(passage),::view-transition-new(passage){width:100%;height:100%;object-fit:cover;animation-duration:.85s;animation-timing-function:cubic-bezier(.42,0,.22,1)}
+.passing::view-transition-old(root),.passing::view-transition-new(root){animation-duration:.55s}
 @media(prefers-reduced-motion:reduce){
- body,.bar,.home{transition:none}
+ body,.bar,.home,#idx a,.stage img{transition:none}
  .js .plate img,.js .shot img,.js .idx img{opacity:1;transition:none}
- ::view-transition-old(root),::view-transition-new(root){animation:none}
+ @view-transition{navigation:none}
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
  .lamp-scroll{height:auto;margin-top:12svh}
  .lamp-pause{position:relative;height:auto;padding-block:12svh}
  .lamp-copy{transform:none}
  .parts,.trio{margin-top:0}
 }
+/* R08. Type. The page title is the first thing read: it takes the scale of the wordmark, the other levels keep their size
+   (title 5vw, from 44 on a phone up to 88; list and chapter titles 36; opening lines 25; text 18.5; notes 15; labels 13).
+   The opening lines hang from the cap line of the title (Overused Grotesk, measured: cap .656 em, ascent .90, descent .25;
+   so the cap line is .169 em below the top of a line set solid, .339 em below the top of a line at 1.34). */
+:root{--h1:clamp(44px,5vw,88px);--ld:clamp(19px,1.6vw,25px)}
+.h1{font-size:var(--h1);line-height:1;letter-spacing:-.022em;text-wrap:balance}
+/* (.pg is the head of a page; the closing list of Home has a head of its own, which keeps its measures) */
+.pg>.pg-head .label{margin-top:clamp(13px,1.3vw,22px)}
+@media(min-width:801px){
+ .pg>.pg-lead{align-self:start;margin-top:calc(var(--h1)*.169 - var(--ld)*.339)}
+}
+/* Profile and Recognition: the larger title takes its room from the space under it, so the page begins on the line it had. */
+.pf,.rc{margin-top:calc(var(--s-l) - (var(--h1) - clamp(32px,3.6vw,54px)*1.08) - (clamp(13px,1.3vw,22px) - 13px))}
+/* A chapter inside a page (Harvest, Behind the form) is a second level, like the names of the projects. */
+.making-copy .title{font-size:clamp(26px,2.3vw,36px);line-height:1.12;letter-spacing:-.005em}
+/* Selected work: the names are the page; the sentence above them is a note. */
+#v-work .pg-lead{font-size:clamp(16px,1.22vw,18.5px);line-height:1.55;font-weight:350;max-width:34em}
+/* Selected work in a low window (a laptop): the head and the rows draw closer, so the seven names and the whole frame stay in the first view. */
+@media(min-width:1101px) and (max-height:800px) and (hover:hover) and (pointer:fine){
+ #v-work{--s-m:clamp(22px,4.4svh,68px);--h1:clamp(44px,min(5vw,9svh),88px)}
+ #v-work .pg-lead{margin-top:clamp(10px,1.9svh,24px)}
+ #idx{margin-top:clamp(8px,1.9svh,26px)}
+ #idx a{padding-block:clamp(2px,.55svh,8px)}
+ #idx .title{font-size:clamp(22px,min(2.3vw,3.9svh),36px)}
+ #idx .ix-w{font-size:clamp(13px,1.9svh,16px);line-height:1.3}
+}
+/* A name that must not break inside a page title (wide screens; a phone breaks where it needs to). */
+@media(min-width:801px){.h1 .nb{white-space:nowrap}}
+/* Contact: the form ends on the page margin at every width. */
+@media(min-width:1101px){.form{max-width:none}}
+
+/* R08. One measure, one frame. Headings stand on the page margin; text and photographs share the inner measure
+   (columns 2 to 11). Every row of photographs is one rectangle: a single picture fills it, a pair halves it at the axis.
+   The rectangle is never taller than the window: what does not fit is cut, and the viewer shows the whole photograph. */
+.shots{--ar:1.5;--fh:max(calc(100svh - var(--bar) - 2*var(--g)),40vw)}
+.shot{align-self:start}
+.shot img,.shot .reel{display:block;width:100%;height:auto;aspect-ratio:var(--fa);max-height:var(--fh);object-fit:cover;object-position:var(--o,50% 50%)}
+.shot .reel video,.shot .reel img{aspect-ratio:auto;max-height:none;height:100%;object-position:var(--o,50% 50%)}
+.shot.wide{--fa:var(--ar)}
+.shot.tall{--fa:calc(var(--ar)/2)}
+.shot.tall.sq{--fa:1}
+.shot.half{--fa:auto}
+.shot.clear img{object-fit:contain}
+.shot.tight img{max-height:max(calc(100svh - var(--bar)),40vw)}
+/* On the paper ground the pictures are multiplied into the page: each frame carries the ground, so the centre line stops at a picture as on every other page. */
+[data-tone=paper] .shot button{background:var(--bg);isolation:isolate}
+.shot.tall.l figcaption,.shot.wide figcaption{padding-left:0}
+@media(min-width:801px){
+ .shot.tall{width:auto}
+ .shot.tall.l,.shot.tall.r{justify-self:stretch}
+ .shot.half{grid-column:7/-1}
+ .shot.tall.r figcaption,.shot.half figcaption,.film .fcap{padding-left:var(--pad)}
+ .film{margin-left:0;width:min(100%,360px,72svh * .5625)}
+}
+@media(min-width:1101px){
+ .shot.wide{grid-column:2/span 10}
+ .shot.tall.l{grid-column:2/span 5}
+ .shot.tall.r,.shot.half{grid-column:7/span 5}
+ .pv-facts{grid-column:7/span 5}
+}
+@media(min-width:600px) and (max-width:800px){
+ .shot.half{grid-column:4/span 3}
+}
+@media(max-width:599px){
+ .shot.tall{--fa:.75}
+ .shot.tall.sq{--fa:1}
+ .shot.half{grid-column:1/-1}
+ .film{justify-self:start}
+}
+
+/* R08. Recognition: the film of the Red Dot ceremony, small, beside the list, its top on the first rule of the list; it starts on request. */
+.rc-film{grid-column:2/span 4;grid-row:2;align-self:start;margin:var(--s-m) 0 0;scroll-margin-top:calc(var(--bar) + var(--g))}
+.rc-film figcaption{display:block}
+.rc-film .cap{display:block}
+.rc-film .fcap{display:flex}
+@media(min-width:801px) and (max-width:1100px){.rc-film{grid-column:1/span 5}}
+@media(max-width:800px){.rc-film{grid-column:1/-1;grid-row:auto;margin-top:var(--s-m);max-width:495px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="red-reverse" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 -0.94 0 0 0.94  -0.88 0 0 0 0.88  -0.86 0 0 0 0.86  0 0 0 1 0"/></filter></svg>
 
+<button type="button" class="skip" id="skip">Skip to content</button>
 <header class="bar" id="bar">
   <a class="home" href="#/">Francesco Cappuccio</a>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -467,7 +643,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
         <p><a class="lnk label" href="#/recognition">Recognition</a></p>
       </div>
       <div class="seals">
-        <a class="red" href="https://www.youtube.com/watch?v=jUZ7ezmadok" target="_blank" rel="noopener noreferrer" aria-label="Red Dot Award ceremony on YouTube" title="Red Dot Award ceremony on YouTube"><img loading="lazy" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award"></a>
+        <a class="red" href="#/recognition" aria-label="Red Dot Design Award 2007, on the Recognition page" title="Red Dot Design Award 2007"><img loading="lazy" src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Design Award"></a>
         <a class="lit" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light on the LIT Lighting Design Awards website" title="Harvest of Light on the LIT Lighting Design Awards website"><img loading="lazy" src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner"></a>
         <a class="ada" href="https://awards.archiproducts.com/wp-content/uploads/2024/10/Lighting_Lumere.png" target="_blank" rel="noopener noreferrer" aria-label="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)" title="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)"><img loading="lazy" src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner"></a>
       </div>
@@ -513,12 +689,13 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 
   <div class="studio">
     <section class="grid more" id="more" aria-labelledby="more-h">
-      <div class="pg-head"><h2 class="title" id="more-h">Three hotels</h2><p class="label">More selected work</p></div>
-      <p class="lead pg-lead">Three commissions, each drawn for a single place.</p>
+      <div class="pg-head"><h2 class="title" id="more-h">Three hotels and a study</h2><p class="label">More selected work</p></div>
+      <p class="lead pg-lead">Three commissions, each drawn for a single place, and a study of falcons in light.</p>
       <ul class="idx">
         <li><a href="#/work/mandarin-oriental-bangkok"><img src="assets/mandarin-oriental-riverside-bangkok-gallery-1.webp" srcset="assets/mandarin-oriental-riverside-bangkok-gallery-1-800.webp 800w, assets/mandarin-oriental-riverside-bangkok-gallery-1.webp 1080w" sizes="(max-width:800px) 96px, 17vw" alt="" loading="lazy" decoding="async"><span class="title">Mandarin Oriental, Bangkok</span><span class="ix-w">Riverside dining suite</span><span class="label">Bespoke luminaires</span></a></li>
         <li><a href="#/work/wai"><img src="assets/wai-1.webp" srcset="assets/wai-1-800.webp 800w, assets/wai-1.webp 1440w" sizes="(max-width:800px) 96px, 17vw" alt="" loading="lazy" decoding="async"><span class="title">WAI</span><span class="ix-w">Sofitel Bangkok Sukhumvit</span><span class="label">Sculptural chandelier</span></a></li>
         <li><a href="#/work/harvest-of-light"><img src="assets/harvest-2.webp" srcset="assets/harvest-2-800.webp 800w, assets/harvest-2.webp 1342w" sizes="(max-width:800px) 96px, 17vw" alt="" loading="lazy" decoding="async"><span class="title">Harvest of Light</span><span class="ix-w">SOMA Riverside Hotel, Phnom Penh</span><span class="label">Light sculpture</span></a></li>
+        <li><a href="#/work/falcons"><img src="assets/kasir-first.webp" srcset="assets/kasir-first-800.webp 800w, assets/kasir-first.webp 1440w" sizes="(max-width:800px) 96px, 17vw" alt="" loading="lazy" decoding="async"><span class="title">Falcons</span><span class="ix-w">Illuminated falcon sculptures</span><span class="label">Light sculpture study</span></a></li>
       </ul>
       <p class="more-all"><a class="lnk label" href="#/work">All selected work</a></p>
     </section>
@@ -530,7 +707,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
         <p class="body">I work directly with architects, interior designers and hotel teams on the lighting of hotels and restaurants worldwide. <a class="lnk" href="#/profile">Read the profile</a></p>
         <address>
           <a class="mail lnk" href="#/contact">Discuss a project</a><br>
-          <a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" rel="noopener noreferrer">Instagram</a>
+          <a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </address>
       </div>
     </section>
@@ -539,9 +716,10 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 
 <div class="view" id="v-work" hidden>
   <div class="grid pg">
-    <div class="pg-head"><h1 class="h1" tabindex="-1">Selected work</h1><p class="label">Six projects</p></div>
-    <p class="lead pg-lead">A façade, a glass chandelier for a restaurant, a lamp, and three commissions each drawn for a single place.</p>
+    <div class="pg-head"><h1 class="h1" tabindex="-1">Selected work</h1><p class="label">Seven projects</p></div>
+    <p class="lead pg-lead">A façade, a glass chandelier for a restaurant, a lamp, three commissions each drawn for a single place, and a study of falcons in light.</p>
     <ul class="idx" id="idx"></ul>
+    <div class="stagebox" aria-hidden="true"><span></span><div class="stage" id="stage"></div></div>
   </div>
 </div>
 
@@ -587,19 +765,19 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
   </div>
   <div class="grid rc">
     <div class="seals">
-      <a class="red" href="https://www.youtube.com/watch?v=jUZ7ezmadok" target="_blank" rel="noopener noreferrer" aria-label="Red Dot Award ceremony on YouTube" title="Red Dot Award ceremony on YouTube"><img src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Award"></a>
+      <a class="red" href="#red-dot" aria-label="Red Dot Design Award 2007: play the film of the ceremony" title="Red Dot Design Award 2007: the film of the ceremony"><img src="assets/red-dot-award.jpg" width="461" height="356" alt="Red Dot Design Award"></a>
       <a class="lit" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light on the LIT Lighting Design Awards website" title="Harvest of Light on the LIT Lighting Design Awards website"><img src="assets/lit-lighting-design-awards-2025-winner.jpg" width="633" height="362" alt="LIT Lighting Design Awards, 2025 winner"></a>
       <a class="ada" href="https://awards.archiproducts.com/wp-content/uploads/2024/10/Lighting_Lumere.png" target="_blank" rel="noopener noreferrer" aria-label="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)" title="Scacco Matto by Francesco Cappuccio - Archiproducts Design Awards 2024, Lighting winner (image)"><img src="assets/archiproducts-awards-winner.jpg" width="2400" height="981" alt="Archiproducts Design Awards winner"></a>
     </div>
-    <div class="rc-note"><h2 class="label">Selected awards</h2><p class="body">A selection of six. The complete list is available on request.</p></div>
+    <div class="rc-note"><h2 class="label">Selected awards</h2><p class="body">A selection of five. The complete list is available on request.</p></div>
     <ol class="rows aw">
       <li><span class="label">2025</span><span><span class="ro"><a class="lnk" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light at LIT" title="Harvest of Light at LIT">LIT Lighting Design Awards</a> · Designer / Custom Lighting</span><a class="lnk" href="#/work/harvest-of-light">Harvest of Light, SOMA Riverside Hotel</a></span></li>
       <li><span class="label">2024</span><span><span class="ro"><a class="lnk" href="https://awards.archiproducts.com/winners-2024/#lighting" target="_blank" rel="noopener noreferrer" aria-label="Lighting winners at the Archiproducts Design Awards 2024" title="Lighting winners at the Archiproducts Design Awards 2024">Archiproducts Design Awards</a> · Winner, Lighting</span><a class="lnk" href="#/work/scacco-matto">Scacco Matto, modular portable lamp</a></span></li>
       <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://litawards.com/winners/winner.php?id=3608&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Akuna at LIT" title="Akuna at LIT">LIT Lighting Design Awards</a> · Bar and Restaurant Lighting Design</span><a class="lnk" href="#/work/akuna">Akuna, Le Méridien Saigon</a></span></li>
       <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://litawards.com/winners/winner.php?id=3565&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="The Pavilion Crown at LIT" title="The Pavilion Crown at LIT">LIT Lighting Design Awards</a> · LED Exterior Lighting Design</span><a class="lnk" href="#/work/pavilion-crown">The Pavilion Crown, Pavilion Damansara Heights</a></span></li>
-      <li><span class="label">2023</span><span><span class="ro"><a class="lnk" href="https://design.museaward.com/winners-info.php?id=17484" target="_blank" rel="noopener noreferrer" aria-label="WAI at the MUSE Design Awards" title="WAI at the MUSE Design Awards">MUSE Design Awards</a> · Gold, Chandeliers</span><a class="lnk" href="#/work/wai">WAI, Sofitel Bangkok Sukhumvit</a></span></li>
-      <li><span class="label">Red Dot</span><span><span class="ro"><a class="lnk" href="https://www.youtube.com/watch?v=jUZ7ezmadok" target="_blank" rel="noopener noreferrer" aria-label="Red Dot Award ceremony on YouTube" title="Red Dot Award ceremony on YouTube">Red Dot Award</a></span><span class="ds">Rubbernetto Faucet</span></span></li>
+      <li><span class="label">2007</span><span><span class="ro"><a class="lnk" href="#red-dot" aria-label="Red Dot Design Award 2007: play the film of the ceremony" title="The film of the ceremony">Red Dot Design Award</a></span><span class="ds">Rubbernetto faucet</span></span></li>
     </ol>
+    <figure class="rc-film" id="red-dot"><div class="reel" style="--fr:16/9" data-manual data-still="assets/red-dot-2007-poster.webp" data-still-alt="Francesco Cappuccio on stage with the Red Dot certificate, 2007"><video width="640" height="360" muted playsinline controls preload="none" poster="assets/red-dot-2007-poster.webp" aria-label="The Red Dot Design Award ceremony, 2007" disablepictureinpicture disableremoteplayback src="assets/red-dot-2007.mp4"></video></div><figcaption><span class="cap fcap"><button type="button" hidden>Play</button><span>00:39</span></span><span class="cap">The Red Dot ceremony, 2007: Rubbernetto.</span></figcaption></figure>
   </div>
 </div>
 
@@ -608,7 +786,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
     <div class="pg-head"><h1 class="h1" tabindex="-1">Contact</h1><p class="label">Italy · Bangkok</p></div>
     <p class="lead pg-lead">For a hotel, a façade or a single luminaire, tell me about your project.</p>
     <address class="ct">
-      <a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" rel="noopener noreferrer">Instagram</a>
+      <a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </address>
   </div>
   <div class="grid cf">
@@ -636,7 +814,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 
 <footer class="foot">
   <a class="lnk label" href="#/contact">Contact</a>
-  <span class="foot-r"><a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" rel="noopener noreferrer">Instagram</a></span>
+  <span class="foot-r"><a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" target="_blank" rel="noopener noreferrer">Instagram</a></span>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Image viewer">
@@ -673,7 +851,7 @@ im:[['pavilion-crown-5.webp',1533,2300,'The Crown seen frontally by day: a latti
 {s:'akuna',t:'Akuna',w:'Le Méridien Saigon, Ho Chi Minh City',k:'Glass chandelier',tone:'night',th:5,
 lead:'Akuna takes its name from an Aboriginal Australian word for flowing water. The glass follows water through its three states: solid, liquid, gas.',
 tx:["The room is dark, and lit glass is what a guest sees first. The journey begins in the lift lobby with the sconces On the Rocks: solid blocks, like ice that seems to melt under the light. In the private room the ice gathers into a chandelier, with dimmable downlight over the dining table.",
-"At the counter ten oversized illuminated drops stand for the liquid state. Around the chef's table the chandelier Waves is the splash: 300 twisted Murano glass tubes and 800 straight ones, suspended from a U-shaped canopy.",
+"At the counter ten oversized illuminated drops stand for the liquid state. Around the chef’s table the chandelier Waves is the splash: 300 twisted Murano glass tubes and 800 straight ones, suspended from a U-shaped canopy.",
 "Waves is my design, and it carries its own light. I chose narrow-beam spotlights and integrated them in the canopy the glass hangs from: a narrow beam is also a decision about what stays dark. The glass is recycled, the fittings are aluminium."],
 f:[['Location','<a class="lnk" href="https://www.marriott.com/en-us/hotels/sgnmd-le-meridien-saigon/dining/" target="_blank" rel="noopener noreferrer">Le Méridien Saigon</a>, Ho Chi Minh City, Vietnam'],['Scope','Waves, the bespoke glass chandelier, with narrow-beam spotlights integrated in its canopy'],['Role','Designer of Waves'],['Credits',LS+'. Interior design by Noor'],['Client','Le Méridien Saigon'],['Completion','May 2023'],['Award','<a class="lnk" href="https://litawards.com/winners/winner.php?id=3608&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Akuna at LIT" title="Akuna at LIT">LIT Lighting Design Awards 2023</a> · Bar and Restaurant Lighting Design']],
 im:[['project6.webp',2200,1467,'The dining room at Akuna, with the Waves chandelier beneath the ceiling above the tables.'],
@@ -683,7 +861,7 @@ im:[['project6.webp',2200,1467,'The dining room at Akuna, with the Waves chandel
 ['akuna-lit-award-2.webp',2200,1467,'A chandelier of glass blocks beneath the ceiling cove.'],
 ['akuna-lighting-experience-detail-1.webp',2200,1467,'Waves at close range: hundreds of glass tubes suspended horizontally on fine wires.'],
 ['akuna-lighting-experience-detail-4.webp',2200,1467,'A figure seated at a table beneath a glass pendant, the Akuna sign on the wall behind.']]},
-{s:'scacco-matto',t:'Scacco Matto',w:'Portable lamp',k:'Product',tone:'paper',th:1,
+{s:'scacco-matto',t:'Scacco Matto',w:'Portable lamp',k:'Product',tone:'paper',th:1,ar:4/3,
 lead:'A portable lamp in three magnetic elements. Rearranged, they make five light sculptures.',
 tx:["Scacco Matto looks back to the radical design of the 1960s, when an object was allowed to be a game. Three elements hold together by magnets; taken apart and recomposed, they become five different lamps. It can be a vase, a sculpture, or a way of sending light to one precise place.",
 "The five combinations recall the pieces on a chessboard. Scacco matto is the Italian for checkmate.",
@@ -696,7 +874,7 @@ im:[['scacco-matto-detail-4.webp',2200,1650,'Three illuminated lamps casting poo
 ['scacco-matto-detail-5.webp',2200,1652,'A low configuration in olive green with an orange top.'],
 ['project3.webp',2200,2200,'The elements taken apart: cones and caps in olive, copper and red.'],
 ['scacco-matto-gold.webp',1764,1771,'Scacco Matto in gold, with two curved elements above a tapered base.']]},
-{s:'mandarin-oriental-bangkok',t:'Mandarin Oriental, Bangkok',w:'Riverside dining suite',k:'Bespoke luminaires',tone:'day',n:2,th:1,
+{s:'mandarin-oriental-bangkok',t:'Mandarin Oriental, Bangkok',hd:'<span class="nb">Mandarin Oriental,</span> Bangkok',w:'Riverside dining suite',k:'Bespoke luminaires',tone:'day',n:2,th:1,
 lead:'A chandelier and wall sconces in Murano glass, for a dining suite on the Chao Phraya River.',
 tx:["The hotel has stood on the river for generations. My brief was a precise one within a larger project: the bespoke lighting of the riverside dining suite, drawn to measure for the room.",
 "I designed the Salice chandelier, salice being the Italian word for willow, and the Murano-glass wall sconces that accompany it."],
@@ -705,13 +883,13 @@ im:[['mandarin-oriental-riverside-bangkok-detail-2.webp',1110,1474,'The riversid
 ['mandarin-oriental-riverside-bangkok-gallery-1.webp',1080,1350,'A corner of the dining suite: a glass wall sconce beside a mirror.'],
 ['project1.webp',1110,1474,'The chandelier within the recess of the ceiling.'],
 ['mandarin-oriental-riverside-bangkok-detail-1.webp',1000,1499,'A Murano-glass wall sconce above the banquette.'],
-['mandarin-oriental-4.webp',900,600,'Study drawing of the glass elements, front and side views.','Study drawing, front and side views.']]},
+['mandarin-oriental-4.webp',900,600,'Study drawing of the glass elements, front and side views.','Study drawing, front and side views.','half']]},
 {s:'wai',t:'WAI',w:'Sofitel Bangkok Sukhumvit',k:'Sculptural chandelier',tone:'night',n:2,
 lead:'Two orchid petals in steel, held a moment before they meet: the wai, the gesture of greeting.',
 tx:["The wai is a slight bow with the palms pressed together. The chandelier holds the instant just before the hands close: two petals of the orchid, in steel, suspended as if time had stopped.",
 "Where the petals meet there is water: 1,200 handcrafted droplets of recycled glass. Their arrangement was set by an algorithm written for the piece, to strengthen the splash that rises from the union of the two petals.",
 "Sofitel is a French house, and the piece speaks of the long friendship between the two countries. It also recalls Songkran, the water festival of the traditional New Year."],
-f:[['Location','<a class="lnk" href="https://www.sofitel-bangkok-sukhumvit.com/" target="_blank" rel="noopener noreferrer">Sofitel Bangkok Sukhumvit</a>, Bangkok'],['Type','Sculptural chandelier'],['Materials','Steel petals; recycled-glass droplets'],['Design','Francesco Cappuccio'],['Interior design','P49'],['Award','<a class="lnk" href="https://design.museaward.com/winners-info.php?id=17484" target="_blank" rel="noopener noreferrer" aria-label="WAI at the MUSE Design Awards" title="WAI at the MUSE Design Awards">MUSE Design Awards 2023</a> · Gold, Chandeliers']],
+f:[['Location','<a class="lnk" href="https://www.sofitel-bangkok-sukhumvit.com/" target="_blank" rel="noopener noreferrer">Sofitel Bangkok Sukhumvit</a>, Bangkok'],['Type','Sculptural chandelier'],['Materials','Steel petals; recycled-glass droplets'],['Design','Francesco Cappuccio'],['Interior design','P49']],
 im:[['wai-1.webp',1440,1920,'WAI seen whole: two steel petals and suspended glass drops, lit.'],
 ['wai-2.webp',1439,1920,'Close view of the suspended glass drops.'],
 ['wai-3.webp',1440,1920,'The cascade of drops through the height of the space.'],
@@ -720,17 +898,34 @@ im:[['wai-1.webp',1440,1920,'WAI seen whole: two steel petals and suspended glas
 ['wai-6.webp',1440,1920,'WAI glimpsed through the tall windows.']]},
 {s:'harvest-of-light',t:'Harvest of Light',w:'SOMA Riverside Hotel, Phnom Penh',k:'Light sculpture',tone:'day',n:2,
 lead:'A suspended light sculpture for the hotel lobby, drawn from the handwoven fishing net. What it gathers is light.',
-tx:["The piece is a homage to the sea and to the fishing community that lives from it: a fisherman's net in steel, lifted above the guests. It asks them to pause and look up.",
+tx:["The piece is a homage to the sea and to the fishing community that lives from it: a fisherman’s net in steel, lifted above the guests. It asks them to pause and look up.",
 "I was lead designer, and designed it with Koonanan Panyahom."],
+film:{id:'behind-the-form',title:'Behind the form',lead:'Before it could float, it had to be sculpted.',body:'Two months were spent creating the mould alone, translating the flowing geometry of a fishing net into a physical form, curve by curve, fold by fold.',
+ src:'harvest-mould.mp4',poster:'harvest-mould-poster.jpg',still:'harvest-mould-still.png',w:360,h:640,end:9.2,time:'00:09',label:'A workshop study of the undulating mould for Harvest of Light',sa:'The final folds of the sculptural mould in the workshop'},
 f:[['Location','<a class="lnk" href="https://www.somagroup.com.kh/what-we-do#:~:text=Welcome%20to%20Soma%20Hotel%20Riverside" target="_blank" rel="noopener noreferrer" aria-label="SOMA Hotel Riverside on the official Soma Group website" title="SOMA Hotel Riverside on the official Soma Group website">SOMA Riverside Hotel</a>, Phnom Penh'],['Type','Suspended light sculpture, hotel lobby'],['Role','Lead designer, with Koonanan Panyahom'],['Credits','Cappuccio Design Studio / Lightsculptures'],['Date','April 2025'],['Award','<a class="lnk" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light at LIT" title="Harvest of Light at LIT">LIT Lighting Design Awards 2025</a> · Designer / Custom Lighting']],
 im:[['harvest-2.webp',1342,1597,'Harvest of Light in place in the lobby of SOMA Riverside Hotel.'],
-['harvest-3.webp',1023,1589,'Concept rendering of the sculpture in the lobby.','Concept rendering.']]}
+['harvest-3.webp',1023,1589,'Concept rendering of the sculpture in the lobby.','Concept rendering.']]},
+{s:'falcons',t:'Falcons',w:'Illuminated falcon sculptures',k:'Light sculpture study',tone:'day',n:1,
+lead:'Illuminated falcon sculptures in laser-cut aluminium, cast brass and crystal, conceived for museum galleries and hotel lobbies in the Middle East.',
+tx:["The falcon has long been a valued partner in the hunt, linked to trust, respect and survival. That memory informs the collection without reducing the pieces to an illustration.",
+"These are studies. I explore figurative and abstract readings of wings and flight, and how suspended forms, patterned feathers and light can shape the arrival into a large interior.",
+"The film shows Kasir as its light comes up."],
+reel:{src:'kasir.mp4',poster:'kasir-first.webp',first:['kasir-first.webp',1440,1760],still:'kasir-lit.webp',w:1440,h:1760,time:'00:07',pre:'auto',rest:'still',label:'The light of Kasir comes up',sa:'Kasir lit: a falcon light sculpture with two golden wings, suspended in a tall stone atrium.'},
+f:[['Type','Illuminated sculptures, study'],['Materials','Laser-cut aluminium, cast brass, crystal'],['Setting','Museum galleries and hotel lobbies, Middle East'],['Design','Francesco Cappuccio']],
+im:[['kasir-sketch.webp',958,1940,'Sketch of the two wings of Kasir in flight.','Kasir, sketch of the two wings.','sketch','kasir-sketch-clear.webp'],
+['falcons-shahin.webp',1062,1349,'Shahin, an illuminated falcon sculpture with raised wings suspended in a stone atrium.'],
+['falcons-nova.webp',1065,1352,'Nova, a falcon light sculpture with openwork feathers and points of light across its raised wing, in an arched stone interior.'],
+['falcons-wing.webp',1062,1601,'An abstract falcon wing with curved, patterned feather forms in a stone gallery with pointed arches.'],
+['falcons-three.webp',1051,1594,'Three illuminated falcon sculptures suspended at different heights in a tall glazed lobby.'],
+['falcons-silver.webp',1583,1594,'A silver-toned falcon with a sweeping raised wing and long feather forms in a circular stone hall.'],
+['falcons-shadow.webp',1585,1587,'A falcon with broad upward wings casting a patterned shadow across the floor of a circular stone hall.']]}
 ];
 
 const views=[...document.querySelectorAll('.view')],VP=$('#v-project'),bar=$('#bar'),mb=$('#menuBtn'),
  NAMES={work:'Selected Work',profile:'Profile',recognition:'Recognition',contact:'Contact'},
  rm=matchMedia('(prefers-reduced-motion: reduce)'),pos={};
-let view='home',proj=null,key='',byLink=false,started=false,queued=false,sig='';
+let view='home',proj=null,key='',byLink=false,started=false,queued=false,sig='',passing=false;
+const flows=[];
 
 /* the dimmer: stone to slate at dusk, slate to white under the lamp, white back to stone */
 const dusk=$('#dusk'),lamp=$('#lamp'),ending=$('#more'),D=[205,208,204],N=[14,18,20],W=[244,245,242],
@@ -761,6 +956,8 @@ mb.addEventListener('click',()=>menu(!root.classList.contains('menu-open')));
 bar.addEventListener('focusout',e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('menu-open')){menu(false);mb.focus()}});
 
+$('#skip').addEventListener('click',()=>{const h=[...document.querySelectorAll('main h1,main h2')].find(e=>e.getClientRects().length);if(h){h.tabIndex=-1;h.focus()}});
+
 /* photographs come up when they enter the view, once loaded */
 const io='IntersectionObserver' in window&&!rm.matches?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=e.target;io.unobserve(i);
  const on=()=>i.classList.add('lit');i.complete&&i.naturalWidth?on():(i.addEventListener('load',on),i.addEventListener('error',on))}),{rootMargin:'0px 0px -6% 0px'}):null,
@@ -769,22 +966,67 @@ light();
 
 /* index and project views */
 const ss=(f,w)=>f.endsWith('.webp')?` srcset="${[800,1400].filter(v=>w>=v*1.2).map(v=>`assets/${f.slice(0,-5)}-${v}.webp ${v}w`).concat(`assets/${f} ${w}w`).join(', ')}"`:'';
-$('#idx').innerHTML=P.map(p=>`<li><a href="#/work/${p.s}"><img src="assets/${p.im[p.th||0][0]}"${ss(p.im[p.th||0][0],p.im[p.th||0][1])} sizes="(max-width:800px) 96px, 17vw" alt="" loading="lazy" decoding="async"><span class="title">${p.t}</span><span class="ix-w">${p.w}</span><span class="label">${p.k}</span></a></li>`).join('');
-const fig=(m,j)=>`<figure class="shot ${m[1]>m[2]?'wide':'tall'}${m[4]?' noted':''}"${m[1]>m[2]?'':` style="--r:${(m[1]/m[2]).toFixed(4)}"`}><button type="button" data-i="${j}"><img src="assets/${m[0]}"${ss(m[0],m[1])} sizes="${m[1]>m[2]?'100vw':'(max-width:599px) 100vw, 50vw'}" width="${m[1]}" height="${m[2]}" alt="${m[3]}" loading="${j?'lazy':'eager'}" decoding="async"></button>${m[4]?`<figcaption class="cap">${m[4]}</figcaption>`:''}</figure>`;
+const cover=p=>p.reel?p.reel.first:p.im[p.th||0],
+ // the picture that opens a project: the film, the cover when it stands before the text, or the first photograph
+ lead=p=>(p.th||0)<(p.n||1)?p.th||0:0,
+ TALL='(max-width:599px) 100vw, 50vw',HV='harvest-of-light';
+const IDX=P.map(p=>{const c=cover(p),h=p.reel?c:p.im[lead(p)],set=ss(h[0],h[1]).slice(9,-1);
+ return `<li${p.s===HV?' class="on"':''}><a href="#/work/${p.s}"${h[0]!==c[0]?` data-pre="assets/${h[0]}"${set?` data-pre-set="${set}"`:''} data-pre-sizes="${h[1]>h[2]?'100vw':TALL}"`:''}><img src="assets/${c[0]}"${ss(c[0],c[1])} sizes="${TALL}" width="${c[1]}" height="${c[2]}" alt=""${p===P[0]?' fetchpriority="high"':' loading="lazy"'} decoding="async"><span class="title">${p.t}</span><span class="ix-w">${p.w}</span><span class="label">${p.k}</span></a></li>`}).join('');
+const STG=P.map(p=>{const c=cover(p);return `<img src="assets/${c[0]}"${ss(c[0],c[1])} sizes="50vw" alt=""${p.s===HV?' class="on" fetchpriority="high"':' loading="lazy"'} decoding="async">`}).join('');
+$('#idx').innerHTML=IDX;$('#stage').innerHTML=STG;
+const reel=(f,hero)=>`<div class="reel" style="--fr:${f.w}/${f.h}"${hero?' data-hero':''} data-still="assets/${f.still}" data-still-alt="${f.sa}"${f.end?` data-end="${f.end}"`:''}${f.rest?` data-rest="${f.rest}"`:''}><video width="${f.w}" height="${f.h}" muted playsinline controls preload="${f.pre||'metadata'}" poster="assets/${f.poster}" aria-label="${f.label}" disablepictureinpicture disableremoteplayback src="assets/${f.src}"></video></div><figcaption class="cap fcap"><button type="button" hidden>Play</button><span>${f.time}</span></figcaption>`;
+// R08. Where a photograph is held when its frame cuts it (object-position), and the pictures on white that are never cut.
+const FOCUS={'pavilion-crown-8.webp':'50% 30%','akuna-lit-award-1.webp':'50% 56%','scacco-matto-detail-4.webp':'50% 0%',
+ 'mandarin-oriental-riverside-bangkok-detail-1.webp':'50% 8%','mandarin-oriental-riverside-bangkok-detail-2.webp':'50% 40%','wai-1.webp':'50% 35%','wai-5.webp':'50% 40%',
+ 'harvest-3.webp':'50% 55%','falcons-three.webp':'50% 12%','falcons-shahin.webp':'50% 80%','falcons-nova.webp':'50% 80%','kasir.mp4':'50% 85%'},
+ CLEAR=['scacco-matto-detail-3.webp','scacco-matto-detail-7.webp','scacco-matto-detail-6.webp','scacco-matto-detail-5.webp','project3.webp','scacco-matto-gold.webp','kasir-sketch.webp'],
+ // photographs whose subject touches the top and the bottom: their frame takes the whole window under the bar
+ TIGHT=['scacco-matto-detail-4.webp'];
 function render(p){
- const i=P.indexOf(p),a=P[(i+5)%6],b=P[(i+1)%6],n=p.n||1;
- // Assign Claude's left/right flags during generation, also in the DOM-free static build.
- let k=0;
- const sh=p.im.map((m,j)=>{
-  if(j===n||m[1]>m[2])k=0;
-  const markup=fig(m,j);
-  return m[1]>m[2]?markup:markup.replace('class="shot tall','class="shot tall '+(k++%2?'r':'l'));
- });
- VP.innerHTML=`<div class="grid pg"><p class="pv-back"><a class="lnk label" href="#/work">← Selected work</a></p><div class="pg-head"><h1 class="h1" tabindex="-1">${p.t}</h1><p class="label">${p.w}</p></div><p class="lead pg-lead">${p.lead}</p></div>
-<div class="grid shots">${sh.slice(0,n).join('')}</div>
-<div class="grid pv-text"><div class="pv-prose">${p.tx.map(x=>`<p>${x}</p>`).join('')}</div><dl class="rows pv-facts">${p.f.map(x=>`<div><dt class="label">${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>
-${sh.length>n?`<div class="grid shots">${sh.slice(n).join('')}</div>`:''}
+ const N=P.length,i=P.indexOf(p),a=P[(i+N-1)%N],b=P[(i+1)%N],n=p.n||1,h=p.reel?-1:lead(p);
+ // R08. One frame. A wide picture fills the row; portraits stand in pairs, .l and .r, two equal halves of the same row.
+ // The frame cuts what does not fit (FOCUS says where the picture is held); pictures on white stand whole (CLEAR).
+ let k=p.reel?1:0;
+ const it=p.im.map((m,j)=>{const hf=m[5]==='half',w=m[1]>m[2]&&!hf;if(j===n||w||hf)k=0;return {m,j,w,hf,side:w||hf?'':k++%2?'r':'l',r:m[1]/m[2]}}),
+  film=p.reel&&{r:p.reel.w/p.reel.h,side:'l'};
+ // two square pictures keep a square frame
+ it.forEach((B,j)=>{if(B.side!=='r')return;const A=j?it[j-1]:film;if(A&&A.side==='l'&&A.r>.9&&B.r>.9)A.sq=B.sq=1});
+ const pos=(f,x)=>{const a=[];if(FOCUS[f])a.push('--o:'+FOCUS[f]);if(x&&x.hf)a.push('--fa:'+x.m[1]+'/'+x.m[2]);return a.length?` style="${a.join(';')}"`:''},
+  sh=it.map(x=>{const m=x.m,src=m[6]||m[0];return `<figure class="shot ${x.hf?'half':x.w?'wide':'tall '+x.side}${x.sq?' sq':''}${CLEAR.includes(m[0])?' clear':''}${TIGHT.includes(m[0])?' tight':''}${m[4]?' noted':''}${m[5]&&!x.hf?' '+m[5]:''}"${pos(m[0],x)}><button type="button" data-i="${x.j}"><img src="assets/${src}"${ss(src,m[1])} sizes="${x.w?'100vw':TALL}" width="${m[1]}" height="${m[2]}" alt="${m[3]}"${x.j===h?' data-hero':''} loading="${x.j?'lazy':'eager'}" decoding="async"></button>${m[4]?`<figcaption class="cap">${m[4]}</figcaption>`:''}</figure>`}),
+  row=p.ar?` style="--ar:${(+p.ar).toFixed(4)}"`:'',
+  f=p.film;
+ VP.innerHTML=`<div class="grid pg"><p class="pv-back"><a class="lnk label" href="#/work">← Selected work</a></p><div class="pg-head"><h1 class="h1" tabindex="-1">${p.hd||p.t}</h1><p class="label">${p.w}</p></div><p class="lead pg-lead">${p.lead}</p></div>
+<div class="grid shots"${row}>${film?`<figure class="shot tall l"${pos(p.reel.src)}>${reel(p.reel,1)}</figure>`:''}${sh.slice(0,n).join('')}</div>
+${f?`<section class="grid making" id="${f.id}" aria-labelledby="${f.id}-h"><div class="making-copy"><h2 class="title" id="${f.id}-h">${f.title}</h2><p class="lead">${f.lead}</p><p class="body">${f.body}</p></div><figure class="film">${reel(f)}</figure></section>
+`:''}<div class="grid pv-text"><div class="pv-prose">${p.tx.map(x=>`<p>${x}</p>`).join('')}</div><dl class="rows pv-facts">${p.f.map(x=>`<div><dt class="label">${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>
+${sh.length>n?`<div class="grid shots"${row}>${sh.slice(n).join('')}</div>`:''}
 <nav class="grid pv-nav" aria-label="More projects"><a href="#/work/${a.s}"><span class="label">Previous</span><span class="title">${a.t}</span></a><a href="#/work/${b.s}"><span class="label">Next</span><span class="title">${b.t}</span></a></nav>`;
+}
+
+/* selected work: with a mouse, one photograph beside the index; it follows the pointer and the keyboard focus */
+const stg=$('#stage'),rows=stg?[...document.querySelectorAll('#idx a')]:[],shots=stg?[...stg.children]:[],
+ wide=matchMedia('(min-width:801px) and (hover:hover) and (pointer:fine)');
+let on=rows.findIndex(a=>a.parentElement.classList.contains('on')),aim=0,aimed=-1,px=-1,py=-1;
+function pick(i){
+ if(!rows[i])return;on=i;
+ rows.forEach((a,j)=>a.parentElement.classList.toggle('on',j===i));shots.forEach((c,j)=>c.classList.toggle('on',j===i));
+ // when a project opens on another photograph than its cover, fetch that one while the pointer rests on the row
+ const a=rows[i],d=a.dataset;if(d.pre&&!a.pre){a.pre=new Image();a.pre.sizes=d.preSizes;if(d.preSet)a.pre.srcset=d.preSet;a.pre.src=d.pre}
+}
+if(stg){
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+ rows.forEach((a,i)=>{
+  // the photograph follows a pointer that really moves: after a return it stays on the project just left
+  a.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!wide.matches||on===i||aimed===i||(e.clientX===px&&e.clientY===py))return;clearTimeout(aim);aimed=i;aim=setTimeout(()=>{aimed=-1;pick(i)},110)});
+  a.addEventListener('pointerleave',()=>{clearTimeout(aim);aimed=-1});
+  a.addEventListener('focus',()=>{if(wide.matches)pick(i)});
+  a.addEventListener('click',()=>{clearTimeout(aim);pick(i)});
+ });
+ stg.addEventListener('click',()=>rows[on]&&rows[on].click());
+ // back from a project: its photograph is the one in the frame; on a touch screen its entry is in view
+ let ref='';try{const u=new URL(document.referrer);if(u.origin===location.origin&&u.pathname!==location.pathname)ref=u.pathname}catch(e){}
+ const b=rows.findIndex(a=>a.pathname===ref),nav=performance.getEntriesByType('navigation')[0];
+ if(b>=0){pick(b);if(!wide.matches&&!(nav&&nav.type==='back_forward'))rows[b].scrollIntoView({block:'center'})}
 }
 
 /* viewer */
@@ -796,13 +1038,79 @@ function zoom(on){
  if(on){const m=set[at],s=Math.min(stage.clientWidth/m[1],stage.clientHeight/m[2]);lbi.style.width=Math.round(m[1]*s*2.5)+'px';stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,(stage.scrollHeight-stage.clientHeight)/2)}
  else lbi.style.width='';
 }
-function show(i){at=(i+set.length)%set.length;const m=set[at];zoom(false);lbi.src='assets/'+m[0];lbi.alt=m[3];$('#lbCap').textContent=m[3];$('#lbN').textContent=(at+1)+' / '+set.length}
-VP.addEventListener('click',e=>{const b=e.target.closest('.shot button');if(!b||!proj)return;opener=b;set=proj.im;lb.showModal();show(+b.dataset.i)});
-lb.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){const k=b.dataset.lb;k==='close'?lb.close():k==='zoom'?zoom(!zoomed()):show(at+(k==='next'?1:-1))}else if(e.target===lbi)zoom(!zoomed())});
+function show(i,first){
+ at=(i+set.length)%set.length;const m=set[at],full='assets/'+m[0];zoom(false);
+ lbi.alt=m[3];$('#lbCap').textContent=m[3];$('#lbN').textContent=(at+1)+' / '+set.length;
+ // opening: the picture already on the page is shown at once, the full file takes its place when it has arrived
+ if(first&&first.complete&&first.currentSrc){lbi.src=first.currentSrc;const im=new Image();im.onload=()=>{if(set[at]===m&&lb.open)lbi.src=full};im.src=full}else lbi.src=full;
+ const n=set[(at+1)%set.length];if(n!==m)new Image().src='assets/'+n[0];
+}
+const shotOf=i=>{const b=VP.querySelector('.shot button[data-i="'+i+'"]');return b&&b.querySelector('img')},ui=$('.lb-ui');
+let flying=false;
+function fly(img,open){
+ const a=img&&img.getBoundingClientRect(),ok=a&&a.width&&a.bottom>0&&a.top<innerHeight&&!rm.matches&&lbi.animate&&!zoomed()&&!flying,
+  o={duration:open?480:400,easing:'cubic-bezier(.3,0,.2,1)',fill:'both',direction:open?'normal':'reverse'};
+ // out of sight, or a picture laid on the paper ground: the viewer fades
+ if(!ok||getComputedStyle(img).mixBlendMode!=='normal'){
+  if(rm.matches||!lb.animate||flying)return open||lb.close();
+  flying=true;const f=lb.animate([{opacity:0},{opacity:1}],{...o,duration:220});
+  return f.finished.then(()=>{flying=false;if(!open)lb.close();f.cancel()},()=>{flying=false});
+ }
+ const s=stage.getBoundingClientRect(),m=set[at],k=Math.min(s.width/m[1],s.height/m[2]),
+  cs=getComputedStyle(img),op=cs.objectPosition.split(' ').map(parseFloat),
+  z=cs.objectFit==='cover'?Math.max(a.width/m[1],a.height/m[2]):a.width/m[1],
+  vw=m[1]*z,vh=m[2]*z,vx=a.left+(a.width-vw)*(isNaN(op[0])?50:op[0])/100,vy=a.top+(a.height-vh)*(isNaN(op[1])?50:op[1])/100,
+  pc=v=>Math.max(0,v).toFixed(3)+'%',
+  cut=`inset(${pc((a.top-vy)/vh*100)} ${pc((vx+vw-a.right)/vw*100)} ${pc((vy+vh-a.bottom)/vh*100)} ${pc((a.left-vx)/vw*100)})`,
+  from=`translate(${vx+vw/2-s.left-s.width/2}px,${vy+vh/2-s.top-s.height/2}px) scale(${vw/(m[1]*k)})`;
+ flying=true;img.style.visibility='hidden';stage.style.overflow='visible';
+ const A=[lbi.animate([{transform:from,clipPath:cut},{transform:'none',clipPath:'inset(0% 0% 0% 0%)'}],o),lb.animate([{backgroundColor:'rgba(14,18,20,0)'},{backgroundColor:'#0e1214'}],o),ui.animate([{opacity:0},{opacity:1}],o)],
+  end=()=>{flying=false;img.style.visibility='';stage.style.overflow='';if(!open)lb.close();A.forEach(x=>x.cancel())};
+ A[0].finished.then(end,end);
+}
+const shut=()=>{if(lb.open)fly(shotOf(at),false)};
+VP.addEventListener('click',e=>{const b=e.target.closest('.shot button[data-i]');if(!b||!proj||flying)return;const img=b.querySelector('img');opener=b;set=proj.im;lb.showModal();show(+b.dataset.i,img);fly(img,true)});
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){const k=b.dataset.lb;k==='close'?shut():k==='zoom'?zoom(!zoomed()):show(at+(k==='next'?1:-1))}else if(e.target===lbi)zoom(!zoomed())});
+lb.addEventListener('cancel',e=>{if(!rm.matches&&!flying){e.preventDefault();shut()}});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1);else if(e.key==='+'||e.key==='=')zoom(true);else if(e.key==='-')zoom(false)});
-lb.addEventListener('close',()=>{zoom(false);if(opener&&opener.isConnected)opener.focus()});
+lb.addEventListener('close',()=>{zoom(false);const i=shotOf(at),b=i?i.parentElement:opener;if(b&&b.isConnected)b.focus()});
 stage.addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
 stage.addEventListener('touchend',e=>{if(tx===null||zoomed())return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)show(at+(d<0?1:-1))});
+
+/* films: silent, once, when they come into view; they stop on their last frame and play again only on request */
+function films(scope){scope.querySelectorAll('.reel').forEach(reel=>{
+ const v=reel.querySelector('video'),btn=reel.parentElement.querySelector('.fcap button');if(!v||!btn)return;
+ const src=v.getAttribute('src'),end=+reel.dataset.end||0,still=new Image(v.width,v.height);
+ still.className='lit';still.alt=reel.dataset.stillAlt;still.src=reel.dataset.still;
+ let manual='manual' in reel.dataset,ratio=0,was=false,done=false,run=0;
+ v.controls=false;v.defaultMuted=v.muted=true;v.loop=false;btn.hidden=false;
+ const label=()=>{btn.textContent=done?'Replay':v.paused?'Play':'Pause'};
+ function finish(){if(done)return;done=true;run++;was=false;manual=true;v.pause();reel.replaceChildren(still);v.removeAttribute('src');v.load();label()}
+ function watch(id){if(id!==run||done||!end||!v.requestVideoFrameCallback)return;v.requestVideoFrameCallback((t,m)=>{if(id!==run||done)return;m.mediaTime>=end-.001?finish():watch(id)})}
+ function start(){if(done||!v.paused)return;v.muted=true;v.play().catch(label)}
+ function flow(){
+  if(done||!reel.isConnected)return;
+  if(document.hidden||ratio<.2){if(!v.paused){was=true;v.pause()}return}
+  if(passing||manual||!v.paused)return;
+  if(ratio>=.55&&(was||!rm.matches)){was=false;start()}
+ }
+ v.addEventListener('volumechange',()=>{if(!v.muted)v.muted=true});
+ v.addEventListener('ended',finish);
+ v.addEventListener('timeupdate',()=>{if(end&&!done&&v.currentTime>=end+.02)finish()});
+ v.addEventListener('pause',label);v.addEventListener('play',()=>{if(done)v.pause();label()});
+ v.onclick=btn.onclick=e=>{
+  if(done){if(e.currentTarget!==btn)return;done=false;manual=false;v.src=src;reel.replaceChildren(v);watch(++run);start();return}
+  if(v.paused){manual=false;start()}else{manual=true;v.pause()}
+ };
+ new IntersectionObserver(es=>{ratio=es[es.length-1].intersectionRatio;flow()},{threshold:[0,.2,.55,1]}).observe(reel);
+ document.addEventListener('visibilitychange',flow);flows.push(flow);
+ watch(++run);label();
+ if(rm.matches&&reel.dataset.rest==='still')finish();
+})}
+if(VP&&VP.firstChild)films(VP);
+// Recognition: the film of the Red Dot ceremony starts on request, from its frame, the award mark or the award line
+{const rf=$('#red-dot');if(rf){films(rf);document.addEventListener('click',e=>{const a=e.target.closest('a[href="#red-dot"]');if(!a)return;e.preventDefault();
+ rf.scrollIntoView({block:'center',behavior:rm.matches?'auto':'smooth'});const b=rf.querySelector('.fcap button');if(b&&b.textContent!=='Pause')b.click();b&&b.focus({preventScroll:true})})}}
 
 /* contact form */
 const cf=document.getElementById('cf');
@@ -817,6 +1125,49 @@ try{const r=await fetch(cf.action,{method:'POST',headers:{'Content-Type':'applic
 if(r.status!==204)throw new Error(r.status);cf.reset();st.textContent='Thank you. Your message has been sent.'}
 catch(err){st.textContent='The message could not be sent. Please try again or contact me on LinkedIn or Instagram.'}
 btn.disabled=false})}
+/* passages: between the index, the home page and a project the photograph itself travels.
+   Cross-document view transitions; a browser without them changes page as before. */
+const PK='fc-passage',isProject=u=>/^\/work\/[^/]+\/$/.test(u),
+ get=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},
+ put=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ seen=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.bottom>60&&r.top<innerHeight},
+ pic=el=>el.tagName==='IMG'?el:el.querySelector('img'),
+ plain=el=>{const im=pic(el);return !im||getComputedStyle(im).mixBlendMode==='normal'};
+let last=null,held=null;
+document.addEventListener('click',e=>{last=e.target.closest?e.target.closest('a'):null},true);
+function settle(){if(held)held.style.viewTransitionName='';held=null;root.classList.remove('passing');passing=false;flows.forEach(f=>f())}
+function carry(el,vt){
+ settle();held=el;el.style.viewTransitionName='passage';root.classList.add('passing');passing=true;
+ vt.finished.then(settle,settle);
+}
+addEventListener('pageshow',settle);
+addEventListener('pageswap',e=>{
+ if(!e.viewTransition||rm.matches||!e.activation||!e.activation.entry)return;
+ const to=new URL(e.activation.entry.url).pathname;let el=null;
+ if(view==='project'){if(to==='/work/'||to==='/')el=$('[data-hero]')}
+ else if(isProject(to)){
+  if(view==='work'&&wide.matches)el=shots[rows.findIndex(a=>a.pathname===to)];
+  else{
+   const a=[last,...document.querySelectorAll('a[href="'+to+'"]')].find(a=>a&&a.isConnected&&a.pathname===to&&a.querySelector('img')&&seen(a));
+   if(a){el=a.classList.contains('plate')?a:a.querySelector('img');
+    if(view==='home'){const m=get(PK+'-home')||{};m[to]=[...document.images].indexOf(a.querySelector('img'));put(PK+'-home',m)}}
+  }
+ }
+ if(el&&seen(el)&&plain(el)){carry(el,e.viewTransition);put(PK,{from:location.pathname,to})}
+});
+addEventListener('pagereveal',e=>{
+ settle();
+ const f=get(PK);try{sessionStorage.removeItem(PK)}catch(x){}
+ if(!e.viewTransition||rm.matches||!f||f.to!==location.pathname)return;
+ let el=null;
+ if(view==='project')el=$('[data-hero]');
+ else if(view==='work'){const i=rows.findIndex(a=>a.pathname===f.from);if(i>=0){pick(i);el=wide.matches?shots[i]:rows[i].querySelector('img')}}
+ else if(view==='home'){const im=document.images[(get(PK+'-home')||{})[f.from]];if(im)el=im.closest('.plate')||im}
+ if(!el||!plain(el))return;
+ const im=pic(el);if(im&&!im.closest('#stage')){im.style.transition='none';im.classList.add('lit')}
+ if(seen(el))carry(el,e.viewTransition);
+});
+
 /* views */
 function route(){
  const h=location.hash.replace(/^#\/?/,'').split('/');
@@ -826,7 +1177,7 @@ function route(){
  if(key)pos[key]=scrollY;
  menu(false);if(lb.open)lb.close();
  view=v;proj=p;key=p?p.s:v;
- if(p)render(p);
+ if(p){render(p);films(VP)}
  views.forEach(el=>{el.hidden=el.id!=='v-'+v});
  root.dataset.view=v;
  if(v!=='home'){st.removeProperty('--bg');root.dataset.tone=p?p.tone:v==='recognition'?'night':'day'}
@@ -847,5 +1198,6 @@ addEventListener('hashchange',route);
 route();
 })();
 </script>
+<i id="ready" hidden></i>
 </body>
 </html>
