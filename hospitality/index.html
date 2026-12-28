@@ -30,13 +30,13 @@ h1:focus{outline:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* type */
-.label{font-size:13px;line-height:1.5;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.label{font-size:var(--fl);line-height:1.5;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .title{font-size:clamp(26px,2.3vw,36px);font-weight:300;line-height:1.12;letter-spacing:-.005em}
 .title a{text-decoration:none}
 .h1{font-size:clamp(32px,3.6vw,54px);font-weight:300;line-height:1.08;letter-spacing:-.01em}
 .lead{font-size:clamp(19px,1.6vw,25px);line-height:1.34;font-weight:300}
 .body{max-width:30em}
-.cap{font-size:clamp(13.5px,1vw,15px);line-height:1.45;opacity:.82}
+.cap{font-size:var(--fc);line-height:1.45;opacity:.82}
 .lnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .lnk:hover,.title a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
 .txt .label{margin-top:13px}
@@ -46,7 +46,7 @@ figcaption{margin-top:var(--s-s)}
 
 /* navigation */
 .bar{position:fixed;inset:0 0 auto;z-index:20;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--edge);background:var(--bg);color:var(--ink);transition:color .3s linear}
-.bar a,.bar button{font:inherit;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none;background:none;border:0;padding:12px 0;cursor:pointer}
+.bar a,.bar button{font:inherit;font-size:var(--fl);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:inherit;text-decoration:none;background:none;border:0;padding:12px 0;cursor:pointer}
 .bar nav{display:flex;gap:clamp(22px,2.8vw,44px)}
 .bar a:hover,.bar [aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
 .home{transition:opacity .3s}
@@ -67,22 +67,61 @@ figcaption{margin-top:var(--s-s)}
 .tx-l{grid-column:2/span 4}
 .c-r{margin-top:var(--s-s)}
 
-/* opening */
-.open{padding-top:10px}
-.id{grid-column:1/span 5;display:flex;flex-direction:column;justify-content:space-between}
-.mark{width:clamp(250px,29vw,440px);line-height:0}
+/* opening. R09, sixth drawing (Francesco's own sketch, 28 Dec 2026). From 1360 px of window three blocks stand in a row
+   with equal gaps and hang from one line: the wordmark (size approved in A10, two lines), the opening lines with two
+   small lines under them, the menu. The air above that line equals the air between the foot of the name and the
+   photograph (--ta). Cap line of the opening lines and of the menu on the top of FRANCESCO; last baseline of the small
+   lines on the foot of CAPPUCCIO. On Home the bar starts lower, so the menu is on that line, and goes back to the top
+   of the window as soon as the page moves. The centre line begins under the photograph: the text crosses the centre.
+   Between 801 and 1359 px the three do not fit in a row: one column at the left margin, as on the tablet.
+   The three fields are a sentence, not labels. Overused Grotesk: cap .656 em, ascent .90, descent .25. */
+.open{padding-top:10px;--mw:min(66vw,320px)}
+.mark{grid-column:1/-1;width:var(--mw);line-height:0}
 .mark svg{display:block;width:100%;height:auto;overflow:visible}
-.mark path,.mark circle{fill:none;stroke:currentColor;stroke-width:1.2px;vector-effect:non-scaling-stroke;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10}
-.role .hospitality{margin-top:var(--s-s);font-size:clamp(16px,1.2vw,19px);line-height:1.4;max-width:39ch;text-wrap:balance}
-@media(min-width:801px) and (max-height:520px){
- .open .id{justify-content:flex-start}
- .open .role{margin-top:clamp(24px,calc(100svh - 330px),145px)}
-}
-.fields{margin-top:var(--lp)}
-.fields li+li{margin-top:.35em}
-.hero{grid-column:7/-1;margin-left:calc(var(--g)/-2)}
-.hero .plate{aspect-ratio:auto;height:clamp(460px,calc(100svh - var(--bar) - var(--m)),1040px);--pos:50% 16%}
+.mark .w2{margin-top:4.9%}
+/* the name is drawn with the pen of the opening lines beside it: their stems are .073 em (measured, 1.82 px at 25 px);
+   a line on large letters reads a shade lighter than the same line in text, so .076 em (1.9 px at 25, 1.44 at 19) */
+.mark path,.mark circle{fill:none;stroke:currentColor;stroke-width:calc(var(--ld)*.076);vector-effect:non-scaling-stroke;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10}
+.role{grid-column:1/-1;margin-top:var(--lp)}
+.role .lead{text-wrap:balance}
+.role .hospitality,.fields{font-size:var(--fc);line-height:1.45;font-weight:350;letter-spacing:.004em;text-transform:none;opacity:.82}
+.role .hospitality{margin:.85em 0 0}
+.fields{margin:0}
+.fields li{display:inline-block;text-transform:lowercase}
+.fields li:first-child::first-letter{text-transform:uppercase}
+.fields li:not(:last-child){margin-right:.28em}
+.fields li:not(:last-child)::after{content:","}
+.fields li:last-child::after{content:"."}
+.hero{margin:var(--s-m) 0 0}
+.hero .plate{aspect-ratio:auto;height:min(72svh,125vw);--pos:50% 50%}
 .hero .plate,.f-day .plate{--grade:saturate(.76) contrast(1.03)}
+.hero .plate{background:linear-gradient(rgba(127,130,128,.16),rgba(127,130,128,.16)),var(--bg)}
+@media(min-width:801px){
+ .open{padding-top:12px;--mw:min(calc(var(--ld)*17.6),42svh)}
+ .mark{grid-column:1/span 6}
+ .role{grid-column:1/span 6;margin-top:calc(clamp(28px,1.85vw,40px) - var(--ld)*.339 - var(--mw)*.0052)}
+ .role .lead{margin:0}
+ .role .hospitality{margin:.75em 0 0}
+ .hero{margin-top:calc(clamp(26px,1.7vw,36px) - var(--fc)*.40)}
+ .hero .plate{height:min(calc(100svh - var(--bar)),66.67vw);--pos:50% 55%}
+}
+@media(min-width:801px) and (max-width:1359px) and (max-height:800px){
+ .open{padding-top:4px}
+ .role{margin-top:calc(22px - var(--ld)*.339 - var(--mw)*.0052)}
+ .hero{margin-top:calc(24px - var(--fc)*.40)}
+}
+@media(min-width:1360px){
+ :root{--ta:clamp(44px,6.75svh,72px)}
+ html[data-view="home"] .bar{position:sticky;margin-top:calc(var(--ta) - var(--bar)/2 + var(--fl)*.328);margin-bottom:calc(var(--bar)*-1)}
+ #v-home::before{top:calc(var(--bar) + var(--ta)*2 + 160px)}
+ .open,.hero{--mw:min(440px,25vw)}
+ .open{display:flex;align-items:stretch;column-gap:0;padding-top:0;--ld:clamp(19px,1.32vw,25px);--ng:clamp(22px,2.8vw,44px);margin-top:calc(var(--bar)/2 - var(--fl)*.328 - var(--bar) - var(--mw)*.0052)}
+ .mark{flex:none;position:relative;z-index:21}
+ .role{flex:none;position:relative;z-index:21;display:flex;flex-direction:column;margin:calc(var(--mw)*.0052 - var(--ld)*.339) 0 calc(var(--mw)*.0052 - var(--fc)*.40) calc((100% - var(--mw) - var(--ld)*18.24 - var(--fl)*25.07 - var(--ng)*3)/2)}
+ .role .lead{font-size:var(--ld);white-space:nowrap}
+ .role .hospitality{margin:auto 0 0}
+ .hero{margin-top:calc(var(--ta) - var(--mw)*.0052)}
+}
 
 /* pavilion, dusk, awards, akuna */
 .work{padding-top:var(--s-l)}
@@ -93,7 +132,7 @@ figcaption{margin-top:var(--s-s)}
 @media(min-width:801px){
  #pavilion{--heading:clamp(26px,2.3vw,36px)}
  #pavilion .title{font-size:var(--heading)}
- .f-day{grid-column:2/span 5;margin-right:var(--pad);margin-top:calc(var(--heading)*1.12 + 13px + 19.5px + var(--lp) + .34em)}
+ .f-day{grid-column:2/span 5;margin-right:var(--pad);margin-top:calc(var(--heading)*1.12 + 13px + var(--fl)*1.5 + var(--lp) + .34em)}
  .f-day .plate{--ar:4/5;width:100%;max-height:max(min(33vw,540px),calc(100svh - var(--bar) - 6.5em));--pos:50% 53%}
  .f-day .cap{text-wrap:pretty}
 }
@@ -197,6 +236,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .pg{padding-top:var(--s-m)}
 .pg-head{grid-column:1/span 6}
 .pg-head .label{margin-top:13px}
+.pg-head .label.by{text-wrap:balance}
 .pg-lead{grid-column:7/-1;padding-left:var(--pad);align-self:end;max-width:27em}
 .rows>*{display:grid;grid-template-columns:8.5em minmax(0,1fr);column-gap:var(--g);padding-block:14px;border-top:1px solid var(--rule)}
 .rows>*>*{min-width:0;overflow-wrap:break-word}
@@ -228,7 +268,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .pv-text,.pf,.rc{margin-top:var(--s-l)}
 .pv-prose,.pf-scope,.rc-note{grid-column:2/span 4}
 .pv-prose p+p,.pf-prose p+p{margin-top:1.1em}
-.pv-facts,.pf-prose,.pf-cv,.aw,.ct{grid-column:7/-1;padding-left:var(--pad)}
+.pv-facts,.pf-prose,.pf-bio,.aw,.ct{grid-column:7/-1;padding-left:var(--pad)}
 .pv-nav{margin-top:var(--s-l)}
 .pv-nav a{grid-column:span 6;text-decoration:none}
 .pv-nav a+a{padding-left:var(--pad)}
@@ -239,6 +279,31 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .pf-photo .plate{--ar:2/3;--grade:saturate(.74) contrast(1.03)}
 .pf-scope ul,.rc-note .body{margin-top:var(--lp)}
 .pf-scope li{padding-block:10px;border-top:1px solid var(--rule)}
+.pf-bio .body{margin-top:calc(var(--lp) + 11px);text-wrap:pretty}
+.pf-bio .nb{white-space:nowrap}
+/* Profile: one still row of five marks, in the ink of the page, between the introduction and Scope.
+   The label stands on the line of Scope, the marks on the line of the text. Each mark is --w units wide; the unit --u
+   is a share of the row, so the marks keep their relation. From 1280 px: five in the half page. 801 to 1279: three
+   and two there. 600 to 800: five across the page. Below: three and two, centred. */
+.pf-marks{align-items:center;--u:12.07%}
+.pf-marks .label{grid-column:2/span 4}
+.marks{grid-column:7/-1;margin-left:var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.marks li{flex:none;width:calc(var(--w)*var(--u))}
+.marks img{width:100%;height:auto}
+@media(min-width:801px) and (max-width:1279px){
+ .pf-marks{align-items:start;--u:clamp(64px,7.3vw,76px)}
+ .pf-marks .label{margin-top:calc(0.359*var(--u) - .75em)} /* level with the middle of the first row */
+ .marks{justify-content:center;gap:var(--lp) calc(0.55*var(--u));width:calc(4.96*var(--u) + 1px)}
+}
+@media(min-width:801px) and (max-width:1100px){.pf-marks .label{grid-column:1/span 5}}
+@media(max-width:800px){
+ .pf-marks .label,.marks{grid-column:1/-1}
+ .marks{margin:var(--lp) 0 0}
+}
+@media(max-width:599px){
+ .pf-marks{--u:22.44%}
+ .marks{justify-content:center;gap:var(--lp) 6.5%;width:100%;max-width:372px;margin-inline:auto}
+}
 .rc-note{grid-row:1/span 2;align-self:start}
 .rc .seals{grid-row:1}
 .rc .aw{grid-row:2;margin-top:var(--s-m)}
@@ -261,7 +326,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .send-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px var(--g);padding-top:var(--g);border-top:1px solid var(--rule)}
 .consent{max-width:26em}
-.form .send{display:inline-block;width:auto;font:inherit;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:1px solid currentColor;padding:15px 34px;cursor:pointer;transition:background .2s,color .2s}
+.form .send{display:inline-block;width:auto;font:inherit;font-size:var(--fl);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:1px solid currentColor;padding:15px 34px;cursor:pointer;transition:background .2s,color .2s}
 .form .send:hover,.form .send:focus-visible{background:var(--ink-day);color:var(--day)}
 .form .send:disabled{opacity:.5;cursor:default}
 .status{margin-top:var(--s-s);min-height:1.55em}
@@ -271,7 +336,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
  .two{grid-template-columns:1fr}
  .form .send{width:100%}
 }
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px var(--g);padding:var(--g) var(--edge) var(--s-m);border-top:1px solid var(--rule);font-size:15px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px var(--g);padding:var(--g) var(--edge) var(--s-m);border-top:1px solid var(--rule);font-size:max(15px,var(--fc))}
 .foot-r{display:flex;gap:var(--g)}
 
 /* R05 motion: photographs come up like a dimmer; pages change in a short dissolve */
@@ -289,8 +354,8 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .zoomed .lb-stage{display:flex}
 .zoomed .lb-stage img{position:static;flex:none;height:auto;max-width:none;margin:auto;cursor:zoom-out}
 .lb-ui{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;padding:6px var(--m)}
-.lb-ui p{flex:1 1 14em;font-size:14px;line-height:1.4}
-.lb-ui button{font:inherit;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:0;padding:14px 4px;cursor:pointer}
+.lb-ui p{flex:1 1 14em;font-size:var(--fc);line-height:1.4}
+.lb-ui button{font:inherit;font-size:var(--fl);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:inherit;background:none;border:0;padding:14px 4px;cursor:pointer}
 
 @media(min-width:801px) and (max-width:1100px){
  .tx-r,.c-r{grid-column:7/-1}
@@ -307,18 +372,10 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
  .bar nav{display:none;position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:6px;padding:var(--m)}
  .menu-open .bar nav{display:flex}
  .bar nav a{display:block;font-size:30px;font-weight:300;letter-spacing:0;text-transform:none;padding:8px 0}
- .id{display:contents}
- .mark{grid-column:1/-1;order:1;width:min(66vw,320px)}
- .hero{grid-column:1/-1;order:2;margin:var(--s-m) 0 0}
- .hero .plate{height:clamp(360px,60svh,720px);--pos:50% 12%}
- .role{display:contents}
- .role .hospitality{grid-column:1/-1;order:1}
- .role .lead{grid-column:1/-1;order:3;margin-top:var(--s-m)}
- .role .fields{grid-column:1/-1;order:4}
- .tx-r,.tx-l,.c-r,.note,.seals,.me,.pg-head,.pg-lead,.pv-prose,.pv-facts,.pf-prose,.pf-cv,.pf-scope,.rc-note,.aw,.ct,.more-all{grid-column:1/-1}
+ .tx-r,.tx-l,.c-r,.note,.seals,.me,.pg-head,.pg-lead,.pv-prose,.pv-facts,.pf-prose,.pf-bio,.pf-scope,.rc-note,.aw,.ct,.more-all{grid-column:1/-1}
  .work .txt,.c-room,.c-rods,.rc-note,.rc .seals,.rc .aw{grid-row:auto}
  .pg-lead{margin-top:var(--lp)}
- .seals,.me,.pv-facts,.pf-prose,.pf-cv,.aw,.rc-note{margin-top:var(--s-m)}
+ .seals,.me,.pv-facts,.pf-prose,.pf-bio,.aw,.rc-note{margin-top:var(--s-m)}
  .seals{margin-left:0;max-width:495px}
  .f-day{grid-column:2/-1;grid-row:auto;margin-top:var(--s-m)}
  .f-dusk{grid-column:1/-1;margin-inline:calc(var(--m)*-1)}
@@ -331,7 +388,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
  .f-rods{grid-row:auto;order:6;margin-top:var(--s-l)}
  .f-rods .plate{--ar:4/3;--pos:62% 0%}
  .c-rods{order:7}
- .lamp-scroll{margin-top:18svh;height:150svh}
+ .lamp-scroll{margin-top:6svh;height:150svh}
  .lamp-pause{grid-template-rows:auto auto;align-content:center;row-gap:1svh;--lamp-h:min(54svh,120vw)}
  .single{grid-column:1/-1;justify-self:center}
  .lamp-copy{grid-column:1/-1;grid-row:2;justify-self:center;padding-right:0;width:max(calc(var(--lamp-h)*.62),min(64vw,250px))}
@@ -407,7 +464,7 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
  #idx img{display:none}
  #idx .title{grid-column:1;margin:0}
  #idx .label{grid-column:2;grid-row:1;margin:0;text-align:right}
- #idx .ix-w{grid-column:1/-1;margin:0;font-size:clamp(14px,1.05vw,16px);line-height:1.38}
+ #idx .ix-w{grid-column:1/-1;margin:0;font-size:clamp(14px,1.05vw,17px);line-height:1.38}
  #idx a:hover .title{text-decoration:none}
  .stagebox{display:grid;grid-column:7/-1;grid-row:1/span 3;align-self:stretch;margin:var(--cap) 0 0 calc(var(--g)/-2);container-type:inline-size;--pref:clamp(380px,min(125cqw,calc(var(--full) - 24px)),1040px)}
  .stagebox>span{grid-area:1/1;height:var(--pref)}
@@ -429,6 +486,11 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 .reel{position:relative;overflow:hidden;aspect-ratio:var(--fr)}
 .reel video,.reel img{display:block;width:100%;height:100%;object-fit:cover}
 .reel video{cursor:pointer;background:transparent}
+/* R10. A film that keeps its last frame in the page: the frame lies under the film, which is opaque from the first paint */
+.reel.kept video{position:relative;z-index:1;background:var(--bg)}
+.reel.kept video+img{position:absolute;inset:0}
+/* the name and the length of a film stay on one line, against the right edge of the film */
+.fcap span{white-space:nowrap}
 .fcap{display:flex;justify-content:space-between;align-items:center;margin:0;font-variant-numeric:tabular-nums}
 .shot.tall .fcap{padding-left:0}
 .fcap button{font:inherit;color:inherit;background:none;border:0;padding:0;min-width:64px;min-height:44px;text-align:left;cursor:pointer}
@@ -462,11 +524,11 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 /* R07. The page keeps its width when the viewer opens (no jump where the scrollbar was). */
 html{scrollbar-gutter:stable}
 /* R07. Keyboard: straight to the page. Seen only when it has the focus. */
-.skip{position:fixed;left:calc(var(--edge) - 14px);top:calc((var(--bar) - 44px)/2);z-index:30;transform:translateY(-200%);height:44px;font:inherit;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--bg);border:0;padding:0 14px;cursor:pointer}
+.skip{position:fixed;left:calc(var(--edge) - 14px);top:calc((var(--bar) - 44px)/2);z-index:30;transform:translateY(-200%);height:44px;font:inherit;font-size:var(--fl);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--bg);border:0;padding:0 14px;cursor:pointer}
 .skip:focus-visible{transform:none;outline-offset:-2px}
 .skip:focus-visible~.bar .home{visibility:hidden}
 /* R07. A film and the picture beside it: the two captions stand on one line. */
-.fcap{margin-top:calc(var(--s-s) - 13px)}
+.fcap{margin-top:calc(var(--s-s) - 13px + (var(--fc)*1.45 - 21.75px)/2)}
 
 /* R07. Passages: between the index, the home page and a project the photograph itself travels. */
 ::view-transition-group(passage){animation-duration:.85s;animation-timing-function:cubic-bezier(.42,0,.22,1)}
@@ -486,7 +548,7 @@ html{scrollbar-gutter:stable}
    (title 5vw, from 44 on a phone up to 88; list and chapter titles 36; opening lines 25; text 18.5; notes 15; labels 13).
    The opening lines hang from the cap line of the title (Overused Grotesk, measured: cap .656 em, ascent .90, descent .25;
    so the cap line is .169 em below the top of a line set solid, .339 em below the top of a line at 1.34). */
-:root{--h1:clamp(44px,5vw,88px);--ld:clamp(19px,1.6vw,25px)}
+:root{--h1:clamp(44px,5vw,88px);--ld:clamp(19px,1.6vw,25px);--fl:clamp(13px,calc(9.45px + .278vw),15px);--fc:clamp(14.5px,calc(11.45px + .278vw),16.5px)}
 .h1{font-size:var(--h1);line-height:1;letter-spacing:-.022em;text-wrap:balance}
 /* (.pg is the head of a page; the closing list of Home has a head of its own, which keeps its measures) */
 .pg>.pg-head .label{margin-top:clamp(13px,1.3vw,22px)}
@@ -494,7 +556,7 @@ html{scrollbar-gutter:stable}
  .pg>.pg-lead{align-self:start;margin-top:calc(var(--h1)*.169 - var(--ld)*.339)}
 }
 /* Profile and Recognition: the larger title takes its room from the space under it, so the page begins on the line it had. */
-.pf,.rc{margin-top:calc(var(--s-l) - (var(--h1) - clamp(32px,3.6vw,54px)*1.08) - (clamp(13px,1.3vw,22px) - 13px))}
+.pf,.rc{margin-top:calc(var(--s-l) - (var(--h1) - clamp(32px,3.6vw,54px)*1.08) - (clamp(13px,1.3vw,22px) - 13px) - (var(--fl) - 13px)*1.5)}
 /* A chapter inside a page (Harvest, Behind the form) is a second level, like the names of the projects. */
 .making-copy .title{font-size:clamp(26px,2.3vw,36px);line-height:1.12;letter-spacing:-.005em}
 /* Selected work: the names are the page; the sentence above them is a note. */
@@ -580,42 +642,38 @@ html{scrollbar-gutter:stable}
 <main>
 <div class="view" id="v-home">
   <div class="open grid">
-    <div class="id">
-      <h1 class="mark">
-        <span class="vh">Francesco Cappuccio</span>
-        <svg viewBox="-3 -4 779 254" aria-hidden="true" focusable="false">
-          <g>
-            <path transform="translate(0 0)" d="M0 100V0H44M0 49H37"/>
-            <path transform="translate(67 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0M24 50L50 100"/>
-            <path transform="translate(127 0)" d="M0 100L42 0L84 100M14.3 66H69.7"/>
-            <path transform="translate(230 0)" d="M0 100V0L72 100V0"/>
-            <path transform="translate(331 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
-            <path transform="translate(441 0)" d="M44 0H0V100H44M0 49H38"/>
-            <path transform="translate(501 0)" d="M45.75 10A23.5 23.5 0 1 0 26.5 47A26.5 26.5 0 1 1 4.8 88.7"/>
-            <path transform="translate(572 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
-            <circle transform="translate(673 0)" cx="50" cy="50" r="51.5"/>
-          </g>
-          <g transform="translate(0 146)">
-            <path transform="translate(0 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
-            <path transform="translate(96 0)" d="M0 100L42 0L84 100M14.3 66H69.7"/>
-            <path transform="translate(199 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0"/>
-            <path transform="translate(270 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0"/>
-            <path transform="translate(341 0)" d="M0 0V68A32 32 0 0 0 64 68V0"/>
-            <path transform="translate(433 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
-            <path transform="translate(535 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
-            <path transform="translate(645 0)" d="M0 0V100"/>
-            <circle transform="translate(673 0)" cx="50" cy="50" r="51.5"/>
-          </g>
-        </svg>
-      </h1>
-      <div class="role">
-        <p class="lead">Italian architect.<br>Independent architectural lighting designer.</p>
-        <p class="hospitality">From the façade to the guest room.</p>
-        <ul class="fields label"><li>Hotels and restaurants</li><li>Façades</li><li>Sculptural glass</li></ul>
-      </div>
+    <h1 class="mark">
+      <span class="vh">Francesco Cappuccio</span>
+      <svg class="w1" viewBox="-0.6 -4 775.7 108" aria-hidden="true" focusable="false">
+        <path transform="translate(0 0)" d="M0 100V0H44M0 49H37"/>
+        <path transform="translate(67 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0M24 50L50 100"/>
+        <path transform="translate(127 0)" d="M0 100L42 0L84 100M14.3 66H69.7"/>
+        <path transform="translate(230 0)" d="M0 100V0L72 100V0"/>
+        <path transform="translate(331 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+        <path transform="translate(441 0)" d="M44 0H0V100H44M0 49H38"/>
+        <path transform="translate(501 0)" d="M45.75 10A23.5 23.5 0 1 0 26.5 47A26.5 26.5 0 1 1 4.8 88.7"/>
+        <path transform="translate(572 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+        <circle transform="translate(673 0)" cx="50" cy="50" r="51.5"/>
+      </svg>
+      <svg class="w2" viewBox="-2.1 -4 777.2 108" aria-hidden="true" focusable="false">
+        <path transform="translate(0 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+        <path transform="translate(96 0)" d="M0 100L42 0L84 100M14.3 66H69.7"/>
+        <path transform="translate(199 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0"/>
+        <path transform="translate(270 0)" d="M0 100V0H24A25 25 0 0 1 24 50H0"/>
+        <path transform="translate(341 0)" d="M0 0V68A32 32 0 0 0 64 68V0"/>
+        <path transform="translate(433 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+        <path transform="translate(535 0)" d="M89.4 16.9A51.5 51.5 0 1 0 89.4 83.1"/>
+        <path transform="translate(645 0)" d="M0 0V100"/>
+        <circle transform="translate(673 0)" cx="50" cy="50" r="51.5"/>
+      </svg>
+    </h1>
+    <div class="role">
+      <p class="lead">Italian architect. <br>Independent architectural lighting&nbsp;designer.</p>
+      <p class="hospitality">From the façade to the guest room.</p>
+      <ul class="fields label"><li>Hotels and restaurants</li><li>Façades</li><li>Sculptural glass</li></ul>
     </div>
-    <figure class="hero"><a class="plate" href="#/work/pavilion-crown"><img fetchpriority="high" src="assets/pavilion-crown-5.webp" srcset="assets/pavilion-crown-5-800.webp 800w, assets/pavilion-crown-5.webp 1533w" sizes="(max-width:800px) 100vw, 50vw" alt="Pavilion Crown, Kuala Lumpur, seen frontally by day: a lattice of faceted metal points with a glass diamond at each node."></a></figure>
   </div>
+  <figure class="hero"><a class="plate" href="#/work/pavilion-crown"><img fetchpriority="high" src="assets/pavilion-crown-2-hero-2200.webp" srcset="assets/pavilion-crown-2-hero-800.webp 800w, assets/pavilion-crown-2-hero-1400.webp 1400w, assets/pavilion-crown-2-hero-2200.webp 2200w, assets/pavilion-crown-2-hero-2745.webp 2745w" sizes="(max-width:800px) 160vw, 100vw" alt="The Pavilion Crown, Kuala Lumpur, by day: the curved façade of faceted metal points, a glass diamond at each node."></a></figure>
 
   <section class="work grid" id="pavilion">
     <div class="txt tx-r">
@@ -734,27 +792,25 @@ html{scrollbar-gutter:stable}
     <figure class="pf-photo"><div class="plate"><img loading="lazy" decoding="async" src="assets/francesco-at-work.webp" srcset="assets/francesco-at-work-800.webp 800w, assets/francesco-at-work.webp 1533w" sizes="(max-width:800px) 90vw, 45vw" alt="Francesco Cappuccio at a materials table, holding a small cylindrical luminaire up to the light."></div></figure>
     <div class="pf-prose">
       <p class="body">I trained as an architect, and after more than three decades I still begin with the building: its materials, its proportions, the hour at which guests arrive. Most of my decisions are about what should stay dark. Then come the optic, the glass, and what the guest sees first.</p>
-      <p class="body">The work shown here was made for particular places within larger projects: the entrance and drop-off of Pavilion Damansara Heights, the Waves chandelier at Le Méridien Saigon, a chandelier and sconces for Mandarin Oriental, Bangkok, sculptural pieces for Sofitel and SOMA.</p>
+      <p class="body">The work shown here was made for particular places within larger projects: the entrance and drop-off of <a class="lnk" href="#/work/pavilion-crown">Pavilion Damansara Heights</a>, the Waves chandelier at <a class="lnk" href="#/work/akuna">Le Méridien Saigon</a>, a chandelier and sconces for <a class="lnk" href="#/work/mandarin-oriental-bangkok">Mandarin Oriental, Bangkok</a>, sculptural pieces for <a class="lnk" href="#/work/wai">Sofitel</a> and <a class="lnk" href="#/work/harvest-of-light">SOMA</a>. <a class="lnk" href="#/work/falcons">Falcons</a> is my own study of light sculptures.</p>
       <p class="body">Today I offer independent architectural lighting for hotels, working with architects, interior designers and engineers. When a space asks for a piece of its own, I design it: a chandelier, a family of sconces, a light sculpture. You work directly with me.</p>
       <p class="body">Over several decades I have built relationships with leading manufacturers in Italy and across Europe, and with selected OEM partners in China. If you wish, I source chandeliers and luminaires and provide a quotation suited to the agreed project budget. Whether you choose a manufacturer from my network or bring your own, I personally oversee quality control throughout production.</p>
-      <p class="body">Other work has been made for Banyan Tree Kuala Lumpur, Hilton Da Nang, Mai House Saigon, Sheraton Kuching, Stonehill Golf Club, and the Dragon King and Dragon Feast restaurants in Hong Kong.</p>
+      <p class="body">Other work has been made for Banyan Tree Kuala Lumpur, Hilton Da Nang, Mai House Saigon, Sheraton Kuching, Stonehill Golf Club, and the Dragon King and Dragon Feast restaurants in Hong Kong. Two more pieces have a page of their own: <a class="lnk" href="#/work/gio">GIO’</a>, a wall light in homage to Gio Ponti, and <a class="lnk" href="#/work/the-bird-and-the-silk-thread">The Bird and the Silk Thread</a>, a light sculpture in crystal.</p>
     </div>
+  </div>
+  <div class="grid pf pf-marks">
+    <h2 class="label">Selected hospitality projects</h2>
+    <ul class="marks"><li style="--w:1.44"><img loading="lazy" decoding="async" src="assets/mark-shangri-la.svg" width="1000" height="363" alt="Shangri-La"></li><li style="--w:0.76"><img loading="lazy" decoding="async" src="assets/mark-banyan-tree.svg" width="1000" height="944" alt="Banyan Tree"></li><li style="--w:1.66"><img loading="lazy" decoding="async" src="assets/mark-intercontinental.svg" width="1000" height="387" alt="InterContinental Hotels &amp; Resorts"></li><li style="--w:1.62"><img loading="lazy" decoding="async" src="assets/mark-sofitel.svg" width="1000" height="81" alt="Sofitel"></li><li style="--w:0.98"><img loading="lazy" decoding="async" src="assets/mark-w-hotels.svg" width="1000" height="138" alt="W Hotels"></li></ul>
   </div>
   <div class="grid pf">
     <div class="pf-scope">
       <h2 class="label">Scope</h2>
       <ul><li>Architectural lighting for hotels and restaurants</li><li>Façade and exterior lighting</li><li>Lighting concept</li><li>Luminaire selection, optics and specification</li><li>Technical development, tender and mock-up reviews</li><li>Bespoke luminaires and light sculptures</li><li>Chandelier and luminaire sourcing and quotations</li><li>Personal oversight of production quality control</li></ul>
     </div>
-    <dl class="rows pf-cv">
-      <div><dt class="label">Present</dt><dd><span class="ro">Independent lighting design practice.</span><span class="ds">Lighting concepts, specifications and bespoke luminaires for hospitality projects.</span></dd></div>
-      <div><dt class="label">2012–2024</dt><dd><span class="ro">Lightsculptures, co-founder and Creative Director.</span><span class="ds">Directed the Bangkok design team from concept sketches to technical drawings and specifications.</span></dd></div>
-      <div><dt class="label">2018–2022</dt><dd><span class="ro">Kochuucreate, Creative Director.</span><span class="ds">Twenty collections, including lighting, from concept to material selection.</span></dd></div>
-      <div><dt class="label">2005–2018</dt><dd><span class="ro">Accademia Italiana, Academic Director.</span><span class="ds">Design programmes in Florence and Bangkok; masterclasses in interior and lighting design.</span></dd></div>
-      <div><dt class="label">2000–2005</dt><dd><span class="ro">MOTI (Lumere), Creative Director, Salerno.</span><span class="ds">Four lighting families for the contract market.</span></dd></div>
-      <div><dt class="label">1994–1997</dt><dd><span class="ro">Postgraduate Specialization in Industrial Design, with a focus on lighting, University of Naples Federico II.</span></dd></div>
-      <div><dt class="label">1994</dt><dd><span class="ro">Master of Architecture, University of Naples Federico II.</span></dd></div>
-      <div><dt class="label">Languages</dt><dd><span class="ro">Italian, English, Spanish.</span></dd></div>
-    </dl>
+    <div class="pf-bio">
+      <h2 class="label">Background</h2>
+      <p class="body">I studied architecture at the University of Naples Federico II, where I also specialised in industrial design with a focus on lighting. I directed design programmes at Accademia Italiana, in Florence and Bangkok, and for twelve years I was <span class="nb">co-founder</span> and Creative Director of Lightsculptures.</p>
+    </div>
   </div>
 </div>
 
@@ -905,20 +961,44 @@ film:{id:'behind-the-form',title:'Behind the form',lead:'Before it could float, 
 f:[['Location','<a class="lnk" href="https://www.somagroup.com.kh/what-we-do#:~:text=Welcome%20to%20Soma%20Hotel%20Riverside" target="_blank" rel="noopener noreferrer" aria-label="SOMA Hotel Riverside on the official Soma Group website" title="SOMA Hotel Riverside on the official Soma Group website">SOMA Riverside Hotel</a>, Phnom Penh'],['Type','Suspended light sculpture, hotel lobby'],['Role','Lead designer, with Koonanan Panyahom'],['Credits','Cappuccio Design Studio / Lightsculptures'],['Date','April 2025'],['Award','<a class="lnk" href="https://litawards.com/winners/winner.php?id=4645&amp;mode=win" target="_blank" rel="noopener noreferrer" aria-label="Harvest of Light at LIT" title="Harvest of Light at LIT">LIT Lighting Design Awards 2025</a> · Designer / Custom Lighting']],
 im:[['harvest-2.webp',1342,1597,'Harvest of Light in place in the lobby of SOMA Riverside Hotel.'],
 ['harvest-3.webp',1023,1589,'Concept rendering of the sculpture in the lobby.','Concept rendering.']]},
-{s:'falcons',t:'Falcons',w:'Illuminated falcon sculptures',k:'Light sculpture study',tone:'day',n:1,
+{s:'falcons',t:'Falcons',w:'Illuminated falcon sculptures',k:'Light sculpture study',by:'Light sculpture study by Francesco Cappuccio',tone:'day',n:1,cut:3,
 lead:'Illuminated falcon sculptures in laser-cut aluminium, cast brass and crystal, conceived for museum galleries and hotel lobbies in the Middle East.',
 tx:["The falcon has long been a valued partner in the hunt, linked to trust, respect and survival. That memory informs the collection without reducing the pieces to an illustration.",
 "These are studies. I explore figurative and abstract readings of wings and flight, and how suspended forms, patterned feathers and light can shape the arrival into a large interior.",
 "The film shows Kasir as its light comes up."],
-reel:{src:'kasir.mp4',poster:'kasir-first.webp',first:['kasir-first.webp',1440,1760],still:'kasir-lit.webp',w:1440,h:1760,time:'00:07',pre:'auto',rest:'still',label:'The light of Kasir comes up',sa:'Kasir lit: a falcon light sculpture with two golden wings, suspended in a tall stone atrium.'},
-f:[['Type','Illuminated sculptures, study'],['Materials','Laser-cut aluminium, cast brass, crystal'],['Setting','Museum galleries and hotel lobbies, Middle East'],['Design','Francesco Cappuccio']],
+reel:{src:'kasir.mp4',poster:'kasir-first.webp',first:['kasir-first.webp',1440,1760],still:'kasir-lit.webp',w:1440,h:1760,time:'00:07',pre:'auto',rest:'still',nm:'Kasir',keep:1,label:'The light of Kasir comes up',sa:'Kasir lit: a falcon light sculpture with two golden wings, suspended in a tall stone atrium.'},
+f:[['Type','Falcon light sculptures, study'],['Materials','Laser-cut aluminium, cast brass, crystal'],['Setting','Museum galleries and hotel lobbies, Middle East'],['Design','Francesco Cappuccio'],['Published','<a class="lnk" href="https://designooor.com/falcons/" target="_blank" rel="noopener noreferrer" aria-label="Falcons on Designooor" title="Falcons on Designooor">Designooor</a>, 27 December 2024']],
 im:[['kasir-sketch.webp',958,1940,'Sketch of the two wings of Kasir in flight.','Kasir, sketch of the two wings.','sketch','kasir-sketch-clear.webp'],
-['falcons-shahin.webp',1062,1349,'Shahin, an illuminated falcon sculpture with raised wings suspended in a stone atrium.'],
-['falcons-nova.webp',1065,1352,'Nova, a falcon light sculpture with openwork feathers and points of light across its raised wing, in an arched stone interior.'],
+['falcons-shahin.webp',1062,1349,'Shahin, an illuminated falcon sculpture with raised wings suspended in a stone atrium.','Shahin, light along the raised wings.'],
+['falcons-nova.webp',1065,1352,'Nova, a falcon light sculpture with openwork feathers and points of light across its raised wing, in an arched stone interior.','Nova, points of light across the open feathers.'],
 ['falcons-wing.webp',1062,1601,'An abstract falcon wing with curved, patterned feather forms in a stone gallery with pointed arches.'],
 ['falcons-three.webp',1051,1594,'Three illuminated falcon sculptures suspended at different heights in a tall glazed lobby.'],
 ['falcons-silver.webp',1583,1594,'A silver-toned falcon with a sweeping raised wing and long feather forms in a circular stone hall.'],
 ['falcons-shadow.webp',1585,1587,'A falcon with broad upward wings casting a patterned shadow across the floor of a circular stone hall.']]}
+];
+
+// R11. Two works with a page of their own outside the seven of Selected Work. Profile names them and leads to them;
+// they are in no index and not in the previous/next chain of the seven.
+const X=[
+{s:'gio',t:'GIO’',w:'Stonehill Golf Club',k:'Wall light',tone:'night',n:2,
+lead:'A wall light in homage to Gio Ponti: two orbs of frosted glass, one above the other, held by a plate of metal.',
+tx:["GIO’ is named after Gio Ponti, the master it looks to. The lamp is a composition of pure shapes: two spheres and a plane.",
+"The spheres are frosted glass. Lit, they glow evenly, and the light they give is soft: it washes the wall around them.",
+"The metal plate does the opposite work. Its sharp lines anchor the two circles to the wall.",
+"I designed it for Stonehill Golf Club, where it repeats along the tall columns of the interior. Lightsculptures made it."],
+f:[['Location','Stonehill Golf Club'],['Type','Wall light'],['Materials','Frosted glass orbs; metal backplate'],['Design','Francesco Cappuccio'],['Made by','Lightsculptures']],
+im:[['gio-front.webp',1200,1400,'GIO’ seen from the front: two lit orbs of frosted glass, one above the other, on a metal backplate against a dark wall.'],
+['gio-detail-2.webp',1200,1400,'GIO’ on a tall column, seen from below, with a second lamp lit further along the wall.'],
+['gio-detail-1.webp',1200,1400,'GIO’ seen from the side: the two frosted glass orbs in front of the metal backplate, which ends in a point at the top.','','half']]},
+{s:'the-bird-and-the-silk-thread',t:'The Bird and the Silk Thread',w:'Crystal light sculpture',k:'Light sculpture',by:'Light sculpture by Francesco Cappuccio',tone:'day',n:2,
+lead:'A suspended bird in cut crystal carries a single ribbon in its beak: its silk thread.',
+tx:["The piece is a tribute to the Silk Road, along which goods, ideas and cultures travelled between East and West. The bird is the messenger. The thread it carries stands for the connections that outlast the journey, between lands, people and generations.",
+"I drew it at the moment it rises: one wing lifted, the long tail still falling to the ground.",
+"The wings are precision-cut crystal. They refract the light into shifting hues, and light moves through the sculpture as trade once moved along the road.",
+"Every journey, however far, begins with a single thread."],
+f:[['Type','Light sculpture'],['Material','Precision-cut crystal'],['Design &amp; images','Francesco Cappuccio']],
+im:[['bird-silk-thread-1.webp',1083,1655,'The Bird and the Silk Thread: a suspended crystal bird with one raised wing and a long tail falling to the floor, a ribbon in its beak, in a tall atrium.'],
+['bird-silk-thread-2.webp',1300,1324,'The head of the crystal bird at close range: a dark eye, a translucent beak and cut crystals set like feathers.']]}
 ];
 
 const views=[...document.querySelectorAll('.view')],VP=$('#v-project'),bar=$('#bar'),mb=$('#menuBtn'),
@@ -935,7 +1015,7 @@ function update(){
  queued=false;if(view!=='home')return;
  const vh=innerHeight,t=sm((vh*.95-dusk.getBoundingClientRect().top)/(vh*.65)),
   y=lamp.getBoundingClientRect().top/vh,
-  raw=innerWidth<=800&&vh>innerWidth?(.22-y)/.6:(.12-y)/.55,
+  raw=innerWidth<=800&&vh>innerWidth?.64-y:(.12-y)/.55,
   paper=rm.matches?+(y<.55):sm(raw),
   e=ending.getBoundingClientRect().top,
   stone=rm.matches?+(e<vh*.6):sm((vh*.95-e)/(vh*.65)),
@@ -974,16 +1054,19 @@ const IDX=P.map(p=>{const c=cover(p),h=p.reel?c:p.im[lead(p)],set=ss(h[0],h[1]).
  return `<li${p.s===HV?' class="on"':''}><a href="#/work/${p.s}"${h[0]!==c[0]?` data-pre="assets/${h[0]}"${set?` data-pre-set="${set}"`:''} data-pre-sizes="${h[1]>h[2]?'100vw':TALL}"`:''}><img src="assets/${c[0]}"${ss(c[0],c[1])} sizes="${TALL}" width="${c[1]}" height="${c[2]}" alt=""${p===P[0]?' fetchpriority="high"':' loading="lazy"'} decoding="async"><span class="title">${p.t}</span><span class="ix-w">${p.w}</span><span class="label">${p.k}</span></a></li>`}).join('');
 const STG=P.map(p=>{const c=cover(p);return `<img src="assets/${c[0]}"${ss(c[0],c[1])} sizes="50vw" alt=""${p.s===HV?' class="on" fetchpriority="high"':' loading="lazy"'} decoding="async">`}).join('');
 $('#idx').innerHTML=IDX;$('#stage').innerHTML=STG;
-const reel=(f,hero)=>`<div class="reel" style="--fr:${f.w}/${f.h}"${hero?' data-hero':''} data-still="assets/${f.still}" data-still-alt="${f.sa}"${f.end?` data-end="${f.end}"`:''}${f.rest?` data-rest="${f.rest}"`:''}><video width="${f.w}" height="${f.h}" muted playsinline controls preload="${f.pre||'metadata'}" poster="assets/${f.poster}" aria-label="${f.label}" disablepictureinpicture disableremoteplayback src="assets/${f.src}"></video></div><figcaption class="cap fcap"><button type="button" hidden>Play</button><span>${f.time}</span></figcaption>`;
+const reel=(f,hero)=>`<div class="reel${f.keep?' kept':''}" style="--fr:${f.w}/${f.h}"${hero?' data-hero':''} data-still="assets/${f.still}" data-still-alt="${f.sa}"${f.end?` data-end="${f.end}"`:''}${f.rest?` data-rest="${f.rest}"`:''}><video width="${f.w}" height="${f.h}" muted playsinline controls preload="${f.pre||'metadata'}" poster="assets/${f.poster}" aria-label="${f.label}" disablepictureinpicture disableremoteplayback src="assets/${f.src}"></video>${f.keep?`<img class="lit" src="assets/${f.still}" width="${f.w}" height="${f.h}" alt="${f.sa}" fetchpriority="low" decoding="async">`:''}</div><figcaption class="cap fcap"><button type="button" hidden>Play</button><span>${f.nm?f.nm+', ':''}${f.time}</span></figcaption>`;
 // R08. Where a photograph is held when its frame cuts it (object-position), and the pictures on white that are never cut.
 const FOCUS={'pavilion-crown-8.webp':'50% 30%','akuna-lit-award-1.webp':'50% 56%','scacco-matto-detail-4.webp':'50% 0%',
  'mandarin-oriental-riverside-bangkok-detail-1.webp':'50% 8%','mandarin-oriental-riverside-bangkok-detail-2.webp':'50% 40%','wai-1.webp':'50% 35%','wai-5.webp':'50% 40%',
- 'harvest-3.webp':'50% 55%','falcons-three.webp':'50% 12%','falcons-shahin.webp':'50% 80%','falcons-nova.webp':'50% 80%','kasir.mp4':'50% 85%'},
+ 'harvest-3.webp':'50% 55%','falcons-three.webp':'50% 12%','falcons-shahin.webp':'50% 80%','falcons-nova.webp':'50% 80%','kasir.mp4':'50% 85%',
+ 'gio-detail-2.webp':'22% 50%','bird-silk-thread-1.webp':'50% 4%','bird-silk-thread-2.webp':'100% 30%'},
  CLEAR=['scacco-matto-detail-3.webp','scacco-matto-detail-7.webp','scacco-matto-detail-6.webp','scacco-matto-detail-5.webp','project3.webp','scacco-matto-gold.webp','kasir-sketch.webp'],
  // photographs whose subject touches the top and the bottom: their frame takes the whole window under the bar
  TIGHT=['scacco-matto-detail-4.webp'];
 function render(p){
- const N=P.length,i=P.indexOf(p),a=P[(i+N-1)%N],b=P[(i+1)%N],n=p.n||1,h=p.reel?-1:lead(p);
+ const N=P.length,i=P.indexOf(p),a=P[(i+N-1)%N],b=P[(i+1)%N],n=p.n||1,h=p.reel?-1:lead(p),
+  // R11. A work outside the seven hangs from Profile: o is its companion there
+  o=i<0&&X[(X.indexOf(p)+1)%X.length];
  // R08. One frame. A wide picture fills the row; portraits stand in pairs, .l and .r, two equal halves of the same row.
  // The frame cuts what does not fit (FOCUS says where the picture is held); pictures on white stand whole (CLEAR).
  let k=p.reel?1:0;
@@ -995,12 +1078,12 @@ function render(p){
   sh=it.map(x=>{const m=x.m,src=m[6]||m[0];return `<figure class="shot ${x.hf?'half':x.w?'wide':'tall '+x.side}${x.sq?' sq':''}${CLEAR.includes(m[0])?' clear':''}${TIGHT.includes(m[0])?' tight':''}${m[4]?' noted':''}${m[5]&&!x.hf?' '+m[5]:''}"${pos(m[0],x)}><button type="button" data-i="${x.j}"><img src="assets/${src}"${ss(src,m[1])} sizes="${x.w?'100vw':TALL}" width="${m[1]}" height="${m[2]}" alt="${m[3]}"${x.j===h?' data-hero':''} loading="${x.j?'lazy':'eager'}" decoding="async"></button>${m[4]?`<figcaption class="cap">${m[4]}</figcaption>`:''}</figure>`}),
   row=p.ar?` style="--ar:${(+p.ar).toFixed(4)}"`:'',
   f=p.film;
- VP.innerHTML=`<div class="grid pg"><p class="pv-back"><a class="lnk label" href="#/work">← Selected work</a></p><div class="pg-head"><h1 class="h1" tabindex="-1">${p.hd||p.t}</h1><p class="label">${p.w}</p></div><p class="lead pg-lead">${p.lead}</p></div>
+ VP.innerHTML=`<div class="grid pg"><p class="pv-back"><a class="lnk label" href="${o?'#/profile':'#/work'}">← ${o?'Profile':'Selected work'}</a></p><div class="pg-head"><h1 class="h1" tabindex="-1">${p.hd||p.t}</h1><p class="label${p.by?' by':''}">${p.by||p.w}</p></div><p class="lead pg-lead">${p.lead}</p></div>
 <div class="grid shots"${row}>${film?`<figure class="shot tall l"${pos(p.reel.src)}>${reel(p.reel,1)}</figure>`:''}${sh.slice(0,n).join('')}</div>
 ${f?`<section class="grid making" id="${f.id}" aria-labelledby="${f.id}-h"><div class="making-copy"><h2 class="title" id="${f.id}-h">${f.title}</h2><p class="lead">${f.lead}</p><p class="body">${f.body}</p></div><figure class="film">${reel(f)}</figure></section>
 `:''}<div class="grid pv-text"><div class="pv-prose">${p.tx.map(x=>`<p>${x}</p>`).join('')}</div><dl class="rows pv-facts">${p.f.map(x=>`<div><dt class="label">${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>
-${sh.length>n?`<div class="grid shots"${row}>${sh.slice(n).join('')}</div>`:''}
-<nav class="grid pv-nav" aria-label="More projects"><a href="#/work/${a.s}"><span class="label">Previous</span><span class="title">${a.t}</span></a><a href="#/work/${b.s}"><span class="label">Next</span><span class="title">${b.t}</span></a></nav>`;
+${[sh.slice(n,p.cut||sh.length),p.cut?sh.slice(p.cut):[]].filter(x=>x.length).map(x=>`<div class="grid shots"${row}>${x.join('')}</div>`).join('')}
+<nav class="grid pv-nav" aria-label="More projects">${o?`<a href="#/work/${o.s}"><span class="label">See also</span><span class="title">${o.t}</span></a><a href="#/work"><span class="label">Seven projects</span><span class="title">Selected Work</span></a>`:`<a href="#/work/${a.s}"><span class="label">Previous</span><span class="title">${a.t}</span></a><a href="#/work/${b.s}"><span class="label">Next</span><span class="title">${b.t}</span></a>`}</nav>`;
 }
 
 /* selected work: with a mouse, one photograph beside the index; it follows the pointer and the keyboard focus */
@@ -1080,8 +1163,8 @@ stage.addEventListener('touchend',e=>{if(tx===null||zoomed())return;const d=e.ch
 /* films: silent, once, when they come into view; they stop on their last frame and play again only on request */
 function films(scope){scope.querySelectorAll('.reel').forEach(reel=>{
  const v=reel.querySelector('video'),btn=reel.parentElement.querySelector('.fcap button');if(!v||!btn)return;
- const src=v.getAttribute('src'),end=+reel.dataset.end||0,still=new Image(v.width,v.height);
- still.className='lit';still.alt=reel.dataset.stillAlt;still.src=reel.dataset.still;
+ const src=v.getAttribute('src'),end=+reel.dataset.end||0,kept=reel.querySelector('img'),still=kept||new Image(v.width,v.height);
+ if(!kept){still.className='lit';still.alt=reel.dataset.stillAlt;still.src=reel.dataset.still}
  let manual='manual' in reel.dataset,ratio=0,was=false,done=false,run=0;
  v.controls=false;v.defaultMuted=v.muted=true;v.loop=false;btn.hidden=false;
  const label=()=>{btn.textContent=done?'Replay':v.paused?'Play':'Pause'};
@@ -1099,7 +1182,7 @@ function films(scope){scope.querySelectorAll('.reel').forEach(reel=>{
  v.addEventListener('timeupdate',()=>{if(end&&!done&&v.currentTime>=end+.02)finish()});
  v.addEventListener('pause',label);v.addEventListener('play',()=>{if(done)v.pause();label()});
  v.onclick=btn.onclick=e=>{
-  if(done){if(e.currentTarget!==btn)return;done=false;manual=false;v.src=src;reel.replaceChildren(v);watch(++run);start();return}
+  if(done){if(e.currentTarget!==btn)return;done=false;manual=false;v.src=src;kept?reel.prepend(v):reel.replaceChildren(v);watch(++run);start();return}
   if(v.paused){manual=false;start()}else{manual=true;v.pause()}
  };
  new IntersectionObserver(es=>{ratio=es[es.length-1].intersectionRatio;flow()},{threshold:[0,.2,.55,1]}).observe(reel);
@@ -1172,7 +1255,7 @@ addEventListener('pagereveal',e=>{
 function route(){
  const h=location.hash.replace(/^#\/?/,'').split('/');
  let v=h[0]||'home',p=null;
- if(v==='work'&&h[1]){p=P.find(x=>x.s===h[1]);v=p?'project':'work'}
+ if(v==='work'&&h[1]){p=P.find(x=>x.s===h[1])||X.find(x=>x.s===h[1]);v=p?'project':'work'}
  if(v!=='home'&&v!=='project'&&!NAMES[v])v='home';
  if(key)pos[key]=scrollY;
  menu(false);if(lb.open)lb.close();
@@ -1181,7 +1264,7 @@ function route(){
  views.forEach(el=>{el.hidden=el.id!=='v-'+v});
  root.dataset.view=v;
  if(v!=='home'){st.removeProperty('--bg');root.dataset.tone=p?p.tone:v==='recognition'?'night':'day'}
- document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#/'+(p?'work':v==='home'?'':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('#nav a').forEach(a=>{a.getAttribute('href')==='#/'+(p?X.includes(p)?'profile':'work':v==='home'?'':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  document.title=(p?p.t+' — ':NAMES[v]?NAMES[v]+' — ':'')+'Francesco Cappuccio'+(v==='home'?' — Architectural Lighting Designer':'');
  const y=v==='home'||!byLink?pos[key]||0:0;byLink=false;
  scrollTo(0,y);sig='';update();light();
