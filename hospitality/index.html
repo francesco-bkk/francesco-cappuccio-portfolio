@@ -51,7 +51,7 @@ figcaption{margin-top:var(--s-s)}
 .bar a:hover,.bar [aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
 .home{transition:opacity .3s}
 [data-view=home]:not(.past) .home{opacity:0;visibility:hidden}
-.menu-btn,.m-only,html:not(.js) .bar nav,html:not(.js) .foot,[data-view=home] .foot,[data-view=contact] .foot{display:none}
+.menu-btn,.m-only,html:not(.js) .bar nav,html:not(.js) .foot,[data-view=home] .foot>:not(.foot-legal),[data-view=contact] .foot>:not(.foot-legal){display:none}
 
 /* ground, axis, grid, plates */
 .view{position:relative;overflow:clip;padding-top:var(--bar);min-height:100svh}
@@ -338,6 +338,10 @@ address .label{display:inline-block;margin-top:14px;padding-block:10px}
 }
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px var(--g);padding:var(--g) var(--edge) var(--s-m);border-top:1px solid var(--rule);font-size:max(15px,var(--fc))}
 .foot-r{display:flex;gap:var(--g)}
+/* R14. One quiet line closes every page: whose the images are and how to ask. Home and Contact end with their own links, so there it is the whole footer. */
+.foot-legal{flex-basis:100%;margin-top:-12px;font-size:var(--fc);line-height:1.45;opacity:.82}
+.foot-legal a{display:inline-block}
+[data-view=home] .foot-legal,[data-view=contact] .foot-legal{margin-top:0}
 
 /* R05 motion: photographs come up like a dimmer; pages change in a short dissolve */
 .js .plate img,.js .shot img,.js .idx img{opacity:0;transition:opacity .7s cubic-bezier(.3,0,.2,1)}
@@ -871,6 +875,7 @@ html{scrollbar-gutter:stable}
 <footer class="foot">
   <a class="lnk label" href="#/contact">Contact</a>
   <span class="foot-r"><a class="lnk label" href="https://www.linkedin.com/in/francesco-cappuccio-532a6644/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="lnk label" href="https://www.instagram.com/francescocappucciodesign/" target="_blank" rel="noopener noreferrer">Instagram</a></span>
+  <p class="foot-legal"><a class="lnk" href="/copyright/">Copyright &amp; Image Usage</a></p>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Image viewer">

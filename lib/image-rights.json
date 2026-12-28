@@ -1,0 +1,647 @@
+{
+ "about": "R15. What the site may say of each published picture and film. own: his by lib/image-metadata.json (author, credit, copyright notice, terms, how to ask). confirmed: his by his own word, kept under \"confirmed\" (the same statement). credited: another author on record (name and credit only). Any other status: no statement. \"served\": the original files the site still serves at their old addresses, and what the build writes inside them.",
+ "license": "/copyright/",
+ "acquireLicensePage": "/copyright/#permission",
+ "confirmed": {
+  "kasir": {
+   "by": "Francesco Cappuccio",
+   "date": "2026-12-29",
+   "words": "Sto parlando del video dei falconi, dell' ultimo video, quello che mi hai chiesto tu. Casir sono tutte le mie proprietà, tutti fatti da me. Va bene? Tutto quello che c'è lì",
+   "said": "To Codex, 29 December 2026, 01:47 Bangkok time; passed to Claude in Codex's request c0e46212ea0244fa.",
+   "covers": "The Kasir film, its first and lit frames, the sketch of the two wings and its version for the viewer."
+  }
+ },
+ "pictures": {
+  "akuna-lighting-experience-detail-1": {
+   "status": "own",
+   "original": "/images/akuna-lighting-experience-detail-1.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "akuna-lighting-experience-detail-1-1400.webp",
+    "akuna-lighting-experience-detail-1-800.webp",
+    "akuna-lighting-experience-detail-1.webp"
+   ]
+  },
+  "akuna-lighting-experience-detail-2": {
+   "status": "own",
+   "original": "/images/akuna-lighting-experience-detail-2.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "akuna-lighting-experience-detail-2-800.webp",
+    "akuna-lighting-experience-detail-2.webp"
+   ]
+  },
+  "akuna-lighting-experience-detail-3": {
+   "status": "no-record",
+   "note": "Photograph of the lift lobby at Akuna. Its original is among the files of the earlier site, but lib/image-metadata.json has no entry for it: nobody is on record as its author.",
+   "original": "/images/akuna-lighting-experience-detail-3.jpg",
+   "files": [
+    "akuna-lighting-experience-detail-3-1400.webp",
+    "akuna-lighting-experience-detail-3-800.webp",
+    "akuna-lighting-experience-detail-3.webp"
+   ]
+  },
+  "akuna-lighting-experience-detail-4": {
+   "status": "own",
+   "original": "/images/akuna-lighting-experience-detail-4.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "akuna-lighting-experience-detail-4-1400.webp",
+    "akuna-lighting-experience-detail-4-800.webp",
+    "akuna-lighting-experience-detail-4.webp"
+   ]
+  },
+  "akuna-lit-award-1": {
+   "status": "own",
+   "original": "/images/akuna-lit-award-1.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "akuna-lit-award-1-800.webp",
+    "akuna-lit-award-1.webp"
+   ]
+  },
+  "akuna-lit-award-2": {
+   "status": "own",
+   "original": "/images/akuna-lit-award-2.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "akuna-lit-award-2-1400.webp",
+    "akuna-lit-award-2-800.webp",
+    "akuna-lit-award-2.webp"
+   ]
+  },
+  "archiproducts-awards-winner": {
+   "status": "mark",
+   "note": "Award logo: Archiproducts Design Awards. It belongs to its owner.",
+   "original": "/images/awards/archiproducts-awards-winner.jpg",
+   "files": [
+    "archiproducts-awards-winner.jpg"
+   ]
+  },
+  "archiproducts-awards-winner-ink": {
+   "status": "mark",
+   "note": "Award logo: Archiproducts Design Awards, in the ink of the page. It belongs to its owner.",
+   "files": [
+    "archiproducts-awards-winner-ink.webp"
+   ]
+  },
+  "bird-silk-thread-1": {
+   "status": "own",
+   "original": "/images/bird-silk-thread-1.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "bird-silk-thread-1-800.webp",
+    "bird-silk-thread-1.webp"
+   ]
+  },
+  "bird-silk-thread-2": {
+   "status": "own",
+   "original": "/images/bird-silk-thread-2.png",
+   "evidence": "the same pixels as the original, likeness 0.9999",
+   "files": [
+    "bird-silk-thread-2-800.webp",
+    "bird-silk-thread-2.webp"
+   ]
+  },
+  "falcons-nova": {
+   "status": "own",
+   "original": "/images/falcons-2.png",
+   "evidence": "a cut of the original (rows 0 to 1356 of 1601), likeness 0.9956",
+   "files": [
+    "falcons-nova-800.webp",
+    "falcons-nova.webp"
+   ]
+  },
+  "falcons-shadow": {
+   "status": "own",
+   "original": "/images/falcons-8.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "falcons-shadow-800.webp",
+    "falcons-shadow.webp"
+   ]
+  },
+  "falcons-shahin": {
+   "status": "own",
+   "original": "/images/falcons-1.png",
+   "evidence": "a cut of the original (rows 0 to 1353 of 1597), likeness 0.9983",
+   "files": [
+    "falcons-shahin-800.webp",
+    "falcons-shahin.webp"
+   ]
+  },
+  "falcons-silver": {
+   "status": "own",
+   "original": "/images/falcons-5.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "falcons-silver-800.webp",
+    "falcons-silver.webp"
+   ]
+  },
+  "falcons-three": {
+   "status": "own",
+   "original": "/images/falcons-6.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "falcons-three-800.webp",
+    "falcons-three.webp"
+   ]
+  },
+  "falcons-wing": {
+   "status": "own",
+   "original": "/images/falcons-3.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "falcons-wing-800.webp",
+    "falcons-wing.webp"
+   ]
+  },
+  "fc-mark": {
+   "status": "mark",
+   "note": "The FC monogram, icon of the site. A mark, not a picture of a work.",
+   "files": [
+    "fc-mark.svg"
+   ]
+  },
+  "fc-mark-180": {
+   "status": "mark",
+   "note": "The FC monogram, icon of the site. A mark, not a picture of a work.",
+   "files": [
+    "fc-mark-180.png"
+   ]
+  },
+  "francesco-at-work": {
+   "status": "portrait",
+   "note": "Portrait of Francesco Cappuccio at work. The record of its original names no author.",
+   "original": "/images/francesco-at-work.jpg",
+   "files": [
+    "francesco-at-work-800.webp",
+    "francesco-at-work.webp"
+   ]
+  },
+  "gio-detail-1": {
+   "status": "own",
+   "original": "/images/gio-detail-1.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "gio-detail-1-800.webp",
+    "gio-detail-1.webp"
+   ]
+  },
+  "gio-detail-2": {
+   "status": "own",
+   "original": "/images/gio-detail-2.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "gio-detail-2-800.webp",
+    "gio-detail-2.webp"
+   ]
+  },
+  "gio-front": {
+   "status": "own",
+   "original": "/images/project7.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "gio-front-800.webp",
+    "gio-front.webp"
+   ]
+  },
+  "harvest-2": {
+   "status": "own",
+   "original": "/images/harvest-2.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "harvest-2-800.webp",
+    "harvest-2.webp"
+   ]
+  },
+  "harvest-3": {
+   "status": "own",
+   "original": "/images/harvest-3.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "harvest-3-800.webp",
+    "harvest-3.webp"
+   ]
+  },
+  "harvest-mould-poster": {
+   "status": "film",
+   "note": "Frame of the film of the mould of Harvest of Light. No source in the project says who filmed it.",
+   "files": [
+    "harvest-mould-poster.jpg"
+   ]
+  },
+  "harvest-mould-still": {
+   "status": "film",
+   "note": "Last frame of the film of the mould of Harvest of Light. No source in the project says who filmed it.",
+   "files": [
+    "harvest-mould-still.png"
+   ]
+  },
+  "kasir-first": {
+   "status": "confirmed",
+   "confirmed": "kasir",
+   "note": "First frame of the Kasir film. Made by him and his, by his own word.",
+   "files": [
+    "kasir-first-800.webp",
+    "kasir-first.webp"
+   ]
+  },
+  "kasir-lit": {
+   "status": "confirmed",
+   "confirmed": "kasir",
+   "note": "Lit frame of the Kasir film. Made by him and his, by his own word.",
+   "files": [
+    "kasir-lit-800.webp",
+    "kasir-lit.webp"
+   ]
+  },
+  "kasir-sketch": {
+   "status": "confirmed",
+   "confirmed": "kasir",
+   "note": "Sketch of the two wings of Kasir. Made by him and his, by his own word.",
+   "files": [
+    "kasir-sketch.webp"
+   ]
+  },
+  "kasir-sketch-clear": {
+   "status": "confirmed",
+   "confirmed": "kasir",
+   "note": "The same sketch, cleaned for the viewer. Made by him and his, by his own word.",
+   "files": [
+    "kasir-sketch-clear.webp"
+   ]
+  },
+  "lit-lighting-design-awards-2025-winner": {
+   "status": "mark",
+   "note": "Award logo: LIT Lighting Design Awards. It belongs to its owner.",
+   "original": "/images/awards/lit-lighting-design-awards-2025-winner.jpg",
+   "files": [
+    "lit-lighting-design-awards-2025-winner.jpg"
+   ]
+  },
+  "mandarin-oriental-4": {
+   "status": "own",
+   "original": "/images/mandarin-oriental-4.jpg",
+   "evidence": "the same pixels as the original, likeness 0.9996",
+   "files": [
+    "mandarin-oriental-4.webp"
+   ]
+  },
+  "mandarin-oriental-riverside-bangkok-detail-1": {
+   "status": "own",
+   "original": "/images/mandarin-oriental-riverside-bangkok-detail-1.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "mandarin-oriental-riverside-bangkok-detail-1-800.webp",
+    "mandarin-oriental-riverside-bangkok-detail-1.webp"
+   ]
+  },
+  "mandarin-oriental-riverside-bangkok-detail-2": {
+   "status": "own",
+   "original": "/images/mandarin-oriental-riverside-bangkok-detail-2.jpg",
+   "evidence": "the same pixels as the original, likeness 0.9999",
+   "files": [
+    "mandarin-oriental-riverside-bangkok-detail-2-800.webp",
+    "mandarin-oriental-riverside-bangkok-detail-2.webp"
+   ]
+  },
+  "mandarin-oriental-riverside-bangkok-gallery-1": {
+   "status": "own",
+   "original": "/images/mandarin-oriental-riverside-bangkok-gallery-1.jpg",
+   "evidence": "the same pixels as the original, likeness 0.9999",
+   "files": [
+    "mandarin-oriental-riverside-bangkok-gallery-1-800.webp",
+    "mandarin-oriental-riverside-bangkok-gallery-1.webp"
+   ]
+  },
+  "mark-banyan-tree": {
+   "status": "mark",
+   "note": "Brand mark: Banyan Tree. It belongs to its owner.",
+   "files": [
+    "mark-banyan-tree.svg"
+   ]
+  },
+  "mark-intercontinental": {
+   "status": "mark",
+   "note": "Brand mark: InterContinental Hotels & Resorts. It belongs to its owner.",
+   "files": [
+    "mark-intercontinental.svg"
+   ]
+  },
+  "mark-shangri-la": {
+   "status": "mark",
+   "note": "Brand mark: Shangri-La. It belongs to its owner.",
+   "files": [
+    "mark-shangri-la.svg"
+   ]
+  },
+  "mark-sofitel": {
+   "status": "mark",
+   "note": "Brand mark: Sofitel. It belongs to its owner.",
+   "files": [
+    "mark-sofitel.svg"
+   ]
+  },
+  "mark-w-hotels": {
+   "status": "mark",
+   "note": "Brand mark: W Hotels. It belongs to its owner.",
+   "files": [
+    "mark-w-hotels.svg"
+   ]
+  },
+  "pavilion-crown-1": {
+   "status": "own",
+   "original": "/images/pavilion-crown-1.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "pavilion-crown-1-1400.webp",
+    "pavilion-crown-1-800.webp",
+    "pavilion-crown-1.webp"
+   ]
+  },
+  "pavilion-crown-2": {
+   "status": "own",
+   "original": "/images/pavilion-crown-2.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "pavilion-crown-2-1400.webp",
+    "pavilion-crown-2-800.webp",
+    "pavilion-crown-2.webp"
+   ]
+  },
+  "pavilion-crown-2-hero": {
+   "status": "own",
+   "original": "/images/pavilion-crown-2.png",
+   "evidence": "a cut of the original (from column 262, row 281 of 3000x2000), likeness 0.9892",
+   "files": [
+    "pavilion-crown-2-hero-1400.webp",
+    "pavilion-crown-2-hero-2200.webp",
+    "pavilion-crown-2-hero-2745.webp",
+    "pavilion-crown-2-hero-800.webp"
+   ]
+  },
+  "pavilion-crown-3": {
+   "status": "own",
+   "original": "/images/pavilion-crown-3.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "pavilion-crown-3-1400.webp",
+    "pavilion-crown-3-800.webp",
+    "pavilion-crown-3.webp"
+   ]
+  },
+  "pavilion-crown-4": {
+   "status": "own",
+   "original": "/images/pavilion-crown-4.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "pavilion-crown-4-800.webp",
+    "pavilion-crown-4.webp"
+   ]
+  },
+  "pavilion-crown-5": {
+   "status": "own",
+   "original": "/images/pavilion-crown-5.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "pavilion-crown-5-800.webp",
+    "pavilion-crown-5.webp"
+   ]
+  },
+  "pavilion-crown-6": {
+   "status": "own",
+   "original": "/images/pavilion-crown-6.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "pavilion-crown-6-800.webp",
+    "pavilion-crown-6.webp"
+   ]
+  },
+  "pavilion-crown-7": {
+   "status": "own",
+   "original": "/images/pavilion-crown-7.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "pavilion-crown-7-1400.webp",
+    "pavilion-crown-7-800.webp",
+    "pavilion-crown-7.webp"
+   ]
+  },
+  "pavilion-crown-8": {
+   "status": "own",
+   "original": "/images/pavilion-crown-8.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "pavilion-crown-8-800.webp",
+    "pavilion-crown-8.webp"
+   ]
+  },
+  "project1": {
+   "status": "own",
+   "original": "/images/project1.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "project1-800.webp",
+    "project1.webp"
+   ]
+  },
+  "project3": {
+   "status": "credited",
+   "original": "/images/project3.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "note": "Photograph by Gaetano Del Mauro: credit on record, no copyright notice on record. No terms are stated for it.",
+   "files": [
+    "project3-1400.webp",
+    "project3-800.webp",
+    "project3.webp"
+   ]
+  },
+  "project6": {
+   "status": "own",
+   "original": "/images/project6.jpg",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "project6-1400.webp",
+    "project6-800.webp",
+    "project6.webp"
+   ]
+  },
+  "red-dot-2007-poster": {
+   "status": "film",
+   "note": "Frame of the film of the Red Dot ceremony, 2007. A film by others.",
+   "files": [
+    "red-dot-2007-poster.webp"
+   ]
+  },
+  "red-dot-award": {
+   "status": "mark",
+   "note": "Award logo: Red Dot. It belongs to its owner.",
+   "original": "/images/awards/red-dot-award.jpg",
+   "files": [
+    "red-dot-award.jpg"
+   ]
+  },
+  "scacco-matto-detail-3": {
+   "status": "credited",
+   "original": "/images/scacco-matto-detail-3.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "note": "Photograph by Gaetano Del Mauro: credit on record, no copyright notice on record. No terms are stated for it.",
+   "files": [
+    "scacco-matto-detail-3-1400.webp",
+    "scacco-matto-detail-3-800.webp",
+    "scacco-matto-detail-3.webp"
+   ]
+  },
+  "scacco-matto-detail-4": {
+   "status": "credited",
+   "original": "/images/scacco-matto-detail-4.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "note": "Photograph by Gaetano Del Mauro: credit on record, no copyright notice on record. No terms are stated for it.",
+   "files": [
+    "scacco-matto-detail-4-1400.webp",
+    "scacco-matto-detail-4-800.webp",
+    "scacco-matto-detail-4.webp"
+   ]
+  },
+  "scacco-matto-detail-5": {
+   "status": "credited",
+   "original": "/images/scacco-matto-detail-5.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "note": "Photograph by Gaetano Del Mauro: credit on record, no copyright notice on record. No terms are stated for it.",
+   "files": [
+    "scacco-matto-detail-5-1400.webp",
+    "scacco-matto-detail-5-800.webp",
+    "scacco-matto-detail-5.webp"
+   ]
+  },
+  "scacco-matto-detail-6": {
+   "status": "credited",
+   "original": "/images/scacco-matto-detail-6.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "note": "Photograph by Gaetano Del Mauro: credit on record, no copyright notice on record. No terms are stated for it.",
+   "files": [
+    "scacco-matto-detail-6-1400.webp",
+    "scacco-matto-detail-6-800.webp",
+    "scacco-matto-detail-6.webp"
+   ]
+  },
+  "scacco-matto-detail-7": {
+   "status": "credited",
+   "original": "/images/scacco-matto-detail-7.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "note": "Photograph by Gaetano Del Mauro: credit on record, no copyright notice on record. No terms are stated for it.",
+   "files": [
+    "scacco-matto-detail-7-1400.webp",
+    "scacco-matto-detail-7-800.webp",
+    "scacco-matto-detail-7.webp"
+   ]
+  },
+  "scacco-matto-gold": {
+   "status": "no-record",
+   "note": "Scacco Matto in gold. No original among the files of the earlier site and no entry in lib/image-metadata.json.",
+   "files": [
+    "scacco-matto-gold-1400.webp",
+    "scacco-matto-gold-800.webp",
+    "scacco-matto-gold.webp"
+   ]
+  },
+  "wai-1": {
+   "status": "own",
+   "original": "/images/wai-1.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "wai-1-800.webp",
+    "wai-1.webp"
+   ]
+  },
+  "wai-2": {
+   "status": "own",
+   "original": "/images/wai-2.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "wai-2-800.webp",
+    "wai-2.webp"
+   ]
+  },
+  "wai-3": {
+   "status": "own",
+   "original": "/images/wai-3.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "wai-3-800.webp",
+    "wai-3.webp"
+   ]
+  },
+  "wai-4": {
+   "status": "own",
+   "original": "/images/wai-4.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "wai-4-800.webp",
+    "wai-4.webp"
+   ]
+  },
+  "wai-5": {
+   "status": "own",
+   "original": "/images/wai-5.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "wai-5-800.webp",
+    "wai-5.webp"
+   ]
+  },
+  "wai-6": {
+   "status": "own",
+   "original": "/images/wai-6.png",
+   "evidence": "the same pixels as the original, likeness 1.0000",
+   "files": [
+    "wai-6-800.webp",
+    "wai-6.webp"
+   ]
+  }
+ },
+ "films": {
+  "kasir.mp4": {
+   "status": "confirmed",
+   "confirmed": "kasir",
+   "note": "The film of Kasir as its light comes up. Made by him and his, by his own word."
+  },
+  "harvest-mould.mp4": {
+   "status": "no-record",
+   "note": "Film of the mould of Harvest of Light. No source in the project says who filmed it."
+  },
+  "red-dot-2007.mp4": {
+   "status": "no-record",
+   "note": "Film of the Red Dot ceremony, 2007. He is on the stage in it: filmed by others. No source in the project says by whom."
+  }
+ },
+ "served": {
+  "about": "Original files of Falcons served as files at their old addresses. Author, credit and copyright notice come from the record of each original in lib/image-metadata.json. The build writes them inside the file as one XMP packet, with the title and description below, the page of the work, the page of the terms and the place that says how to ask. The pixels are those of public/images.",
+  "work": "/work/falcons/",
+  "ask": "To reproduce this image, in print or online, please ask first:",
+  "files": {
+   "falcons-1.png": {
+    "original": "/images/falcons-1.png",
+    "title": "Shahin",
+    "description": "Shahin, an illuminated falcon sculpture with raised wings, suspended in a stone atrium. From Falcons, a light sculpture study by Francesco Cappuccio."
+   },
+   "falcons-2.png": {
+    "original": "/images/falcons-2.png",
+    "title": "Nova",
+    "description": "Nova, a falcon light sculpture with openwork feathers and points of light across its raised wing, in an arched stone interior. From Falcons, a light sculpture study by Francesco Cappuccio."
+   },
+   "falcons-4.png": {
+    "original": "/images/falcons-4.png",
+    "title": "Kasir",
+    "description": "Kasir, a falcon light sculpture with two golden wings, suspended beneath a skylight in a tall stone atrium. From Falcons, a light sculpture study by Francesco Cappuccio."
+   },
+   "falcons-7.png": {
+    "original": "/images/falcons-7.png",
+    "title": "Abstract wing study",
+    "description": "An abstract falcon light sculpture with two curved wings and overlapping illuminated feather forms against a dark background. From Falcons, a light sculpture study by Francesco Cappuccio."
+   }
+  }
+ }
+}
